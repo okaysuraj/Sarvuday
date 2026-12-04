@@ -11,7 +11,12 @@ export function ProgressScreen() {
     .map((record) => (record.mood == null ? NaN : Number(record.mood)))
     .filter((value) => Number.isInteger(value) && value >= 0 && value <= 4);
   return (
-    <Screen title="Your recorded progress" subtitle="Up to your latest 100 saved check-ins">
+    <Screen
+      onRefresh={state.reload}
+      refreshing={state.refreshing}
+      title="Your recorded progress"
+      subtitle="Up to your latest 100 saved check-ins"
+    >
       <RequestState
         loading={state.loading}
         error={state.error}
@@ -54,7 +59,12 @@ export function SleepMoodScreen() {
   const state = useApiResource('/user/tracking/correlation');
   const points = Array.isArray(state.data?.data_points) ? state.data.data_points : [];
   return (
-    <Screen title="Sleep and mood" subtitle="Paired measurements from saved records">
+    <Screen
+      onRefresh={state.reload}
+      refreshing={state.refreshing}
+      title="Sleep and mood"
+      subtitle="Paired measurements from saved records"
+    >
       <RequestState loading={state.loading} error={state.error} retry={state.reload} />
       {state.data && <Text className="text-on-surface-variant">{state.data.insight}</Text>}
       {points.map((point: any) => (
@@ -73,7 +83,7 @@ export function SleepMoodScreen() {
 export function BiofeedbackScreen() {
   const state = useApiResource('/user/tracking/biofeedback');
   return (
-    <Screen title="Wearable measurements">
+    <Screen onRefresh={state.reload} refreshing={state.refreshing} title="Wearable measurements">
       <RequestState loading={state.loading} error={state.error} retry={state.reload} />
       {state.data && (
         <>

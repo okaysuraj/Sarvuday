@@ -1,6 +1,6 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import React from 'react';
 import { Text, View } from 'react-native';
+import { IconTile } from '../common/Elements';
 
 export interface MessageProps {
   id: string;
@@ -11,34 +11,39 @@ export interface MessageProps {
 
 export const MessageBubble: React.FC<{ message: MessageProps }> = ({ message }) => {
   const isUser = message.sender === 'user';
-
   return (
-    <View className={`w-full flex-row ${isUser ? 'justify-end' : 'justify-start'} mb-3`}>
+    <View
+      className={
+        'w-full flex-row mb-4 gap-2 items-end ' + (isUser ? 'justify-end' : 'justify-start')
+      }
+    >
       {!isUser && (
-        <View className="w-8 h-8 rounded-full bg-secondary-container border border-outline flex items-center justify-center mr-2.5 self-end">
-          {message.sender === 'ai' ? (
-            <Ionicons name="sparkles-outline" size={14} color="#2E4B3E" />
-          ) : (
-            <Ionicons name="medkit-outline" size={14} color="#204165" />
-          )}
-        </View>
+        <IconTile
+          name={message.sender === 'ai' ? 'sparkles-outline' : 'medkit-outline'}
+          size={30}
+        />
       )}
-
       <View
-        className={`max-w-[78%] px-4 py-3 rounded-2xl ${
-          isUser ? 'bg-primary rounded-br-sm' : 'bg-surface border border-outline rounded-bl-sm'
-        }`}
+        className={
+          'max-w-[80%] px-4 py-3 rounded-3xl ' +
+          (isUser ? 'bg-primary rounded-br-md' : 'bg-surface rounded-bl-md')
+        }
       >
-        <Text className={`text-sm leading-relaxed ${isUser ? 'text-white' : 'text-on-surface'}`}>
+        <Text
+          selectable
+          className={'text-base leading-6 ' + (isUser ? 'text-on-primary' : 'text-on-surface')}
+        >
           {message.text}
         </Text>
-        {message.timestamp ? (
+        {!!message.timestamp && (
           <Text
-            className={`text-[10px] mt-1 text-right ${isUser ? 'text-white/60' : 'text-on-surface-variant'}`}
+            className={
+              'text-xs mt-2 text-right ' + (isUser ? 'text-on-primary' : 'text-on-surface-variant')
+            }
           >
             {message.timestamp}
           </Text>
-        ) : null}
+        )}
       </View>
     </View>
   );

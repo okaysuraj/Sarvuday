@@ -8,7 +8,12 @@ export function SupportGroups() {
   const state = useApiResource<any[]>('/community/groups');
   const router = useRouter();
   return (
-    <Screen title="Support groups">
+    <Screen
+      onRefresh={state.reload}
+      refreshing={state.refreshing}
+      title="Find your people"
+      subtitle="Shared experiences. A little understanding."
+    >
       <RequestState
         loading={state.loading}
         error={state.error}
@@ -25,10 +30,11 @@ export function SupportGroups() {
           <Text className="text-on-surface-variant">{group.description}</Text>
           <Action
             title="Open group"
+            variant="secondary"
             onPress={() =>
               router.push({
                 pathname: '/chat/group/[id]',
-                params: { id: group.id },
+                params: { id: group.id, name: group.name },
               })
             }
           />

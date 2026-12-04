@@ -5,6 +5,7 @@ import { api } from '../../api/client';
 import { Action, Card, RequestState, Screen } from '../../components/common/Screen';
 import { CustomInput } from '../../components/forms/CustomInput';
 import { errorMessage, useApiResource } from '../../hooks/use-api-resource';
+import { ProgressBar } from '../../components/common/ProgressBar';
 
 type Goal = components['schemas']['GoalRecord'];
 
@@ -42,7 +43,13 @@ export default function GoalsTrackingScreen() {
   }
 
   return (
-    <Screen title="My goals" subtitle="Track the habits you choose to work on.">
+    <Screen
+      title="My goals"
+      subtitle="Track the habits you choose to work on."
+      keyboard
+      onRefresh={state.reload}
+      refreshing={state.refreshing}
+    >
       <Card>
         <CustomInput label="Goal" value={title} onChangeText={setTitle} maxLength={200} />
         <CustomInput
@@ -83,6 +90,10 @@ export default function GoalsTrackingScreen() {
             <Text className="text-on-surface-variant">
               {goal.progress_current} / {goal.progress_total} · {goal.frequency}
             </Text>
+            <ProgressBar
+              value={goal.progress_total > 0 ? goal.progress_current / goal.progress_total : 0}
+              label={goal.title + ' progress'}
+            />
             <Action
               title={goal.progress_current >= goal.progress_total ? 'Completed' : 'Record progress'}
               disabled={saving || goal.progress_current >= goal.progress_total}

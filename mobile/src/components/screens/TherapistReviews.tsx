@@ -1,11 +1,18 @@
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
 import { Text, TextInput, View } from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { useDesign } from '../../design/theme';
+import { ChoiceRow } from '../common/ChoiceRow';
+import { Touch } from '../common/Touch';
+import { useAuthStore } from '../../store/authStore';
 import { apiClient } from '../../api/client';
 import { errorMessage, useApiResource } from '../../hooks/use-api-resource';
 import { Action, Card, RequestState, Screen } from '../common/Screen';
 
 export default function TherapistReviews() {
+  const { colors } = useDesign();
+  const isPatient = useAuthStore((value) => value.user?.role === 'patient');
   const params = useLocalSearchParams<{
     id?: string;
     counsellorId?: string;
@@ -16,7 +23,9 @@ export default function TherapistReviews() {
   const state = useApiResource<any[]>(
     id ? `/content/counsellors/${encodeURIComponent(id)}/reviews` : null,
   );
-  const appointments = useApiResource('/user/appointments?upcoming=false&limit=100');
+  const appointments = useApiResource(
+    isPatient ? '/user/appointments?upcoming=false&limit=100' : null,
+  );
   const eligible = (appointments.data?.appointments || []).filter(
     (appointment: any) =>
       appointment.status === 'completed' && appointment.counsellor?.user_id === id,
@@ -45,7 +54,12 @@ export default function TherapistReviews() {
     }
   };
   return (
-    <Screen title="Verified therapist reviews">
+    <Screen
+      title="Verified therapist reviews"
+      keyboard
+      onRefresh={state.reload}
+      refreshing={state.refreshing}
+    >
       {!id ? (
         <Action title="Choose a therapist" onPress={() => router.push('/(tabs)/therapists')} />
       ) : (
@@ -82,25 +96,42 @@ export default function TherapistReviews() {
                 Review a completed session
               </Text>
               {eligible.map((appointment: any) => (
-                <Action
+                <ChoiceRow
                   key={appointment.appointment_id}
-                  title={`${selected === appointment.appointment_id ? 'Selected: ' : ''}${new Date(appointment.session.session_scheduled_at).toLocaleString()}`}
+                  title={new Date(appointment.session.session_scheduled_at).toLocaleString()}
+                  selected={selected === appointment.appointment_id}
                   onPress={() => setSelected(appointment.appointment_id)}
                 />
               ))}
               <Text className="text-on-surface">Rating (1–5)</Text>
-              <View className="flex-row flex-wrap gap-2">
+              <View
+                accessibilityRole="radiogroup"
+                accessibilityLabel="Review rating"
+                className="flex-row flex-wrap gap-1"
+              >
                 {[1, 2, 3, 4, 5].map((value) => (
-                  <Action
+                  <Touch
                     key={value}
-                    title={`${value}${rating === value ? ' ✓' : ''}`}
+                    accessibilityRole="radio"
+                    accessibilityLabel={`${value} ${value === 1 ? 'star' : 'stars'}`}
+                    accessibilityState={{ checked: rating === value }}
+                    className="w-11 h-11 items-center justify-center"
                     onPress={() => setRating(value)}
-                  />
+                  >
+                    <Ionicons
+                      name={rating != null && value <= rating ? 'star' : 'star-outline'}
+                      size={28}
+                      color={colors.primary}
+                      accessible={false}
+                    />
+                  </Touch>
                 ))}
               </View>
               <TextInput
                 accessibilityLabel="Your review"
                 placeholder="Describe your experience"
+                placeholderTextColor={colors.muted}
+                selectionColor={colors.primary}
                 multiline
                 value={content}
                 onChangeText={setContent}

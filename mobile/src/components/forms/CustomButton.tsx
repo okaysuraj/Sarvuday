@@ -1,10 +1,12 @@
 import React from 'react';
-import { ActivityIndicator, Text, TouchableOpacity } from 'react-native';
+import { ActivityIndicator, Text } from 'react-native';
+import { useDesign } from '../../design/theme';
+import { Touch } from '../common/Touch';
 
 interface CustomButtonProps {
   title: string;
   onPress: () => void;
-  variant?: 'primary' | 'secondary' | 'outline';
+  variant?: 'primary' | 'secondary' | 'outline' | 'destructive';
   isLoading?: boolean;
   disabled?: boolean;
   className?: string;
@@ -20,28 +22,33 @@ export const CustomButton: React.FC<CustomButtonProps> = ({
   className = '',
   textClassName = '',
 }) => {
+  const { colors } = useDesign();
   const styles = {
     primary: { button: 'bg-primary', text: 'text-on-primary' },
-    secondary: { button: 'bg-secondary', text: 'text-on-secondary' },
-    outline: { button: 'bg-transparent border border-outline', text: 'text-primary' },
+    secondary: { button: 'bg-secondary-container', text: 'text-primary' },
+    outline: { button: 'bg-surface border border-outline', text: 'text-primary' },
+    destructive: { button: 'bg-error', text: 'text-on-error' },
   }[variant];
   const inactive = disabled || isLoading;
 
   return (
-    <TouchableOpacity
+    <Touch
       accessibilityRole="button"
       accessibilityState={{ disabled: inactive, busy: isLoading }}
       onPress={onPress}
       disabled={inactive}
-      className={`py-3 px-6 rounded-lg items-center justify-center ${inactive ? 'opacity-50' : ''} ${styles.button} ${className}`}
+      className={`min-h-14 py-4 px-6 rounded-2xl items-center justify-center ${styles.button} ${className}`}
     >
       {isLoading ? (
-        <ActivityIndicator color={variant === 'outline' ? '#18181B' : '#ffffff'} />
+        <ActivityIndicator
+          accessibilityLabel={title}
+          color={variant === 'primary' ? colors.onPrimary : colors.primary}
+        />
       ) : (
-        <Text className={`font-headline-md text-base ${styles.text} ${textClassName}`}>
+        <Text className={`text-base font-semibold text-center ${styles.text} ${textClassName}`}>
           {title}
         </Text>
       )}
-    </TouchableOpacity>
+    </Touch>
   );
 };

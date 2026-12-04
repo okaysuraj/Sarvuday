@@ -1,94 +1,75 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { CustomButton } from '../../components/forms/CustomButton';
+import { Text, View } from 'react-native';
+import { IconTile } from '../../components/common/Elements';
+import { Action, Screen } from '../../components/common/Screen';
+import { Touch } from '../../components/common/Touch';
+import { useDesign } from '../../design/theme';
 
 export default function RoleSelectionScreen() {
   const router = useRouter();
-  const [selectedRole, setSelectedRole] = useState<'patient' | 'therapist' | null>(null);
-
-  const handleContinue = () => {
-    if (selectedRole) {
-      router.push({
-        pathname: '/(auth)/sign-up',
-        params: { role: selectedRole },
-      });
-    }
-  };
-
+  const { colors } = useDesign();
+  const [role, setRole] = useState<'patient' | 'therapist' | null>(null);
   return (
-    <SafeAreaView className="flex-1 bg-surface">
-      <View className="px-6 pt-4 pb-8 flex-1">
-        <TouchableOpacity onPress={() => router.back()} className="mb-6 w-10 h-10 justify-center">
-          <Ionicons name="arrow-back" size={24} color="#1b1b20" />
-        </TouchableOpacity>
-
-        <Text className="font-headline-md text-on-surface text-3xl font-bold mb-2">
-          Who are you?
-        </Text>
-        <Text className="font-body-md text-on-surface-variant text-base mb-10">
-          Select your role to get the best experience tailored for you.
-        </Text>
-
-        <View className="gap-6 flex-1">
-          <TouchableOpacity
-            onPress={() => setSelectedRole('patient')}
-            className={`p-6 rounded-xl border-2 ${
-              selectedRole === 'patient'
-                ? 'border-primary bg-primary-fixed'
-                : 'border-outline-variant bg-surface-container-highest'
-            } flex-row items-center`}
+    <Screen title="What brings you here?" subtitle="Let’s make this space feel right for you.">
+      <View
+        accessibilityRole="radiogroup"
+        accessibilityLabel="Your account type"
+        className="gap-4 py-3"
+      >
+        {(
+          [
+            {
+              value: 'patient',
+              title: 'I’m looking for support',
+              description: 'Care, connection, and tools for your everyday wellbeing.',
+              icon: 'heart-outline',
+            },
+            {
+              value: 'therapist',
+              title: 'I’m here to provide care',
+              description: 'Connect with people and support their wellbeing.',
+              icon: 'medkit-outline',
+            },
+          ] as const
+        ).map((option) => (
+          <Touch
+            key={option.value}
+            onPress={() => setRole(option.value)}
+            accessibilityRole="radio"
+            accessibilityState={{ checked: role === option.value }}
+            className={
+              'p-5 rounded-3xl gap-4 border ' +
+              (role === option.value
+                ? 'bg-secondary-container border-primary'
+                : 'bg-surface border-transparent')
+            }
           >
-            <View className="w-12 h-12 rounded-full bg-primary-fixed-dim items-center justify-center mr-4">
-              <Ionicons name="person" size={24} color="#002da5" />
+            <View className="flex-row items-center justify-between">
+              <IconTile name={option.icon} size={52} />
+              <Ionicons
+                name={role === option.value ? 'checkmark-circle' : 'ellipse-outline'}
+                size={24}
+                color={role === option.value ? colors.primary : colors.muted}
+              />
             </View>
-            <View className="flex-1">
-              <Text className="font-headline-md font-bold text-lg text-on-surface">
-                I'm looking for help
-              </Text>
-              <Text className="font-body-md text-on-surface-variant text-sm mt-1">
-                Patient / User
-              </Text>
-            </View>
-            {selectedRole === 'patient' && (
-              <Ionicons name="checkmark-circle" size={24} color="#002da5" />
-            )}
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            onPress={() => setSelectedRole('therapist')}
-            className={`p-6 rounded-xl border-2 ${
-              selectedRole === 'therapist'
-                ? 'border-primary bg-primary-fixed'
-                : 'border-outline-variant bg-surface-container-highest'
-            } flex-row items-center`}
-          >
-            <View className="w-12 h-12 rounded-full bg-tertiary-fixed-dim items-center justify-center mr-4">
-              <Ionicons name="medical" size={24} color="#5a3039" />
-            </View>
-            <View className="flex-1">
-              <Text className="font-headline-md font-bold text-lg text-on-surface">
-                I'm a Therapist
-              </Text>
-              <Text className="font-body-md text-on-surface-variant text-sm mt-1">
-                Provide care and support
-              </Text>
-            </View>
-            {selectedRole === 'therapist' && (
-              <Ionicons name="checkmark-circle" size={24} color="#002da5" />
-            )}
-          </TouchableOpacity>
-        </View>
-
-        <CustomButton
-          title="Continue"
-          onPress={handleContinue}
-          disabled={!selectedRole}
-          className="mt-auto"
-        />
+            <Text className="text-xl font-semibold tracking-tight text-on-surface">
+              {option.title}
+            </Text>
+            <Text className="text-base leading-6 text-on-surface-variant">
+              {option.description}
+            </Text>
+          </Touch>
+        ))}
       </View>
-    </SafeAreaView>
+      <Action
+        title="Continue"
+        disabled={!role}
+        onPress={() => {
+          if (role) router.push({ pathname: '/(auth)/sign-up', params: { role } });
+        }}
+      />
+    </Screen>
   );
 }

@@ -1,45 +1,45 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert, ScrollView, Text, TouchableOpacity, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Text, View } from 'react-native';
 import { authApi } from '../../api/auth';
+import { Screen } from '../../components/common/Screen';
+import { Touch } from '../../components/common/Touch';
 import { CustomButton } from '../../components/forms/CustomButton';
 import { CustomInput } from '../../components/forms/CustomInput';
-
+import { useDesign } from '../../design/theme';
+import { errorMessage } from '../../hooks/use-api-resource';
 import { useAuthStore } from '../../store/authStore';
 
 export default function SignUpScreen() {
   const router = useRouter();
   const { role } = useLocalSearchParams<{ role: string }>();
+  const { colors } = useDesign();
   const login = useAuthStore((state) => state.login);
-
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
-  const [showPassword, setShowPassword] = useState(false);
-
-  const handleSignUp = async () => {
-    if (!name || !email || !password) {
-      Alert.alert('Error', 'Please fill in all fields');
+  const [visible, setVisible] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState('');
+  const signUp = async () => {
+    if (loading) return;
+    if (!name.trim() || !email.trim() || !password) {
+      setError('Add your name, email, and a password to continue.');
       return;
     }
-
-    setIsLoading(true);
+    setLoading(true);
+    setError('');
     try {
       const userType = role === 'therapist' ? 'therapist' : 'patient';
       const response = await authApi.signUp({
-        name,
-        email,
+        name: name.trim(),
+        email: email.trim(),
         password,
         user_type: userType,
       });
-      if (!response.backendData.user_id || !response.backendData.access_token) {
+      if (!response.backendData.user_id || !response.backendData.access_token)
         throw new Error('The server returned an incomplete registration response.');
-      }
-
-      // Store user info and token from backend
       login(
         {
           uid: response.firebaseUser.uid,
@@ -51,98 +51,85 @@ export default function SignUpScreen() {
         },
         response.backendData.access_token,
       );
-
-      // Go to intake profile for patients, or dashboard for therapists
-      if (userType === 'patient') {
-        router.replace('/intake' as any);
-      } else {
-        router.replace('/');
-      }
-    } catch (error: any) {
-      Alert.alert(
-        'Sign Up Failed',
-        error?.response?.data?.detail || error.message || 'Something went wrong. Please try again.',
-      );
+      router.replace(userType === 'patient' ? '/intake' : '/');
+    } catch (cause) {
+      setError(errorMessage(cause));
     } finally {
-      setIsLoading(false);
+      setLoading(false);
     }
   };
-
   return (
-    <SafeAreaView className="flex-1 bg-surface">
-      <ScrollView contentContainerStyle={{ flexGrow: 1 }} className="px-6 pt-4 pb-8">
-        <TouchableOpacity onPress={() => router.back()} className="mb-6 w-10 h-10 justify-center">
-          <Ionicons name="arrow-back" size={24} color="#1b1b20" />
-        </TouchableOpacity>
-
-        <Text className="font-headline-md text-on-surface text-3xl font-bold mb-2">
-          Create Account
-        </Text>
-        <Text className="font-body-md text-on-surface-variant text-base mb-8">
-          Sign up as a {role === 'therapist' ? 'Therapist' : 'Patient'} to begin your journey.
-        </Text>
-
-        <View className="gap-4 mb-6">
+    <Screen
+      title="Your next chapter"
+      subtitle={
+        role === 'therapist'
+          ? 'Create your therapist account and make room for care.'
+          : 'A little care starts with a little about you.'
+      }
+      keyboard
+    >
+      <View className="gap-5 mt-2">
+        <CustomInput
+          label="Your name"
+          placeholder="How should we call you?"
+          autoComplete="name"
+          value={name}
+          onChangeText={setName}
+        />
+        <CustomInput
+          label="Email address"
+          placeholder="you@example.com"
+          keyboardType="email-address"
+          autoComplete="email"
+          autoCapitalize="none"
+          autoCorrect={false}
+          value={email}
+          onChangeText={setEmail}
+        />
+        <View>
           <CustomInput
-            label="Full Name"
-            placeholder="Enter your full name"
-            value={name}
-            onChangeText={setName}
+            label="Password"
+            placeholder="Create a password"
+            autoComplete="new-password"
+            secureTextEntry={!visible}
+            value={password}
+            onChangeText={setPassword}
+            className="pr-14"
           />
-          <CustomInput
-            label="Email Address"
-            placeholder="Enter your email"
-            keyboardType="email-address"
-            autoCapitalize="none"
-            value={email}
-            onChangeText={setEmail}
-          />
-          <View>
-            <CustomInput
-              label="Password"
-              placeholder="Create a password"
-              secureTextEntry={!showPassword}
-              value={password}
-              onChangeText={setPassword}
-            />
-            <TouchableOpacity
-              className="absolute right-4 top-[38px] p-2"
-              onPress={() => setShowPassword(!showPassword)}
+          <View className="absolute right-1 top-8">
+            <Touch
+              onPress={() => setVisible((value) => !value)}
+              accessibilityLabel={visible ? 'Hide password' : 'Show password'}
+              className="w-12 h-12 items-center justify-center"
             >
-              <Ionicons name={showPassword ? 'eye-off' : 'eye'} size={20} color="#747687" />
-            </TouchableOpacity>
+              <Ionicons
+                name={visible ? 'eye-off-outline' : 'eye-outline'}
+                size={21}
+                color={colors.muted}
+              />
+            </Touch>
           </View>
         </View>
-
-        <View className="flex-row items-start mb-8 pr-4">
-          <Ionicons
-            name="information-circle-outline"
-            size={20}
-            color="#747687"
-            className="mt-1 mr-2"
-          />
-          <Text className="font-body-md text-on-surface-variant text-xs leading-5 flex-1">
-            By signing up, you agree to our Terms of Service, Privacy Policy, and Data Usage
-            Guidelines.
-          </Text>
-        </View>
-
-        <CustomButton
-          title="Sign Up"
-          onPress={handleSignUp}
-          isLoading={isLoading}
-          className="mb-8"
-        />
-
-        <View className="flex-row justify-center items-center mt-auto">
-          <Text className="text-on-surface-variant font-body-md mr-1">
-            Already have an account?
-          </Text>
-          <TouchableOpacity onPress={() => router.push('/(auth)/login')}>
-            <Text className="text-primary font-label-bold font-bold">Sign in</Text>
-          </TouchableOpacity>
-        </View>
-      </ScrollView>
-    </SafeAreaView>
+      </View>
+      <Text className="text-xs leading-5 text-on-surface-variant py-2">
+        By creating an account, you agree to our Terms of Service, Privacy Policy, and Data Usage
+        Guidelines.
+      </Text>
+      {!!error && (
+        <Text accessibilityRole="alert" className="text-sm text-error leading-5">
+          {error}
+        </Text>
+      )}
+      <CustomButton title="Create account" isLoading={loading} onPress={() => void signUp()} />
+      <View className="flex-row flex-wrap justify-center items-center gap-1 mt-2">
+        <Text className="text-sm text-on-surface-variant">Already part of Sarvuday?</Text>
+        <Touch
+          onPress={() => router.push('/(auth)/login')}
+          className="min-h-11 justify-center px-2"
+        >
+          <Text className="text-primary text-sm font-semibold">Sign in</Text>
+        </Touch>
+      </View>
+    </Screen>
   );
 }

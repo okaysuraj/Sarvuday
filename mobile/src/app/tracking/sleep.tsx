@@ -38,7 +38,13 @@ export default function SleepTrackingScreen() {
   }
 
   return (
-    <Screen title="Sleep tracking" subtitle="Record your sleep and review earlier entries.">
+    <Screen
+      title="Sleep tracking"
+      subtitle="Record your sleep and review earlier entries."
+      keyboard
+      onRefresh={state.reload}
+      refreshing={state.refreshing}
+    >
       <Card>
         <CustomInput
           label="Hours slept"

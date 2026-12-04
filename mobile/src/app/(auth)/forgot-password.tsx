@@ -1,72 +1,69 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Text, TouchableOpacity, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { Text } from 'react-native';
 import { authApi } from '../../api/auth';
-import { CustomButton } from '../../components/forms/CustomButton';
+import { IconTile } from '../../components/common/Elements';
+import { Action, Card, Screen } from '../../components/common/Screen';
 import { CustomInput } from '../../components/forms/CustomInput';
+import { errorMessage } from '../../hooks/use-api-resource';
 
 export default function ForgotPasswordScreen() {
   const router = useRouter();
   const [email, setEmail] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
-  const [isSent, setIsSent] = useState(false);
-
-  const handleSendLink = async () => {
-    if (!email) {
-      Alert.alert('Error', 'Please enter your email');
-      return;
-    }
-
-    setIsLoading(true);
+  const [loading, setLoading] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
+  const send = async () => {
+    if (!email.trim() || loading) return;
+    setLoading(true);
+    setError('');
     try {
-      await authApi.forgotPassword(email);
-      setIsSent(true);
-    } catch (error) {
-      Alert.alert('Error', 'Something went wrong. Please try again.');
+      await authApi.forgotPassword(email.trim());
+      setSent(true);
+    } catch (cause) {
+      setError(errorMessage(cause));
     } finally {
-      setIsLoading(false);
+      setLoading(false);
     }
   };
-
   return (
-    <SafeAreaView className="flex-1 bg-surface">
-      <View className="px-6 pt-4 pb-8 flex-1">
-        <TouchableOpacity onPress={() => router.back()} className="mb-6 w-10 h-10 justify-center">
-          <Ionicons name="arrow-back" size={24} color="#1b1b20" />
-        </TouchableOpacity>
-
-        <Text className="font-headline-md text-on-surface text-3xl font-bold mb-2">
-          Forgot Password?
-        </Text>
-        <Text className="font-body-md text-on-surface-variant text-base mb-8">
-          {isSent
-            ? "We've sent a password reset link to your email."
-            : "Enter your email address and we'll send you a link to reset your password."}
-        </Text>
-
-        {!isSent ? (
-          <>
-            <CustomInput
-              label="Email Address"
-              placeholder="Enter your email"
-              keyboardType="email-address"
-              autoCapitalize="none"
-              value={email}
-              onChangeText={setEmail}
-              containerClassName="mb-8"
-            />
-            <CustomButton title="Send Reset Link" onPress={handleSendLink} isLoading={isLoading} />
-          </>
-        ) : (
-          <CustomButton
-            title="Back to Login"
-            onPress={() => router.replace('/(auth)/login')}
-            variant="outline"
+    <Screen
+      title={sent ? 'Check your inbox' : 'A fresh start'}
+      subtitle={sent ? 'Your next step is on its way.' : 'We’ll help you get back to your space.'}
+      keyboard
+    >
+      <IconTile name={sent ? 'mail-open-outline' : 'key-outline'} size={64} />
+      {sent ? (
+        <Card>
+          <Text accessibilityLiveRegion="polite" className="text-base leading-6 text-on-surface">
+            If an account uses {email}, you’ll receive a link to reset your password.
+          </Text>
+          <Action title="Back to sign in" onPress={() => router.replace('/(auth)/login')} />
+        </Card>
+      ) : (
+        <>
+          <CustomInput
+            label="Email address"
+            placeholder="you@example.com"
+            keyboardType="email-address"
+            autoCapitalize="none"
+            autoComplete="email"
+            value={email}
+            onChangeText={setEmail}
           />
-        )}
-      </View>
-    </SafeAreaView>
+          {!!error && (
+            <Text accessibilityRole="alert" className="text-sm text-error">
+              {error}
+            </Text>
+          )}
+          <Action
+            title="Send reset link"
+            isLoading={loading}
+            disabled={!email.trim()}
+            onPress={() => void send()}
+          />
+        </>
+      )}
+    </Screen>
   );
 }

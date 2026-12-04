@@ -1,8 +1,16 @@
 import { Stack } from 'expo-router';
+import { useDesign } from '../../design/theme';
 
 export default function AuthLayout() {
+  const { reduceMotion, colors } = useDesign();
   return (
-    <Stack screenOptions={{ headerShown: false }}>
+    <Stack
+      screenOptions={{
+        headerShown: false,
+        animation: reduceMotion ? 'fade' : 'default',
+        contentStyle: { backgroundColor: colors.background },
+      }}
+    >
       <Stack.Screen name="welcome" />
       <Stack.Screen name="role-selection" />
       <Stack.Screen name="login" />

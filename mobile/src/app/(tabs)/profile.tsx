@@ -1,108 +1,189 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useRouter } from 'expo-router';
-import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { Text, View } from 'react-native';
+import { IconTile, SectionTitle, SettingRow } from '../../components/common/Elements';
+import { Screen } from '../../components/common/Screen';
+import { Touch } from '../../components/common/Touch';
+import { useDesign } from '../../design/theme';
 import useAuthStore from '../../store/authStore';
 
 export default function ProfileScreen() {
   const router = useRouter();
+  const { colors } = useDesign();
   const { user, logout } = useAuthStore();
-
-  const handleLogout = async () => {
-    await logout();
-    router.replace('/(auth)/welcome');
-  };
-
+  const role = user?.role || 'patient';
   return (
-    <View className="flex-1 bg-background">
-      {/* Editorial Header */}
-      <View className="flex-row justify-between items-center px-5 pt-12 pb-4 bg-background border-b border-outline">
-        <Text className="text-on-surface font-semibold text-base tracking-tight">
-          Account & Settings
-        </Text>
-        <TouchableOpacity
-          onPress={handleLogout}
-          className="px-3 py-1 rounded-lg border border-outline bg-surface"
-        >
-          <Text className="text-xs font-medium text-error">Sign Out</Text>
-        </TouchableOpacity>
-      </View>
-
-      <ScrollView className="flex-1 px-5 py-6" contentContainerStyle={{ paddingBottom: 100 }}>
-        {/* Profile Card */}
-        <View className="bg-surface border border-outline rounded-2xl p-6 mb-6 flex-row items-center gap-4">
-          <View className="w-16 h-16 rounded-full border border-outline bg-secondary-container items-center justify-center">
-            <Ionicons name="person-outline" size={28} color="#2E4B3E" />
-          </View>
-          <View className="flex-1">
-            <Text className="text-on-surface text-lg font-bold tracking-tight">
-              {user?.name || 'Member Profile'}
+    <Screen title="Your space" subtitle="Your wellbeing, on your terms." back={false}>
+      <Touch
+        onPress={() => router.push('/profile/edit')}
+        accessibilityLabel="Edit your profile"
+        className="bg-surface rounded-3xl p-5 flex-row items-center gap-4"
+      >
+        <IconTile name="person-outline" size={62} />
+        <View className="flex-1 gap-1">
+          <Text className="text-xl font-bold tracking-tight text-on-surface">
+            {user?.name || 'Your profile'}
+          </Text>
+          {user?.email && (
+            <Text className="text-sm text-on-surface-variant" numberOfLines={2}>
+              {user.email}
             </Text>
-            <Text className="text-on-surface-variant text-xs mt-0.5">
-              {user?.email || 'member@sarvuday.com'}
-            </Text>
-            <View className="mt-2 self-start px-2 py-0.5 rounded-full bg-surface-container border border-outline">
-              <Text className="text-[10px] font-semibold text-on-surface-variant uppercase tracking-wider">
-                {user?.role === 'therapist' ? 'Clinical Provider' : 'Active Member'}
-              </Text>
-            </View>
-          </View>
-        </View>
-
-        {/* Account Settings List */}
-        <Text className="text-on-surface-variant text-xs font-semibold uppercase tracking-wider mb-3 px-1">
-          Preferences
-        </Text>
-
-        <View className="bg-surface border border-outline rounded-2xl overflow-hidden mb-6">
-          <TouchableOpacity
-            onPress={() => router.push('/profile/edit')}
-            className="p-4 flex-row items-center justify-between border-b border-outline"
-          >
-            <View className="flex-row items-center gap-3">
-              <View className="w-8 h-8 rounded-lg bg-surface-container items-center justify-center">
-                <Ionicons name="create-outline" size={16} color="#18181B" />
-              </View>
-              <Text className="text-sm font-medium text-on-surface">Edit Personal Information</Text>
-            </View>
-            <Ionicons name="chevron-forward" size={16} color="#8E8D9A" />
-          </TouchableOpacity>
-
-          <TouchableOpacity
-            onPress={() => router.push('/(tabs)/wallet')}
-            className="p-4 flex-row items-center justify-between border-b border-outline"
-          >
-            <View className="flex-row items-center gap-3">
-              <View className="w-8 h-8 rounded-lg bg-surface-container items-center justify-center">
-                <Ionicons name="card-outline" size={16} color="#18181B" />
-              </View>
-              <Text className="text-sm font-medium text-on-surface">Billing & Consultations</Text>
-            </View>
-            <Ionicons name="chevron-forward" size={16} color="#8E8D9A" />
-          </TouchableOpacity>
-
-          <TouchableOpacity className="p-4 flex-row items-center justify-between">
-            <View className="flex-row items-center gap-3">
-              <View className="w-8 h-8 rounded-lg bg-surface-container items-center justify-center">
-                <Ionicons name="shield-checkmark-outline" size={16} color="#18181B" />
-              </View>
-              <Text className="text-sm font-medium text-on-surface">Data Privacy & Consent</Text>
-            </View>
-            <Ionicons name="chevron-forward" size={16} color="#8E8D9A" />
-          </TouchableOpacity>
-        </View>
-
-        {/* Emergency Resources */}
-        <View className="bg-surface-container border border-outline rounded-2xl p-5 mb-6">
-          <View className="flex-row items-center gap-2 mb-1.5">
-            <Ionicons name="alert-circle-outline" size={16} color="#932924" />
-            <Text className="text-xs font-semibold text-error">Crisis Hotline Notice</Text>
-          </View>
-          <Text className="text-[11px] text-on-surface-variant leading-relaxed">
-            Need urgent assistance? Reach out to the national mental health crisis helpline by
-            calling or texting 988 anytime.
+          )}
+          <Text className="text-xs font-medium text-primary mt-1">
+            {role === 'therapist'
+              ? 'Therapist account'
+              : role === 'admin'
+                ? 'Administrator'
+                : 'Sarvuday member'}
           </Text>
         </View>
-      </ScrollView>
-    </View>
+        <Ionicons name="chevron-forward" size={18} color={colors.muted} accessible={false} />
+      </Touch>
+      <SectionTitle title="Explore your space" />
+      <View className="bg-surface rounded-3xl overflow-hidden">
+        <SettingRow
+          title="All your tools"
+          subtitle="Every part of your account, in one place"
+          icon="grid-outline"
+          last
+          onPress={() => router.push('/library')}
+        />
+      </View>
+      <SectionTitle
+        title={
+          role === 'admin'
+            ? 'Platform management'
+            : role === 'therapist'
+              ? 'Your practice'
+              : 'Your wellbeing'
+        }
+      />
+      <View className="bg-surface rounded-3xl overflow-hidden">
+        {role === 'admin' ? (
+          <>
+            <SettingRow
+              title="Registered users"
+              icon="people-outline"
+              onPress={() => router.push('/admin/users')}
+            />
+            <SettingRow
+              title="Therapist approvals"
+              icon="checkmark-circle-outline"
+              onPress={() => router.push('/admin/therapist_verification')}
+            />
+            <SettingRow
+              title="Moderation queue"
+              icon="shield-outline"
+              last
+              onPress={() => router.push('/admin/moderation')}
+            />
+          </>
+        ) : (
+          <>
+            <SettingRow
+              title="Appointments"
+              icon="calendar-outline"
+              onPress={() => router.push('/(tabs)/appointments')}
+            />
+            {role === 'therapist' ? (
+              <>
+                <SettingRow
+                  title="Your patients"
+                  icon="people-outline"
+                  onPress={() => router.push('/counsellor/patients')}
+                />
+                <SettingRow
+                  title="Payout records"
+                  icon="wallet-outline"
+                  last
+                  onPress={() => router.push('/finance/revenue-dashboard')}
+                />
+              </>
+            ) : (
+              <>
+                <SettingRow
+                  title="Journal & reflections"
+                  icon="book-outline"
+                  tone="lavender"
+                  onPress={() => router.push('/(tabs)/journal')}
+                />
+                <SettingRow
+                  title="Mood history"
+                  icon="analytics-outline"
+                  tone="blue"
+                  onPress={() => router.push('/tracking/history')}
+                />
+                <SettingRow
+                  title="Exercises"
+                  icon="flower-outline"
+                  last
+                  onPress={() => router.push('/(tabs)/exercises')}
+                />
+              </>
+            )}
+          </>
+        )}
+      </View>
+      <SectionTitle title="Account & preferences" />
+      <View className="bg-surface rounded-3xl overflow-hidden">
+        <SettingRow
+          title="Personal information"
+          icon="person-circle-outline"
+          onPress={() => router.push('/profile/edit')}
+        />
+        <SettingRow
+          title="Wallet & payments"
+          icon="wallet-outline"
+          tone="blue"
+          onPress={() => router.push('/finance/wallet')}
+        />
+        {role === 'patient' && (
+          <SettingRow
+            title="Care preferences"
+            icon="options-outline"
+            onPress={() => router.push('/patient/preferences_setup')}
+          />
+        )}
+        <SettingRow
+          title="Privacy & consent"
+          icon="shield-checkmark-outline"
+          onPress={() => router.push('/settings/privacy')}
+        />
+        <SettingRow
+          title="Language"
+          icon="language-outline"
+          tone="lavender"
+          onPress={() => router.push('/settings/language')}
+        />
+        <SettingRow
+          title="Notifications"
+          icon="notifications-outline"
+          tone="pink"
+          last
+          onPress={() => router.push('/(tabs)/notifications')}
+        />
+      </View>
+      <View className="bg-surface rounded-3xl overflow-hidden mt-3">
+        <SettingRow
+          title="Get urgent support"
+          icon="help-buoy-outline"
+          tone="pink"
+          onPress={() => router.push('/emergency/hub')}
+        />
+        <SettingRow
+          title="Sign out"
+          icon="log-out-outline"
+          last
+          destructive
+          onPress={() => {
+            logout();
+            router.replace('/(auth)/welcome');
+          }}
+        />
+      </View>
+      <Text className="text-center text-xs text-on-surface-variant py-4">
+        A little care. Every day.
+      </Text>
+    </Screen>
   );
 }

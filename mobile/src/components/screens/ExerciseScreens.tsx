@@ -1,5 +1,6 @@
+import { AppList } from '../common/Scroll';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { FlatList, Linking, Text } from 'react-native';
+import { Linking, Text } from 'react-native';
 import { useApiResource } from '../../hooks/use-api-resource';
 import { Action, Card, RequestState, Screen } from '../common/Screen';
 
@@ -13,7 +14,9 @@ export function ExerciseLibrary() {
       scroll={false}
     >
       <RequestState loading={state.loading} error={state.error} retry={state.reload} />
-      <FlatList
+      <AppList
+        refreshing={state.refreshing}
+        onRefresh={state.reload}
         data={state.data || []}
         keyExtractor={(exercise: any) => exercise.id}
         initialNumToRender={6}
@@ -50,7 +53,11 @@ export function ExerciseDetail() {
   const state = useApiResource(id ? `/exercises/${encodeURIComponent(id)}` : null);
   const exercise = state.data;
   return (
-    <Screen title={exercise?.title || 'Exercise'}>
+    <Screen
+      title={exercise?.title || 'Exercise'}
+      onRefresh={state.reload}
+      refreshing={state.refreshing}
+    >
       <RequestState loading={state.loading} error={state.error} retry={state.reload} />
       {exercise && (
         <Card>

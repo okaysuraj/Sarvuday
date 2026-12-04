@@ -1,102 +1,56 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { Text, TouchableOpacity, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { CustomButton } from '../../components/forms/CustomButton';
-
-const MOODS = [
-  {
-    label: 'Awful',
-    emoji: '😫',
-    color: 'bg-error-container',
-    activeBorder: 'border-error',
-  },
-  {
-    label: 'Sad',
-    emoji: '😔',
-    color: 'bg-surface-variant',
-    activeBorder: 'border-outline',
-  },
-  {
-    label: 'Neutral',
-    emoji: '😐',
-    color: 'bg-secondary-container',
-    activeBorder: 'border-secondary',
-  },
-  {
-    label: 'Good',
-    emoji: '😌',
-    color: 'bg-primary-fixed',
-    activeBorder: 'border-primary',
-  },
-  {
-    label: 'Great',
-    emoji: '😊',
-    color: 'bg-tertiary-fixed',
-    activeBorder: 'border-tertiary',
-  },
-];
+import { Text, View } from 'react-native';
+import { IconTile } from '../../components/common/Elements';
+import { MOODS, MoodSelector } from '../../components/common/MoodSelector';
+import { Action, Card, Screen } from '../../components/common/Screen';
 
 export default function MoodCheckInScreen() {
   const router = useRouter();
-  const [selectedMood, setSelectedMood] = useState<number | null>(null);
-
-  const handleNext = () => {
-    if (selectedMood !== null) {
-      router.push({
-        pathname: '/tracking/emotion-wheel',
-        params: { moodIndex: selectedMood },
-      });
-    }
-  };
-
+  const { moodIndex } = useLocalSearchParams<{ moodIndex?: string }>();
+  const initial = moodIndex !== undefined && /^[0-4]$/.test(moodIndex) ? Number(moodIndex) : null;
+  const [selectedMood, setSelectedMood] = useState<number | null>(initial);
   return (
-    <SafeAreaView className="flex-1 bg-surface">
-      <View className="flex-row items-center px-4 py-3 border-b border-surface-variant bg-surface">
-        <TouchableOpacity onPress={() => router.back()} className="w-10 h-10 justify-center">
-          <Ionicons name="close" size={24} color="#1b1b20" />
-        </TouchableOpacity>
-        <Text className="font-headline-md text-on-surface font-bold text-xl ml-2 flex-1">
-          Check-In
+    <Screen title="A moment for you" subtitle="There’s no right or wrong way to feel.">
+      <View className="items-center gap-4 py-7">
+        <IconTile name="heart-outline" size={78} />
+        <Text className="text-xs tracking-widest font-semibold text-primary">
+          YOUR DAILY CHECK-IN
         </Text>
       </View>
-
-      <View className="flex-1 px-6 pt-12 items-center">
-        <Text className="font-headline-md text-on-surface text-3xl font-bold mb-4 text-center">
+      <Card>
+        <Text className="text-2xl font-bold tracking-tight text-on-surface text-center">
           How are you feeling right now?
         </Text>
-        <Text className="font-body-md text-on-surface-variant text-base mb-12 text-center">
-          Select the option that best matches your current mood.
+        <Text className="text-base leading-6 text-on-surface-variant text-center mb-3">
+          Take a breath. Notice what’s here.
         </Text>
-
-        <View className="flex-row flex-wrap justify-center gap-6 mb-12">
-          {MOODS.map((mood, idx) => (
-            <TouchableOpacity
-              key={idx}
-              onPress={() => setSelectedMood(idx)}
-              className="items-center"
-            >
-              <View
-                className={`w-20 h-20 rounded-full items-center justify-center mb-2 border-4 ${
-                  selectedMood === idx ? mood.activeBorder : 'border-transparent'
-                } ${mood.color}`}
-              >
-                <Text className="text-4xl">{mood.emoji}</Text>
-              </View>
-              <Text
-                className={`font-label-bold text-sm ${selectedMood === idx ? 'text-on-surface font-bold' : 'text-on-surface-variant'}`}
-              >
-                {mood.label}
-              </Text>
-            </TouchableOpacity>
-          ))}
+        <MoodSelector value={selectedMood} onChange={setSelectedMood} />
+        <View className="min-h-14 justify-center">
+          <Text
+            accessibilityLiveRegion="polite"
+            className="text-primary text-center text-base font-semibold"
+          >
+            {selectedMood === null
+              ? 'Choose the feeling closest to yours'
+              : 'Feeling ' + MOODS[selectedMood].label.toLowerCase() + '. That’s okay.'}
+          </Text>
         </View>
-      </View>
-
-      <View className="p-6 border-t border-surface-variant bg-surface">
-        <CustomButton title="Continue" onPress={handleNext} disabled={selectedMood === null} />
-      </View>
-    </SafeAreaView>
+      </Card>
+      <Action
+        title="Continue"
+        disabled={selectedMood === null}
+        onPress={() => {
+          if (selectedMood !== null)
+            router.push({
+              pathname: '/tracking/emotion-wheel',
+              params: { moodIndex: selectedMood },
+            });
+        }}
+      />
+      <Text className="text-sm leading-6 text-on-surface-variant text-center px-4">
+        You can add more detail in the next step, or simply save your mood.
+      </Text>
+    </Screen>
   );
 }

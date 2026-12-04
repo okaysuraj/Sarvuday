@@ -6,7 +6,7 @@ import { Card, RequestState, Screen } from '../common/Screen';
 export function InsightsScreen() {
   const state = useApiResource('/ai-insights/summary');
   return (
-    <Screen title="Your recorded insights">
+    <Screen onRefresh={state.reload} refreshing={state.refreshing} title="Your recorded insights">
       <RequestState loading={state.loading} error={state.error} retry={state.reload} />
       {state.data && (
         <Card>

@@ -1,6 +1,7 @@
-import { useLocalSearchParams } from 'expo-router';
+import { AppList } from '../common/Scroll';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useState } from 'react';
-import { FlatList, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { apiClient } from '../../api/client';
 import { errorMessage, useApiResource } from '../../hooks/use-api-resource';
 import { Action, Card, RequestState, Screen } from '../common/Screen';
@@ -11,7 +12,9 @@ export function UserDirectoryScreen() {
   return (
     <Screen title="Registered users" scroll={false}>
       <RequestState loading={state.loading} error={state.error} retry={state.reload} />
-      <FlatList
+      <AppList
+        refreshing={state.refreshing}
+        onRefresh={state.reload}
         data={users}
         keyExtractor={(user: any) => user.user_id}
         initialNumToRender={8}
@@ -19,7 +22,9 @@ export function UserDirectoryScreen() {
         windowSize={5}
         contentContainerStyle={{ padding: 20, gap: 16 }}
         ListEmptyComponent={
-          !state.loading && !state.error ? <Text>No users in the returned results.</Text> : null
+          !state.loading && !state.error ? (
+            <Text className="text-on-surface-variant">No users in the returned results.</Text>
+          ) : null
         }
         renderItem={({ item }: any) => (
           <Card>
@@ -88,6 +93,7 @@ export function ModerationScreen() {
 }
 
 export function CounsellorRecordsScreen() {
+  const router = useRouter();
   const state = useApiResource('/admin/counsellors?limit=100');
   const records = state.data?.counsellors || [];
   return (
@@ -108,6 +114,16 @@ export function CounsellorRecordsScreen() {
           <Text className="text-on-surface-variant">
             {record.is_approved ? 'Approved' : 'Awaiting approval'}
           </Text>
+          <Action
+            title="Review therapist record"
+            variant="secondary"
+            onPress={() =>
+              router.push({
+                pathname: '/admin/therapist_verification/[id]',
+                params: { id: record.user_id },
+              })
+            }
+          />
         </Card>
       ))}
     </Screen>

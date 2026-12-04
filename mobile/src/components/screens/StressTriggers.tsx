@@ -9,7 +9,7 @@ export function StressTriggers() {
   for (const entry of state.data || [])
     for (const trigger of entry.triggers || []) counts.set(trigger, (counts.get(trigger) || 0) + 1);
   return (
-    <Screen title="Recorded stress triggers">
+    <Screen onRefresh={state.reload} refreshing={state.refreshing} title="Recorded stress triggers">
       <RequestState loading={state.loading} error={state.error} retry={state.reload} />
       {[...counts].map(([trigger, count]) => (
         <Card key={trigger}>

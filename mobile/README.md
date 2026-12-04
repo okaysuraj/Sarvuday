@@ -42,6 +42,30 @@ Profile requests select the API route for the current account role. Assessment s
 
 Files ending in `.native.ts` or `.native.tsx` provide device implementations. Their plain `.ts` or `.tsx` siblings provide browser fallbacks. Keep both when changing Firebase, payments or calls.
 
+## Mobile design
+
+`src/design/theme.tsx` owns the light and dark palettes and accessibility preferences. It supplies the semantic NativeWind colors used throughout the app; use these tokens instead of hardcoded surfaces or text colors. The system font, large page titles, grouped surfaces and teal actions follow the local Apple design skill.
+
+Use `Screen` for safe areas, page headings, keyboard handling and scroll clearance. `Touch` provides immediate press feedback with an interruptible, critically damped spring. Reduced motion removes that scale response; reduced transparency and increased contrast use solid navigation surfaces. Expo BlurView supplies frosted navigation on iOS and web, with solid surfaces on Android.
+
+The five main tabs are Today, Care, Messages, Community and You. Appointments are available from Care, Today and You. Reuse the shared journal composer and community feed for their alternate routes so the same task behaves consistently wherever it is opened.
+
+All your tools, in You, provides role-specific access to the rest of the application. Features without backend support retain a clear unavailable state and a useful alternative; they do not show working-looking controls that silently discard changes.
+
+`AppScroll` and `AppList` own native momentum, keyboard dismissal, safe-area clearance and repeated-tab scroll-to-top. `Screen` keeps content under the floating toolbar, collapses the large title into the toolbar on scroll, and moves action footers into the scroll content on short screens or at larger native text sizes. Progress indicators animate with interruptible springs, and step changes use a short cross-fade. New messages do not force a conversation to the bottom while someone is reading older messages.
+
+The care context forms save the supported profile fields, thought reflections save to the journal, and every role's management views use the same controls. `route-config.ts` registers actual Expo Router screen names, including directories without layouts.
+
+## UI verification
+
+`npm run ui:audit` checks every UI route, reachable shared components, labeled inputs, actual navigator registrations, and controls without actions. It rejects raw touch or scroll implementations outside the shared components. `npm run ui:audit -- --report` refreshes [the route coverage table](UI_COVERAGE.md).
+
+For browser verification, run `npm run web -- --port 8081` in one terminal and `npm run ui:review` in another. The review uses Playwright with installed Chrome/Edge on Windows, or its Chromium browser elsewhere (`npx playwright install chromium`). Set `UI_BROWSER_PATH` for another browser executable or `UI_REVIEW_URL` for another local server address.
+
+The browser review visits every route across signed-out, patient, therapist and administrator states, tests narrow/dark/larger-text layouts, and exercises important save, retry, selection and scroll flows. All API and chat traffic is mocked; it does not create real accounts, send messages, charge payments, or update production data. Screenshots and the JSON report are saved in `test-results/ui/` and are ignored by Git. `--interactions-only` runs just the focused interaction checks.
+
+Physical-device validation is still required for native keyboard and back gestures, camera/microphone and Daily media, Stripe's native payment sheet, and frame pacing. Successful exports and browser results do not establish those hardware behaviors.
+
 ## Check and export
 
 From the repository root, `npm run check` verifies API contract freshness, the web build and mobile types. Use `npm run check:full` for all-platform exports. The root guide explains setup.

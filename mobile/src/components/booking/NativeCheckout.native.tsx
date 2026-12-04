@@ -6,6 +6,7 @@ import { Text } from 'react-native';
 import { apiClient } from '../../api/client';
 import { errorMessage, useApiResource } from '../../hooks/use-api-resource';
 import { Action, Card, RequestState, Screen } from '../common/Screen';
+import { IconTile } from '../common/Elements';
 
 export default function NativeCheckout() {
   const params = useLocalSearchParams<{
@@ -83,11 +84,9 @@ export default function NativeCheckout() {
       <RequestState loading={state.loading} error={state.error} retry={state.reload} />
       {!params.slotId && (
         <Card>
+          <IconTile name="card-outline" size={56} />
           <Text className="text-on-surface">Choose an available appointment time first.</Text>
-          <Action
-            title="Find a therapist"
-            onPress={() => router.replace('/(tabs)/therapists')}
-          />
+          <Action title="Find a therapist" onPress={() => router.replace('/(tabs)/therapists')} />
         </Card>
       )}
       {state.data && params.slotId && (
@@ -112,6 +111,7 @@ export default function NativeCheckout() {
                     : 'Pay and book session'
             }
             disabled={processing || !Number.isFinite(fee) || Number(fee) < 0}
+            isLoading={processing}
             onPress={pay}
           />
           <Text className="text-sm text-on-surface-variant">

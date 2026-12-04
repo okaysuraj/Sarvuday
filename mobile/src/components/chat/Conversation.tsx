@@ -1,6 +1,17 @@
 import { useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
-import { FlatList, KeyboardAvoidingView, Platform, Text, TextInput, View } from 'react-native';
+import {
+  ActivityIndicator,
+  FlatList,
+  Text,
+  TextInput,
+  useWindowDimensions,
+  View,
+} from 'react-native';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { AppList } from '../common/Scroll';
+import { Touch } from '../common/Touch';
+import { useDesign } from '../../design/theme';
 import { apiClient, BASE_URL } from '../../api/client';
 import { errorMessage } from '../../hooks/use-api-resource';
 import { useAuthStore } from '../../store/authStore';
@@ -8,6 +19,8 @@ import { Action, RequestState, Screen } from '../common/Screen';
 import { MessageBubble, MessageProps } from './MessageBubble';
 
 export default function Conversation() {
+  const { colors, reduceMotion } = useDesign();
+  const { height } = useWindowDimensions();
   const { id } = useLocalSearchParams<{ id: string }>();
   const isAi = id === 'ai' || id === 'ai-session';
   const userId = useAuthStore((state) => state.user?.user_id || state.user?.id);
@@ -21,6 +34,8 @@ export default function Conversation() {
   const [revision, setRevision] = useState(0);
   const focused = useRef(false);
   const list = useRef<FlatList<MessageProps>>(null);
+  const followLatest = useRef(true);
+  const [newMessages, setNewMessages] = useState(false);
   const refreshHuman = useRef<() => Promise<void>>(async () => {});
   useFocusEffect(
     useCallback(() => {
@@ -29,6 +44,8 @@ export default function Conversation() {
       setLoading(true);
       setError('');
       setMessages([]);
+      followLatest.current = true;
+      setNewMessages(false);
       let socket: WebSocket | null = null;
       let refreshing = false;
       const refresh = async () => {
@@ -122,6 +139,7 @@ export default function Conversation() {
     setSending(true);
     setError('');
     const content = input.trim();
+    followLatest.current = true;
     try {
       if (isAi) {
         const response = await apiClient.post('/ai/chat', {
@@ -148,7 +166,7 @@ export default function Conversation() {
         });
         if (focused.current) await refreshHuman.current();
       }
-      if (focused.current) setInput('');
+      if (focused.current) setInput((current) => (current.trim() === content ? '' : current));
     } catch (cause) {
       if (focused.current) setError(errorMessage(cause));
     } finally {
@@ -156,33 +174,14 @@ export default function Conversation() {
     }
   };
   return (
-    <Screen title={isAi ? 'AI companion' : 'Conversation'} scroll={false}>
-      <KeyboardAvoidingView
-        className="flex-1"
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-      >
-        <RequestState
-          loading={loading}
-          error={error}
-          retry={() => setRevision((value) => value + 1)}
-        />
-        <FlatList
-          ref={list}
-          data={messages}
-          keyExtractor={(message) => message.id}
-          renderItem={({ item }) => <MessageBubble message={item} />}
-          initialNumToRender={12}
-          maxToRenderPerBatch={8}
-          windowSize={5}
-          contentContainerStyle={{ padding: 16 }}
-          ListEmptyComponent={
-            !loading ? (
-              <Text className="text-on-surface-variant">No saved messages yet.</Text>
-            ) : null
-          }
-          onContentSizeChange={() => list.current?.scrollToEnd({ animated: false })}
-        />
-        <View className="p-4 border-t border-outline gap-3">
+    <Screen
+      title={isAi ? 'AI companion' : 'Conversation'}
+      subtitle={isAi ? 'A space to think out loud.' : 'Your conversation with your care team.'}
+      scroll={false}
+      compact
+      keyboard
+      footer={
+        <View className="flex-row items-end gap-3">
           <TextInput
             accessibilityLabel="Message"
             multiline
@@ -190,15 +189,71 @@ export default function Conversation() {
             value={input}
             onChangeText={setInput}
             placeholder="Write a message"
-            className="bg-surface border border-outline rounded-xl px-4 py-3 text-on-surface max-h-32"
+            placeholderTextColor={colors.muted}
+            selectionColor={colors.primary}
+            className="flex-1 bg-background border border-outline rounded-2xl px-4 py-3 text-base text-on-surface min-h-12"
+            style={{ maxHeight: Math.max(48, Math.min(128, height * 0.22)) }}
           />
-          <Action
-            title={sending ? 'Sending…' : 'Send'}
+          <Touch
+            accessibilityLabel="Send message"
+            accessibilityState={{ busy: sending }}
             disabled={sending || loading || !input.trim()}
+            className="w-12 h-12 rounded-full bg-primary items-center justify-center"
             onPress={() => void send()}
-          />
+          >
+            {sending ? (
+              <ActivityIndicator color={colors.onPrimary} />
+            ) : (
+              <Ionicons name="arrow-up" size={24} color={colors.onPrimary} accessible={false} />
+            )}
+          </Touch>
         </View>
-      </KeyboardAvoidingView>
+      }
+    >
+      <RequestState
+        loading={loading}
+        error={error}
+        retry={() => setRevision((value) => value + 1)}
+      />
+      <AppList
+        ref={list}
+        data={messages}
+        keyExtractor={(message) => message.id}
+        renderItem={({ item }) => <MessageBubble message={item} />}
+        initialNumToRender={12}
+        maxToRenderPerBatch={8}
+        windowSize={5}
+        contentContainerStyle={{ padding: 16 }}
+        onLayout={() => {
+          if (followLatest.current) list.current?.scrollToEnd({ animated: false });
+        }}
+        ListEmptyComponent={
+          !loading ? <Text className="text-on-surface-variant">No saved messages yet.</Text> : null
+        }
+        onScroll={(event) => {
+          const { contentSize, contentOffset, layoutMeasurement } = event.nativeEvent;
+          followLatest.current =
+            contentSize.height - contentOffset.y - layoutMeasurement.height < 96;
+          if (followLatest.current) setNewMessages(false);
+        }}
+        scrollEventThrottle={32}
+        onContentSizeChange={() => {
+          if (followLatest.current) list.current?.scrollToEnd({ animated: false });
+          else setNewMessages(true);
+        }}
+      />
+      {newMessages && (
+        <Touch
+          onPress={() => {
+            followLatest.current = true;
+            setNewMessages(false);
+            list.current?.scrollToEnd({ animated: !reduceMotion });
+          }}
+          className="absolute bottom-4 self-center rounded-full bg-secondary-container px-5 py-3 min-h-11"
+        >
+          <Text className="text-primary text-sm font-semibold">Jump to latest messages</Text>
+        </Touch>
+      )}
     </Screen>
   );
 }

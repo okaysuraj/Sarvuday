@@ -10,6 +10,7 @@ try {
     ['frontend', 'lint'],
     ['frontend', 'build'],
     ['mobile', 'typecheck'],
+    ['mobile', 'ui:audit'],
   ]) {
     console.log(`Checking ${app}: ${script}…`);
     npm(['run', script], resolve(root, app));

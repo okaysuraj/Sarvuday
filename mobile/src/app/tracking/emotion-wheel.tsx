@@ -1,17 +1,17 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useState } from 'react';
-import { Alert, ScrollView, Text, TouchableOpacity, View } from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import { useRef, useState } from 'react';
+import { Text, View } from 'react-native';
 import { trackingApi } from '../../api/tracking';
-import { CustomButton } from '../../components/forms/CustomButton';
+import { Action, Card, Screen } from '../../components/common/Screen';
+import { Touch } from '../../components/common/Touch';
+import { errorMessage } from '../../hooks/use-api-resource';
 
 const EMOTIONS = [
   'Joyful',
   'Content',
   'Proud',
   'Accepted',
-  'Powerful',
+  'Hopeful',
   'Peaceful',
   'Anxious',
   'Overwhelmed',
@@ -20,117 +20,129 @@ const EMOTIONS = [
   'Angry',
   'Frustrated',
   'Annoyed',
-  'Bitter',
+  'Restless',
   'Sad',
   'Lonely',
   'Guilty',
   'Disappointed',
   'Surprised',
   'Confused',
-  'Amazed',
+  'Grateful',
   'Excited',
 ];
-
 export default function EmotionWheelScreen() {
   const router = useRouter();
-  const { moodIndex } = useLocalSearchParams();
-  const [selectedEmotions, setSelectedEmotions] = useState<string[]>([]);
-  const [isSkipping, setIsSkipping] = useState(false);
-
-  const toggleEmotion = (emotion: string) => {
-    if (selectedEmotions.includes(emotion)) {
-      setSelectedEmotions(selectedEmotions.filter((e) => e !== emotion));
-    } else {
-      if (selectedEmotions.length < 3) {
-        setSelectedEmotions([...selectedEmotions, emotion]);
-      }
-    }
-  };
-
-  const handleNext = () => {
-    router.push({
-      pathname: '/tracking/journal',
-      params: {
-        moodIndex: moodIndex,
-        emotions: selectedEmotions.join(','),
-      },
-    });
-  };
-
-  const handleSkip = async () => {
-    setIsSkipping(true);
+  const { moodIndex } = useLocalSearchParams<{ moodIndex?: string }>();
+  const [emotions, setEmotions] = useState<string[]>([]);
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const [error, setError] = useState('');
+  const busy = useRef(false);
+  const valid = moodIndex !== undefined && /^[0-4]$/.test(moodIndex);
+  const save = async () => {
+    if (!valid || busy.current) return;
+    busy.current = true;
+    setSaving(true);
+    setError('');
     try {
-      if (moodIndex !== undefined) {
-        await trackingApi.logMood({
-          moodIndex: Number(moodIndex),
-          notes: selectedEmotions.length > 0 ? selectedEmotions.join(', ') : undefined,
-        });
-      }
-      router.push('/(tabs)');
-    } catch (e) {
-      Alert.alert('Error', 'Failed to save mood');
+      await trackingApi.logMood({
+        moodIndex: Number(moodIndex),
+        notes: emotions.length ? emotions.join(', ') : undefined,
+      });
+      setSaved(true);
+    } catch (cause) {
+      setError(errorMessage(cause));
     } finally {
-      setIsSkipping(false);
+      busy.current = false;
+      setSaving(false);
     }
   };
-
+  if (saved)
+    return (
+      <Screen title="You checked in." subtitle="That’s a little act of care.">
+        <Card>
+          <Text accessibilityLiveRegion="polite" className="text-xl font-semibold text-on-surface">
+            Your mood is saved
+          </Text>
+          <Text className="text-base leading-6 text-on-surface-variant">
+            Every check-in helps you notice your own patterns over time.
+          </Text>
+          <Action title="Back to Today" onPress={() => router.replace('/(tabs)')} />
+        </Card>
+      </Screen>
+    );
   return (
-    <SafeAreaView className="flex-1 bg-surface">
-      <View className="flex-row items-center px-4 py-3 border-b border-surface-variant bg-surface">
-        <TouchableOpacity onPress={() => router.back()} className="w-10 h-10 justify-center">
-          <Ionicons name="arrow-back" size={24} color="#1b1b20" />
-        </TouchableOpacity>
-        <Text className="font-headline-md text-on-surface font-bold text-xl ml-2 flex-1">
-          Detailed Check-In
-        </Text>
-      </View>
-
-      <ScrollView className="flex-1 px-6 pt-6">
-        <Text className="font-headline-md text-on-surface text-2xl font-bold mb-2">
-          What emotions are you experiencing?
-        </Text>
-        <Text className="font-body-md text-on-surface-variant text-base mb-8">
-          Select up to 3 specific emotions to better understand your feelings.
-        </Text>
-
-        <View className="flex-row flex-wrap gap-3 mb-8">
-          {EMOTIONS.map((emotion) => {
-            const isSelected = selectedEmotions.includes(emotion);
-            return (
-              <TouchableOpacity
-                key={emotion}
-                onPress={() => toggleEmotion(emotion)}
-                className={`px-4 py-3 rounded-full border-2 ${
-                  isSelected
-                    ? 'bg-primary border-primary'
-                    : 'bg-surface-container-highest border-outline-variant'
-                }`}
+    <Screen
+      title="Name the feeling"
+      subtitle="Sometimes there’s more than one. Choose up to three, or save your mood as it is."
+    >
+      <Text accessibilityLiveRegion="polite" className="text-sm font-semibold text-primary">
+        {emotions.length} of 3 selected
+      </Text>
+      <View className="flex-row flex-wrap gap-2">
+        {EMOTIONS.map((emotion) => {
+          const selected = emotions.includes(emotion);
+          return (
+            <Touch
+              key={emotion}
+              accessibilityRole="checkbox"
+              accessibilityState={{
+                checked: selected,
+                disabled: !selected && emotions.length === 3,
+              }}
+              disabled={!selected && emotions.length === 3}
+              onPress={() =>
+                setEmotions((current) =>
+                  selected ? current.filter((value) => value !== emotion) : [...current, emotion],
+                )
+              }
+              className={
+                'min-h-12 px-4 py-3 rounded-2xl ' + (selected ? 'bg-primary' : 'bg-surface')
+              }
+            >
+              <Text
+                className={
+                  'text-base font-medium ' + (selected ? 'text-on-primary' : 'text-on-surface')
+                }
               >
-                <Text
-                  className={`font-label-bold text-sm ${isSelected ? 'text-on-primary' : 'text-on-surface'}`}
-                >
-                  {emotion}
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
-        </View>
-
-        {selectedEmotions.length > 0 && (
-          <Text className="font-body-md text-primary font-bold text-center mb-8">
-            Selected: {selectedEmotions.join(', ')}
-          </Text>
-        )}
-      </ScrollView>
-
-      <View className="p-6 border-t border-surface-variant bg-surface">
-        <CustomButton title="Continue to Journal" onPress={handleNext} />
-        <TouchableOpacity onPress={handleSkip} disabled={isSkipping} className="mt-4 items-center">
-          <Text className="font-label-bold text-primary font-bold text-sm">
-            {isSkipping ? 'Saving...' : 'Skip Journaling'}
-          </Text>
-        </TouchableOpacity>
+                {emotion}
+              </Text>
+            </Touch>
+          );
+        })}
       </View>
-    </SafeAreaView>
+      {!valid && (
+        <Text accessibilityRole="alert" className="text-error">
+          Choose a mood before saving your check-in.
+        </Text>
+      )}
+      {!!error && (
+        <Text accessibilityRole="alert" className="text-error text-sm">
+          {error}
+        </Text>
+      )}
+      <View className="gap-3 mt-5">
+        <Action
+          title="Save check-in"
+          onPress={() => void save()}
+          isLoading={saving}
+          disabled={!valid}
+        />
+        <Action
+          title="Add a reflection"
+          variant="outline"
+          disabled={!valid || saving}
+          onPress={() =>
+            router.push({
+              pathname: '/tracking/journal',
+              params: { moodIndex, emotions: emotions.join(', ') },
+            })
+          }
+        />
+      </View>
+      <Text className="text-sm text-center text-on-surface-variant leading-6">
+        A few honest words are enough.
+      </Text>
+    </Screen>
   );
 }

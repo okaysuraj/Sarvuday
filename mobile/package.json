@@ -11,6 +11,7 @@
     "axios": "^1.18.1",
     "date-fns": "^4.4.0",
     "expo": "~57.0.24",
+    "expo-blur": "~57.0.3",
     "expo-constants": "~57.0.3",
     "expo-font": "~57.0.0",
     "expo-linking": "~57.0.10",
@@ -36,6 +37,7 @@
   },
   "devDependencies": {
     "@types/react": "~19.2.2",
+    "playwright": "^1.64.1",
     "typescript": "~6.0.3"
   },
   "scripts": {
@@ -44,6 +46,8 @@
     "ios": "expo start --ios",
     "web": "expo start --web",
     "typecheck": "tsc --noEmit",
+    "ui:audit": "node scripts/audit-ui.mjs",
+    "ui:review": "node scripts/review-ui.mjs",
     "export:android": "expo export --platform android --output-dir dist/android",
     "export:ios": "expo export --platform ios --output-dir dist/ios"
   },

@@ -1,95 +1,72 @@
-import Ionicons from '@expo/vector-icons/Ionicons';
-import { useEffect, useState } from 'react';
-import { ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from 'react-native';
+import { useState } from 'react';
+import { Text, View } from 'react-native';
 import { notificationsApi } from '../../api/notifications';
+import { EmptyState, IconTile } from '../../components/common/Elements';
+import { RequestState, Screen } from '../../components/common/Screen';
+import { Touch } from '../../components/common/Touch';
+import { errorMessage, useApiResource } from '../../hooks/use-api-resource';
 
 export default function NotificationsScreen() {
-  const [notifications, setNotifications] = useState<any[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    fetchNotifications();
-  }, []);
-
-  const fetchNotifications = async () => {
-    try {
-      const data = await notificationsApi.getNotifications();
-      setNotifications(data || []);
-    } catch (error) {
-      console.error('Error fetching notifications:', error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  const handleMarkAsRead = async (id: string) => {
+  const state = useApiResource<any[]>('/notifications/');
+  const [read, setRead] = useState<string[]>([]);
+  const [pending, setPending] = useState<string | null>(null);
+  const [error, setError] = useState('');
+  const markRead = async (id: string) => {
+    if (pending) return;
+    setPending(id);
+    setError('');
     try {
       await notificationsApi.markAsRead(id);
-      setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, is_read: true } : n)));
-    } catch (error) {
-      console.error('Error marking as read:', error);
+      setRead((current) => [...current, id]);
+    } catch (cause) {
+      setError(errorMessage(cause));
+    } finally {
+      setPending(null);
     }
   };
-
-  if (isLoading) {
-    return (
-      <View className="flex-1 bg-background justify-center items-center">
-        <ActivityIndicator size="large" color="#002da5" />
-      </View>
-    );
-  }
-
   return (
-    <View className="flex-1 bg-cream-bg">
-      {/* Header */}
-      <View className="flex-row justify-between items-center px-6 py-4 w-full border-b-[1.5px] border-ink-black bg-cream-bg z-50">
-        <View className="w-10" />
-        <Text className="font-headline-sm text-primary font-bold text-xl uppercase tracking-tighter">
-          Notifications
+    <Screen title="Updates for you" subtitle="A little nudge when it matters." back>
+      <RequestState loading={state.loading} error={state.error} retry={state.reload} />
+      {!!error && (
+        <Text accessibilityRole="alert" className="text-error text-sm">
+          {error}
         </Text>
-        <TouchableOpacity className="w-10 h-10 rounded-full border-[1.5px] border-ink-black flex items-center justify-center">
-          <Ionicons name="notifications" size={24} color="#002da5" />
-        </TouchableOpacity>
-      </View>
-
-      <ScrollView className="flex-1 px-4 py-6" contentContainerStyle={{ paddingBottom: 100 }}>
-        {notifications.length === 0 ? (
-          <View className="items-center justify-center py-20 opacity-70">
-            <Ionicons name="notifications-off-outline" size={64} color="#1A1A1A" />
-            <Text className="mt-4 font-body-md text-ink-black">No new notifications.</Text>
-          </View>
-        ) : (
-          <View className="flex-col gap-4">
-            {notifications.map((notif, idx) => (
-              <TouchableOpacity
-                key={notif.id || idx}
-                onPress={() => handleMarkAsRead(notif.id)}
-                className={`bg-white border-[1.5px] border-ink-black rounded-2xl p-4 flex-row gap-4 shadow-[2px_2px_0px_0px_#1A1A1A] ${notif.is_read ? 'opacity-70 shadow-none' : ''}`}
-              >
-                <View
-                  className={`w-12 h-12 rounded-full border-[1.5px] border-ink-black flex items-center justify-center ${notif.is_read ? 'bg-surface-variant' : 'bg-secondary-fixed'}`}
-                >
-                  <Ionicons name="notifications-circle" size={24} color="#1A1A1A" />
-                </View>
-                <View className="flex-1">
-                  <View className="flex-row justify-between items-start mb-1">
-                    <Text className="font-label-bold text-ink-black font-bold flex-1">
-                      {notif.title}
-                    </Text>
-                    {!notif.is_read && <View className="w-2 h-2 rounded-full bg-error mt-1" />}
-                  </View>
-                  <Text className="font-body-md text-on-surface-variant text-sm mb-2">
-                    {notif.message}
-                  </Text>
-                  <Text className="font-label-md text-on-surface-variant text-xs">
-                    {notif.created_at ? new Date(notif.created_at).toLocaleString() : 'Just now'}
-                  </Text>
-                </View>
-              </TouchableOpacity>
-            ))}
-          </View>
-        )}
-      </ScrollView>
-    </View>
+      )}
+      {!state.loading && !state.error && !state.data?.length && (
+        <EmptyState
+          icon="notifications-off-outline"
+          title="You’re all caught up"
+          message="Appointment updates and reminders will appear here."
+        />
+      )}
+      {state.data?.map((item) => {
+        const isRead = item.is_read || read.includes(item.id);
+        return (
+          <Touch
+            key={item.id}
+            onPress={() => {
+              if (!isRead) void markRead(item.id);
+            }}
+            disabled={!!pending}
+            accessibilityLabel={item.title + (isRead ? ', read' : ', mark as read')}
+            className="bg-surface rounded-3xl p-5 flex-row gap-3"
+          >
+            <IconTile name="notifications-outline" tone={isRead ? 'blue' : 'green'} />
+            <View className="flex-1 gap-2">
+              <View className="flex-row gap-2 items-center">
+                <Text className="text-base font-semibold text-on-surface flex-1">{item.title}</Text>
+                {!isRead && <View className="w-2 h-2 bg-primary rounded-full" />}
+              </View>
+              <Text className="text-sm text-on-surface-variant leading-6">{item.message}</Text>
+              {item.created_at && (
+                <Text className="text-xs text-on-surface-variant">
+                  {new Date(item.created_at).toLocaleString()}
+                </Text>
+              )}
+            </View>
+          </Touch>
+        );
+      })}
+    </Screen>
   );
 }

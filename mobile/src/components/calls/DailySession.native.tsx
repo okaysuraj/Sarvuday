@@ -34,6 +34,8 @@ export default function DailySession() {
       setJoined(false);
       setError('');
       setParticipants([]);
+      setMuted(false);
+      setVideoOff(params.type === 'audio');
       const start = async () => {
         if (!state.data?.video_url || !state.data?.token) return;
         try {
@@ -90,7 +92,49 @@ export default function DailySession() {
   const local = participants.find((participant) => participant.local);
   const remote = participants.find((participant) => !participant.local);
   return (
-    <Screen title="Video consultation" scroll={false}>
+    <Screen
+      title={params.type === 'audio' ? 'Audio consultation' : 'Video consultation'}
+      scroll={false}
+      compact
+      footer={
+        id ? (
+          <View className="gap-3">
+            <View className="flex-row gap-3">
+              <View className="flex-1">
+                <Action
+                  title={muted ? 'Unmute' : 'Mute'}
+                  variant="secondary"
+                  disabled={!joined}
+                  onPress={() => {
+                    callRef.current?.setLocalAudio(muted);
+                    setMuted(!muted);
+                  }}
+                />
+              </View>
+              <View className="flex-1">
+                <Action
+                  title={videoOff ? 'Camera on' : 'Camera off'}
+                  variant="secondary"
+                  disabled={!joined || params.type === 'audio'}
+                  onPress={() => {
+                    callRef.current?.setLocalVideo(videoOff);
+                    setVideoOff(!videoOff);
+                  }}
+                />
+              </View>
+            </View>
+            <Action
+              title="Leave session"
+              variant="destructive"
+              onPress={() => {
+                if (joined) void callRef.current?.leave();
+                else router.back();
+              }}
+            />
+          </View>
+        ) : undefined
+      }
+    >
       <RequestState loading={state.loading} error={state.error || error} retry={state.reload} />
       {!id && (
         <View className="p-5">
@@ -118,7 +162,7 @@ export default function DailySession() {
             )}
           </View>
           {local && !videoOff && (
-            <View className="h-32 w-24 rounded-xl overflow-hidden">
+            <View className="absolute bottom-8 right-8 h-32 w-24 rounded-xl overflow-hidden">
               <DailyMediaView
                 videoTrack={local.videoTrack}
                 audioTrack={null}
@@ -127,35 +171,6 @@ export default function DailySession() {
               />
             </View>
           )}
-          <View className="flex-row gap-3">
-            <View className="flex-1">
-              <Action
-                title={muted ? 'Unmute' : 'Mute'}
-                disabled={!joined}
-                onPress={() => {
-                  callRef.current?.setLocalAudio(muted);
-                  setMuted(!muted);
-                }}
-              />
-            </View>
-            <View className="flex-1">
-              <Action
-                title={videoOff ? 'Camera on' : 'Camera off'}
-                disabled={!joined || params.type === 'audio'}
-                onPress={() => {
-                  callRef.current?.setLocalVideo(videoOff);
-                  setVideoOff(!videoOff);
-                }}
-              />
-            </View>
-          </View>
-          <Action
-            title="Leave session"
-            onPress={() => {
-              if (joined) void callRef.current?.leave();
-              else router.back();
-            }}
-          />
         </View>
       )}
     </Screen>

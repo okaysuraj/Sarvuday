@@ -7,7 +7,14 @@ export function WalletScreen() {
   const wallet = useApiResource('/payments/wallet');
   const history = useApiResource<any[]>('/payments/history');
   return (
-    <Screen title="Wallet and payments">
+    <Screen
+      title="Wallet and payments"
+      onRefresh={() => {
+        wallet.reload();
+        history.reload();
+      }}
+      refreshing={wallet.refreshing || history.refreshing}
+    >
       <RequestState loading={wallet.loading} error={wallet.error} retry={wallet.reload} />
       {wallet.data && <Metric label="Recorded wallet balance (INR)" value={wallet.data.balance} />}
       <Text className="text-on-surface-variant">
@@ -44,7 +51,7 @@ export function WalletScreen() {
 export function EarningsScreen() {
   const state = useApiResource('/counsellor/payments?limit=20');
   return (
-    <Screen title="Your payouts">
+    <Screen title="Your payouts" onRefresh={state.reload} refreshing={state.refreshing}>
       <RequestState loading={state.loading} error={state.error} retry={state.reload} />
       {state.data && (
         <>

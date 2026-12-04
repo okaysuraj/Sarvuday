@@ -1,37 +1,62 @@
 import { useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { apiClient } from '../api/client';
-
-export { apiErrorMessage as errorMessage } from '../../../shared/api';
 import { apiErrorMessage as errorMessage } from '../../../shared/api';
+export { apiErrorMessage as errorMessage } from '../../../shared/api';
 
-/** Requests exist only while a screen is visible; rapid navigation cancels stale work. */
+/** Refresh in place, abort stale requests, and only fetch while this screen is focused. */
 export function useApiResource<T = any>(path: string | null) {
-  const [data, setData] = useState<T | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [revision, setRevision] = useState(0);
-  const reload = useCallback(() => setRevision((value) => value + 1), []);
+  const [resource, setResource] = useState<{
+    path: string | null;
+    data: T | null;
+    loading: boolean;
+    error: string | null;
+  }>({ path, data: null, loading: !!path, error: null });
+  const refresh = useRef<(() => void) | null>(null);
+  const reload = useCallback(() => refresh.current?.(), []);
   useFocusEffect(
     useCallback(() => {
-      const controller = new AbortController();
-      setLoading(!!path);
-      setError(null);
-      setData(null);
-      if (path)
-        apiClient
-          .get<T>(path, { signal: controller.signal })
-          .then((response) => {
-            if (!controller.signal.aborted) setData(response.data);
-          })
-          .catch((cause) => {
-            if (!controller.signal.aborted) setError(errorMessage(cause));
-          })
-          .finally(() => {
-            if (!controller.signal.aborted) setLoading(false);
-          });
-      return () => controller.abort();
-    }, [path, revision]),
+      let request: AbortController | null = null;
+      const load = () => {
+        request?.abort();
+        const controller = new AbortController();
+        request = controller;
+        setResource((previous) => ({
+          path,
+          data: previous.path === path ? previous.data : null,
+          loading: !!path,
+          error: null,
+        }));
+        if (path)
+          apiClient
+            .get<T>(path, { signal: controller.signal })
+            .then((response) => {
+              if (!controller.signal.aborted)
+                setResource({ path, data: response.data, loading: false, error: null });
+            })
+            .catch((cause) => {
+              if (!controller.signal.aborted)
+                setResource((previous) => ({
+                  ...previous,
+                  loading: false,
+                  error: errorMessage(cause),
+                }));
+            });
+      };
+      refresh.current = load;
+      load();
+      return () => {
+        refresh.current = null;
+        request?.abort();
+      };
+    }, [path]),
   );
-  return { data, loading, error, reload };
+  const current = resource.path === path ? resource : { data: null, loading: !!path, error: null };
+  return {
+    data: current.data,
+    loading: current.loading && current.data === null,
+    refreshing: current.loading && current.data !== null,
+    error: current.error,
+    reload,
+  };
 }

@@ -1,100 +1,127 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { format } from 'date-fns';
 import { useRouter } from 'expo-router';
-import { useEffect, useState } from 'react';
-import { ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from 'react-native';
-import { chatApi } from '../../api/chat';
+import { useState } from 'react';
+import { Text, TextInput, View } from 'react-native';
+import { EmptyState, IconTile, SectionTitle } from '../../components/common/Elements';
+import { RequestState, Screen } from '../../components/common/Screen';
+import { Touch } from '../../components/common/Touch';
+import { useDesign } from '../../design/theme';
+import { useApiResource } from '../../hooks/use-api-resource';
 import useAuthStore from '../../store/authStore';
 
 export default function ChatRoomsScreen() {
   const router = useRouter();
-  const { user } = useAuthStore();
-
-  const [rooms, setRooms] = useState<any[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchRooms = async () => {
-      if (!user) return;
-      try {
-        const data = await chatApi.getRooms(user.user_id);
-        setRooms(data.rooms || []);
-      } catch (error) {
-        console.error('Error fetching chat rooms:', error);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-    fetchRooms();
-  }, [user]);
-
-  if (isLoading) {
-    return (
-      <View className="flex-1 bg-background justify-center items-center">
-        <ActivityIndicator size="large" color="#002da5" />
-      </View>
-    );
-  }
-
+  const { colors } = useDesign();
+  const userId = useAuthStore((state) => state.user?.user_id);
+  const isPatient = useAuthStore((state) => state.user?.role === 'patient');
+  const state = useApiResource(userId ? '/chat/rooms?user_id=' + encodeURIComponent(userId) : null);
+  const [search, setSearch] = useState('');
+  const rooms = (state.data?.rooms || []).filter((room: any) =>
+    String(room.other_user_name || '')
+      .toLowerCase()
+      .includes(search.toLowerCase()),
+  );
   return (
-    <View className="flex-1 bg-background">
-      <View className="w-full top-0 border-b-[1.5px] border-ink-black flex-row justify-between items-center px-6 py-4 z-40 bg-background">
-        <View className="w-10" />
-        <Text className="font-headline-sm text-primary font-bold text-xl uppercase tracking-tighter">
-          Messages
-        </Text>
-        <TouchableOpacity className="p-2 rounded-full active:bg-surface-container-high">
-          <Ionicons name="search" size={24} color="#1b1b20" />
-        </TouchableOpacity>
+    <Screen title="Messages" subtitle="A conversation can be a beginning." back={false}>
+      <View className="bg-surface rounded-2xl px-4 flex-row items-center gap-2">
+        <Ionicons name="search-outline" size={20} color={colors.muted} />
+        <TextInput
+          accessibilityLabel="Search conversations"
+          value={search}
+          onChangeText={setSearch}
+          placeholder="Search conversations"
+          placeholderTextColor={colors.muted}
+          selectionColor={colors.primary}
+          className="flex-1 min-h-14 text-base text-on-surface"
+        />
       </View>
-
-      <ScrollView className="flex-1 px-4 py-4" contentContainerStyle={{ paddingBottom: 100 }}>
-        {rooms.length === 0 ? (
-          <View className="items-center justify-center py-10 opacity-70">
-            <Ionicons name="chatbubbles-outline" size={48} color="#1b1b20" />
-            <Text className="mt-4 font-body-md text-ink-black">No messages yet.</Text>
+      {isPatient && (
+        <Touch
+          onPress={() => router.push('/chat/ai')}
+          className="bg-secondary-container p-5 rounded-3xl flex-row items-center gap-3"
+        >
+          <IconTile name="sparkles-outline" size={48} />
+          <View className="flex-1">
+            <Text className="text-base font-semibold text-on-surface">A moment to talk</Text>
+            <Text className="text-sm text-on-surface-variant leading-5 mt-1">
+              Reflect with your AI companion.
+            </Text>
           </View>
-        ) : (
-          rooms.map((room, idx) => (
-            <TouchableOpacity
-              key={idx}
-              onPress={() => router.push(`/chat/${room.room_id}`)}
-              className="flex-row items-center bg-surface border-[1.5px] border-ink-black rounded-2xl p-4 mb-4 shadow-[2px_2px_0px_0px_#1A1A1A] active:shadow-none active:translate-x-[2px] active:translate-y-[2px]"
-            >
-              <View className="w-12 h-12 rounded-full border-[1.5px] border-ink-black bg-accent-sage items-center justify-center overflow-hidden">
-                {room.other_user_type === 'counsellor' ? (
-                  <Ionicons name="medkit" size={20} color="#1b1b20" />
-                ) : (
-                  <Ionicons name="person" size={20} color="#1b1b20" />
-                )}
-              </View>
-              <View className="flex-1 ml-4">
-                <View className="flex-row justify-between items-center mb-1">
-                  <Text className="font-label-bold text-ink-black font-bold text-base">
-                    {room.other_user_name}
-                  </Text>
-                  {room.last_message_time && (
-                    <Text className="text-xs text-on-surface-variant font-label-md">
-                      {format(new Date(room.last_message_time), 'MMM dd')}
+          <Ionicons name="chevron-forward" size={18} color={colors.primary} />
+        </Touch>
+      )}
+      <SectionTitle title="Your conversations" />
+      <RequestState loading={state.loading} error={state.error} retry={state.reload} />
+      {!state.loading &&
+        !state.error &&
+        (rooms.length ? (
+          <View className="rounded-3xl bg-surface overflow-hidden">
+            {rooms.map((room: any, index: number) => (
+              <Touch
+                key={room.room_id}
+                onPress={() =>
+                  router.push({ pathname: '/chat/[id]', params: { id: room.room_id } })
+                }
+                accessibilityLabel={'Conversation with ' + room.other_user_name}
+                className="px-4"
+              >
+                <View
+                  className={
+                    'py-4 flex-row items-center gap-3 ' +
+                    (index < rooms.length - 1 ? 'border-b border-outline' : '')
+                  }
+                >
+                  <IconTile
+                    name={
+                      room.other_user_type === 'counsellor' ? 'medkit-outline' : 'person-outline'
+                    }
+                    size={48}
+                    tone="blue"
+                  />
+                  <View className="flex-1">
+                    <View className="flex-row justify-between gap-2">
+                      <Text
+                        className="text-base font-semibold text-on-surface flex-1"
+                        numberOfLines={1}
+                      >
+                        {room.other_user_name || 'Conversation'}
+                      </Text>
+                      {room.last_message_time && (
+                        <Text className="text-xs text-on-surface-variant">
+                          {new Date(room.last_message_time).toLocaleDateString(undefined, {
+                            month: 'short',
+                            day: 'numeric',
+                          })}
+                        </Text>
+                      )}
+                    </View>
+                    <Text
+                      className="text-sm text-on-surface-variant mt-1 leading-5"
+                      numberOfLines={1}
+                    >
+                      {room.last_message || 'Say hello when you’re ready.'}
                     </Text>
+                  </View>
+                  {room.unread_count > 0 && (
+                    <View className="bg-primary rounded-full min-w-6 h-6 px-1 items-center justify-center">
+                      <Text className="text-on-primary text-xs font-bold">{room.unread_count}</Text>
+                    </View>
                   )}
                 </View>
-                <Text
-                  className="font-body-md text-on-surface-variant text-sm line-clamp-1"
-                  numberOfLines={1}
-                >
-                  {room.last_message || 'Start chatting...'}
-                </Text>
-              </View>
-              {room.unread_count > 0 && (
-                <View className="bg-primary border-[1.5px] border-ink-black rounded-full min-w-[24px] h-[24px] items-center justify-center px-1 ml-2">
-                  <Text className="text-white text-xs font-bold">{room.unread_count}</Text>
-                </View>
-              )}
-            </TouchableOpacity>
-          ))
-        )}
-      </ScrollView>
-    </View>
+              </Touch>
+            ))}
+          </View>
+        ) : (
+          <EmptyState
+            icon="chatbubbles-outline"
+            title={search ? 'No matching conversations' : 'Your conversations start here'}
+            message={
+              search
+                ? 'Try another name.'
+                : 'Messages with your care team will appear here. You can talk to your AI companion anytime.'
+            }
+          />
+        ))}
+    </Screen>
   );
 }
