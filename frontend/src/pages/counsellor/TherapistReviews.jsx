@@ -109,7 +109,7 @@ function Reviews({ id }) {
               />
             </label>
             <button className="btn-primary" disabled={saving}>
-              {saving ? 'Saving?' : 'Submit review'}
+              {saving ? 'Saving…' : 'Submit review'}
             </button>
           </form>
         ) : (

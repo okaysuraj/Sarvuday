@@ -7,7 +7,7 @@ import { Touch } from '../../components/common/Touch';
 import { errorMessage, useApiResource } from '../../hooks/use-api-resource';
 
 export default function NotificationsScreen() {
-  const state = useApiResource<any[]>('/notifications/');
+  const state = useApiResource<any[]>('/notifications');
   const [read, setRead] = useState<string[]>([]);
   const [pending, setPending] = useState<string | null>(null);
   const [error, setError] = useState('');

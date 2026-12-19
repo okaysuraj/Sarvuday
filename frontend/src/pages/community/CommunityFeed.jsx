@@ -6,12 +6,9 @@ import axiosInstance from '../../utils/axiosInstance';
 const CommunityFeed = () => {
   const navigate = useNavigate();
   const [filter, setFilter] = useState('all');
+  const [search, setSearch] = useState('');
   const [posts, setPosts] = useState([]);
   const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    fetchFeed();
-  }, []);
 
   const fetchFeed = async () => {
     try {
@@ -25,6 +22,10 @@ const CommunityFeed = () => {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchFeed();
+  }, []);
 
   const handleInteract = async (postId, action) => {
     try {
@@ -69,6 +70,8 @@ const CommunityFeed = () => {
               search
             </span>
             <input
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
               className="pl-10 pr-4 py-3 bg-[#f9f8f3] rounded-xl neo-border focus:border-primary focus:shadow-subtle outline-none transition-all font-body-md text-body-md"
               placeholder="Search posts..."
               type="text"
@@ -103,10 +106,16 @@ const CommunityFeed = () => {
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-12 gap-stack-md">
-          {posts.map((post, i) => (
+          {posts
+            .filter((post) =>
+              search.trim()
+                ? (post.content || '').toLowerCase().includes(search.trim().toLowerCase())
+                : true,
+            )
+            .map((post, i) => (
             <article
               key={post.id}
-              className={`col-span-1 md:col-span-12 lg:col-span-${i === 0 ? '8' : i === 1 ? '4' : '6'} bg-surface-bright bg-surface border-outline rounded-xl neo-border p-container-padding flex flex-col gap-4 relative overflow-hidden`}
+              className={`col-span-1 md:col-span-12 ${i === 0 ? 'lg:col-span-8' : i === 1 ? 'lg:col-span-4' : 'lg:col-span-6'} bg-surface-bright bg-surface border-outline rounded-xl neo-border p-container-padding flex flex-col gap-4 relative overflow-hidden`}
             >
               <div className="flex justify-between items-center">
                 <div className="flex items-center gap-3">

@@ -7,10 +7,6 @@ const DailyJournal = () => {
   const [recentEntries, setRecentEntries] = useState([]);
   const [isSaving, setIsSaving] = useState(false);
 
-  useEffect(() => {
-    fetchRecentEntries();
-  }, []);
-
   const fetchRecentEntries = async () => {
     try {
       const response = await api.get('/user/tracking/journal');
@@ -19,6 +15,10 @@ const DailyJournal = () => {
       console.error('Failed to load recent journals', error);
     }
   };
+
+  useEffect(() => {
+    fetchRecentEntries();
+  }, []);
 
   const handleSaveEntry = async () => {
     if (!entry.trim()) {

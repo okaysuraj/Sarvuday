@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axiosInstance from '../../utils/axiosInstance';
+import { recordedStreak } from '../../utils/healthMetrics';
 
 const MyRecords = () => {
   const navigate = useNavigate();
@@ -28,8 +29,9 @@ const MyRecords = () => {
         if (journalRes.status === 'fulfilled' && Array.isArray(journalRes.value.data)) {
           setJournals(journalRes.value.data);
         }
-        if (apptRes.status === 'fulfilled' && Array.isArray(apptRes.value.data)) {
-          setAppointments(apptRes.value.data);
+        if (apptRes.status === 'fulfilled') {
+          const data = apptRes.value.data;
+          setAppointments(Array.isArray(data) ? data : Array.isArray(data?.appointments) ? data.appointments : []);
         }
         if (goalsRes.status === 'fulfilled' && Array.isArray(goalsRes.value.data)) {
           setGoals(goalsRes.value.data);
@@ -49,11 +51,11 @@ const MyRecords = () => {
     ...moods.map((m) => ({
       id: `mood-${m.id || m._id}`,
       type: 'mood',
-      title: `Logged Mood: ${['Very Low', 'Low', 'Neutral', 'Good', 'Elevated'][parseInt(m.mood) - 1] || 'Neutral'}`,
+      title: `Logged Mood: ${['Very Low', 'Low', 'Neutral', 'Good', 'Great'][parseInt(m.mood, 10)] || 'Neutral'}`,
       description:
         m.notes ||
         `Energy level: ${m.energy_level}/10 • Anxiety: ${m.anxiety_level}/10 • Sleep: ${m.sleep_quality}`,
-      timestamp: new Date(m.created_at || Date.now()),
+      timestamp: new Date(m.created_at || 0),
       rawDate: m.created_at,
       icon: 'mood',
       badgeColor: 'bg-accent-sage text-on-background',
@@ -63,7 +65,7 @@ const MyRecords = () => {
       type: 'journal',
       title: 'Personal Journal Entry',
       description: j.content,
-      timestamp: new Date(j.created_at || Date.now()),
+      timestamp: new Date(j.created_at || 0),
       rawDate: j.created_at,
       icon: 'auto_stories',
       badgeColor: 'bg-primary-fixed text-on-background',
@@ -72,8 +74,8 @@ const MyRecords = () => {
       id: `appt-${a.appointment_id || a.id}`,
       type: 'session',
       title: `Appointment with ${a.counsellor?.name || 'Therapist'}`,
-      description: `Status: ${a.status || 'Confirmed'} • Slot: ${a.slot?.slot_start_time || 'Scheduled'}`,
-      timestamp: new Date(a.created_at || Date.now()),
+      description: `Status: ${a.status || 'Confirmed'} • Slot: ${a.session?.session_scheduled_at ? new Date(a.session.session_scheduled_at).toLocaleString() : a.slot?.slot_start_time || 'Scheduled'}`,
+      timestamp: new Date(a.created_at || 0),
       rawDate: a.created_at,
       icon: 'calendar_month',
       badgeColor: 'bg-surface-variant text-on-background',
@@ -159,7 +161,7 @@ const MyRecords = () => {
               Start logging daily mood check-ins or book your first counselling session.
             </p>
             <button
-              onClick={() => navigate('/tracking/mood-check-in')}
+              onClick={() => navigate('/mood-tracker/add')}
               className="bg-primary text-on-primary font-label-bold px-6 py-2 rounded-full memphis-border"
             >
               Log First Mood
@@ -218,7 +220,7 @@ const MyRecords = () => {
             Activity Streak
           </h3>
           <div className="text-display-lg font-display-lg mb-1">
-            {Math.max(1, moods.length + journals.length)} Days
+            {recordedStreak(moods)} Days
           </div>
           <p className="font-body-md text-body-md text-on-secondary-container">
             Consistent reflections foster lasting mental resilience.

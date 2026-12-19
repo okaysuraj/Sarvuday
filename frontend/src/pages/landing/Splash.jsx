@@ -13,7 +13,7 @@ const Splash = () => {
     }, 3000);
 
     const redirectTimer = setTimeout(() => {
-      navigate('/welcome');
+      navigate('/');
     }, 4000);
 
     return () => {

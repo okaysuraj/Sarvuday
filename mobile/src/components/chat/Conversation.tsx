@@ -15,7 +15,7 @@ import { useDesign } from '../../design/theme';
 import { apiClient, BASE_URL } from '../../api/client';
 import { errorMessage } from '../../hooks/use-api-resource';
 import { useAuthStore } from '../../store/authStore';
-import { Action, RequestState, Screen } from '../common/Screen';
+import { RequestState, Screen } from '../common/Screen';
 import { MessageBubble, MessageProps } from './MessageBubble';
 
 export default function Conversation() {
@@ -228,7 +228,9 @@ export default function Conversation() {
           if (followLatest.current) list.current?.scrollToEnd({ animated: false });
         }}
         ListEmptyComponent={
-          !loading ? <Text className="text-on-surface-variant">No saved messages yet.</Text> : null
+          !loading ? (
+            <Text className="text-on-surface-variant">No saved messages yet.</Text>
+          ) : undefined
         }
         onScroll={(event) => {
           const { contentSize, contentOffset, layoutMeasurement } = event.nativeEvent;

@@ -53,7 +53,7 @@ function PersonalContact() {
         <h2 className="text-xl font-semibold">Save a support request</h2>
         <p>Saving a request records it in your account. It does not send an emergency dispatch.</p>
         <button className="btn-primary" onClick={saveRequest} disabled={saving}>
-          {saving ? 'Saving?' : 'Save support request'}
+          {saving ? 'Saving…' : 'Save support request'}
         </button>
         {message && <p role="status">{message}</p>}
       </div>

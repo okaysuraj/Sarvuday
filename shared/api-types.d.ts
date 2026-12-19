@@ -2090,7 +2090,10 @@ export interface components {
         };
         /** Body_bulk_create_disorders_admin_disorders_bulk_post */
         Body_bulk_create_disorders_admin_disorders_bulk_post: {
-            /** File */
+            /**
+             * File
+             * Format: binary
+             */
             file: string;
         };
         /** Body_update_admin_profile_admin_dashboard_profile_patch */

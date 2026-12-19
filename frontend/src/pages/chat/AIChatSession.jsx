@@ -1,4 +1,4 @@
-﻿import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { DataState, PageHeading } from '../../components/common/DataState';
 import useApiData from '../../hooks/useApiData';
@@ -55,14 +55,14 @@ export default function AIChatSession() {
         AI responses can be inaccurate. This conversation does not provide diagnosis, emergency
         monitoring, or a confirmed clinician response.
       </PageHeading>
-      <Link to="/emergency-help" className="underline">
+      <Link to="/emergency" className="underline">
         Get urgent support
       </Link>
       {crisis && (
         <div role="alert" className="my-4 p-4 border border-red-300 rounded-xl">
           If you may be in immediate danger, contact your local emergency services or someone you
           trust.{' '}
-          <Link to="/emergency-help" className="underline">
+          <Link to="/emergency" className="underline">
             Open support options
           </Link>
           .

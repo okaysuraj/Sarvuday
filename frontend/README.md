@@ -1,6 +1,6 @@
 # Web application
 
-React and Vite build the browser client. The API and Firebase handle authentication; protected pages also check the current account role.
+React (`19.3.1`), React Router (`7.18.8`), Tailwind CSS (`3.4.19`) and Vite (`8.4.4`) build the browser client. The API and Firebase (`13.5.1`) handle authentication; protected pages also check the current account role.
 
 ## Setup
 
@@ -25,7 +25,7 @@ The development server listens on port 5180. Configure the backend to allow that
 
 ## Source layout
 
-- `src/routes.js`: Lazy page imports, URLs and page-specific role requirements.
+- `src/routes.js`: Lazy page imports, URLs and page-specific role requirements (including admin counsellor verification at `/admin/therapist-verification` and support request logs at `/admin/crisis-logs`).
 - `src/layouts/`: Public and authenticated page shells.
 - `src/pages/`: Route-level page composition.
 - `src/components/`: Reusable feature views and UI components.
@@ -52,3 +52,5 @@ Vite writes the production app to `dist/`. Netlify uses [netlify.toml](netlify.t
 The backend verifies token signatures and authorizes data access. Browser role checks only control navigation. Logging out clears the API session and intake draft even when Firebase sign-out fails.
 
 The root `npm run check` command also checks API contract freshness and mobile types. Regenerate `shared/api-types.d.ts` with `npm run api:generate` after changing FastAPI schemas.
+
+ESLint uses `9.39.5` because `eslint-plugin-react` `7.37.5` supports ESLint up to v9. `eslint-plugin-react-hooks` `7.1.1` has `react-hooks/set-state-in-effect` disabled to preserve existing effect-based data loading without churning working screens. Tailwind CSS stays on `3.4.19` for parity with the mobile app's NativeWind v4 setup.

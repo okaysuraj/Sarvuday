@@ -24,7 +24,7 @@ export function UserDirectoryScreen() {
         ListEmptyComponent={
           !state.loading && !state.error ? (
             <Text className="text-on-surface-variant">No users in the returned results.</Text>
-          ) : null
+          ) : undefined
         }
         renderItem={({ item }: any) => (
           <Card>
@@ -46,7 +46,7 @@ export function ModerationScreen() {
     setSaving(id);
     setError('');
     try {
-      await apiClient.post(`/admin/moderation/${id}/action`, { action });
+      await apiClient.post(`/admin/moderation/${encodeURIComponent(id)}/action`, { action });
       state.reload();
     } catch (cause) {
       setError(errorMessage(cause));

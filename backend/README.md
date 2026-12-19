@@ -1,6 +1,6 @@
-﻿# Backend
+# Backend
 
-FastAPI serves the web and mobile apps. PostgreSQL is the only application database. Firebase verifies identities; Stripe, Daily and OpenAI provide optional external services.
+FastAPI (`0.168.3`) on Python 3.15 serves the web and mobile apps. PostgreSQL is the only application database (SQLAlchemy `2.1.10` with `greenlet` asyncio support via `asyncpg` and `psycopg2-binary`, plus Alembic `1.20.1`). Prisma is not used. Firebase (`firebase-admin` `7.8.0`) verifies identities; Stripe (`17.2.0`), Daily and OpenAI (`3.74.1`) provide optional external services.
 
 ## Layout
 
@@ -178,4 +178,4 @@ Run `npm run check` from the repository root for contract freshness, web lint/bu
 | Local `.env` | Development credentials; ignored by Git and supplied separately on Render |
 | Local `venv/` | Installed Python dependencies; recreated with `python -m venv venv` and pip |
 
-Package `__init__.py` files establish import boundaries. Model initializers also register SQLAlchemy relationships and table metadata; route initializers assemble the public API. `asyncpg` serves asynchronous API queries, while `psycopg2-binary` serves Alembic's synchronous migration connections to the same PostgreSQL database.
+Package `__init__.py` files establish import boundaries. Model initializers also register SQLAlchemy relationships and table metadata; route initializers assemble the public API. `SQLAlchemy[asyncio]` (`asyncpg` + `greenlet`) serves asynchronous API queries, while `psycopg2-binary` serves Alembic's synchronous migration connections to the same PostgreSQL database. `httpx` stays pinned to `0.28.1` to match `firebase-admin` `7.8.0`'s requirement.

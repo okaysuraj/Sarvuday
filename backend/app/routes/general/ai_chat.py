@@ -5,6 +5,7 @@
 # chatbot service which lives at /user/chatbot/*.
 # The frontend's AIChat.jsx calls these endpoints directly.
 
+import logging
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
@@ -17,6 +18,7 @@ from app.models import Counsellor, NormalUser
 from app.services.chatbot.chatbot_service import ChatBotService
 from app.utils.oauth import ensure_normal_user
 
+logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
@@ -135,6 +137,7 @@ async def ai_chat(
     except HTTPException:
         raise
     except Exception as exc:
+        logger.warning("AI chat request failed (%s)", type(exc).__name__)
         raise HTTPException(
             status_code=503, detail="The AI service is temporarily unavailable"
         ) from exc

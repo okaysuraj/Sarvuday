@@ -22,7 +22,6 @@ const PostCreation = () => {
         content,
         is_anonymous: incognito,
         has_trigger_warning: false,
-        group_id: '', // For general feed
       });
       toast.success('Post created successfully!');
       navigate('/community');
@@ -38,7 +37,7 @@ const PostCreation = () => {
     <div className="bg-background text-on-surface font-body-md h-screen flex flex-col overflow-hidden">
       {/* Top Navigation */}
       <header className="flex justify-between items-center w-full px-8 h-20 bg-surface border-b border-outline shadow-subtle shrink-0 z-50">
-        <div className="font-headline-md text-headline-md font-bold text-primary">SerenityPath</div>
+        <div className="font-headline-md text-headline-md font-bold text-primary">SarvUday</div>
         <button
           onClick={() => navigate(-1)}
           className="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2"
@@ -184,12 +183,6 @@ const PostCreation = () => {
 
             {/* Action Buttons */}
             <div className="flex justify-end gap-4 mt-4">
-              <button
-                type="button"
-                className="bg-surface text-ink-black border-outline rounded-lg px-6 py-3 font-label-bold text-label-bold hover:bg-surface-variant transition-colors active:scale-[0.98]-sm"
-              >
-                Save Draft
-              </button>
               <button
                 type="submit"
                 disabled={!content.trim() || isSubmitting}

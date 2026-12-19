@@ -24,7 +24,6 @@ export default function TabLayout() {
   const { width } = useWindowDimensions();
   return (
     <Tabs
-      initialRouteName="index"
       screenListeners={({ navigation, route }) => ({
         tabPress: () => {
           const state = navigation.getState();
@@ -77,7 +76,11 @@ export default function TabLayout() {
           title: 'Today',
           tabBarAccessibilityLabel: 'Today',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons name={focused ? 'sunny' : 'sunny-outline'} size={24} color={color} />
+            <Ionicons
+              name={focused ? 'sunny' : 'sunny-outline'}
+              size={24}
+              color={typeof color === 'string' ? color : colors.muted}
+            />
           ),
         }}
       />
@@ -87,7 +90,11 @@ export default function TabLayout() {
           title: 'Care',
           tabBarAccessibilityLabel: 'Care',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons name={focused ? 'heart' : 'heart-outline'} size={24} color={color} />
+            <Ionicons
+              name={focused ? 'heart' : 'heart-outline'}
+              size={24}
+              color={typeof color === 'string' ? color : colors.muted}
+            />
           ),
         }}
       />
@@ -100,7 +107,7 @@ export default function TabLayout() {
             <Ionicons
               name={focused ? 'chatbubble-ellipses' : 'chatbubble-ellipses-outline'}
               size={24}
-              color={color}
+              color={typeof color === 'string' ? color : colors.muted}
             />
           ),
         }}
@@ -111,7 +118,11 @@ export default function TabLayout() {
           title: 'Community',
           tabBarAccessibilityLabel: 'Community',
           tabBarIcon: ({ color, focused }) => (
-            <Ionicons name={focused ? 'people' : 'people-outline'} size={24} color={color} />
+            <Ionicons
+              name={focused ? 'people' : 'people-outline'}
+              size={24}
+              color={typeof color === 'string' ? color : colors.muted}
+            />
           ),
         }}
       />
@@ -124,7 +135,7 @@ export default function TabLayout() {
             <Ionicons
               name={focused ? 'person-circle' : 'person-circle-outline'}
               size={25}
-              color={color}
+              color={typeof color === 'string' ? color : colors.muted}
             />
           ),
         }}

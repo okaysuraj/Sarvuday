@@ -48,6 +48,9 @@ export const useAuthStore = create<AuthState>()(
       logout: () => {
         set({ user: null, token: null, isAuthenticated: false });
         authStorage.removeItem('sarvuday-secure-auth').catch(() => {});
+        import('../api/firebase')
+          .then(({ auth }) => auth.signOut())
+          .catch(() => {});
       },
     }),
     {

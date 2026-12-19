@@ -48,6 +48,7 @@ export default function EmotionWheelScreen() {
       await trackingApi.logMood({
         moodIndex: Number(moodIndex),
         notes: emotions.length ? emotions.join(', ') : undefined,
+        emotions: emotions.length ? emotions : undefined,
       });
       setSaved(true);
     } catch (cause) {

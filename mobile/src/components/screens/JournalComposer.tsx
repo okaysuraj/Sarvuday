@@ -29,11 +29,22 @@ export default function JournalComposer() {
     setError('');
     try {
       if (moodIndex !== undefined && /^[0-4]$/.test(moodIndex) && !moodSaved.current) {
-        await trackingApi.logMood({ moodIndex: Number(moodIndex), notes: emotions || undefined });
+        const emotionList = emotions
+          ? emotions
+              .split(',')
+              .map((value) => value.trim())
+              .filter(Boolean)
+          : undefined;
+        await trackingApi.logMood({
+          moodIndex: Number(moodIndex),
+          notes: emotions || undefined,
+          emotions: emotionList?.length ? emotionList : undefined,
+        });
         moodSaved.current = true;
       }
       await trackingApi.submitJournal({
-        text: entry.trim() + (factors.length ? '\n\nFactors: ' + factors.join(', ') : ''),
+        text: entry.trim(),
+        triggers: factors.length ? factors : undefined,
       });
       setSaved(true);
     } catch (cause) {

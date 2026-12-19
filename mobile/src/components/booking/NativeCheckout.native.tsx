@@ -45,7 +45,7 @@ export default function NativeCheckout() {
         if (!providerConfirmed) {
           await initStripe({
             publishableKey: checkout.publishableKey,
-            urlScheme: Linking.createURL(''),
+            urlScheme: 'mobile',
           });
           const initialized = await initPaymentSheet({
             merchantDisplayName: 'Sarvuday',

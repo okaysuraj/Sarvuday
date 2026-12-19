@@ -121,9 +121,20 @@ export function AdminDashboard() {
           <Metric label="Recorded revenue (INR)" value={state.data?.total_revenue} />
         </div>
       </DataState>
-      <Link to="/admin-dashboard/moderation" className="inline-block underline">
-        Review moderation queue
-      </Link>
+      <div className="flex flex-wrap gap-6">
+        <Link to="/admin-dashboard/moderation" className="underline">
+          Review moderation queue
+        </Link>
+        <Link to="/admin/therapist-verification" className="underline">
+          Counsellor verification
+        </Link>
+        <Link to="/admin/users" className="underline">
+          Registered users
+        </Link>
+        <Link to="/admin/crisis-logs" className="underline">
+          Support request logs
+        </Link>
+      </div>
     </section>
   );
 }

@@ -1,14 +1,10 @@
-import { apiClient as api } from './client';
+import { api } from './client';
 
 export const notificationsApi = {
-  getNotifications: async () => {
-    // According to backend/app/routes/__init__.py, prefix is /notifications
-    const response = await api.get('/notifications/');
-    return response.data;
-  },
+  getNotifications: async () => api.get('/notifications'),
 
-  markAsRead: async (notificationId: string) => {
-    const response = await api.put(`/notifications/${notificationId}/read`);
-    return response.data;
-  },
+  markAsRead: async (notificationId: string) =>
+    api.patch('/notifications/{notification_id}/read', {
+      path: { notification_id: notificationId },
+    }),
 };

@@ -1,8 +1,7 @@
 // src/pages/Disorders.jsx
 
-import axios from 'axios';
 import { useEffect, useState } from 'react';
-import BASE_URL from '../../config/apiConfig';
+import axiosInstance from '../../utils/axiosInstance';
 import styles from './Disorders.module.css';
 
 const Disorders = () => {
@@ -14,7 +13,7 @@ const Disorders = () => {
   useEffect(() => {
     const fetchDisorders = async () => {
       try {
-        const response = await axios.get(`${BASE_URL}/content/disorders`);
+        const response = await axiosInstance.get('/content/disorders', { silent: true });
         setDisorders(response.data.disorders || []);
       } catch (err) {
         setError('Failed to load disorders.');

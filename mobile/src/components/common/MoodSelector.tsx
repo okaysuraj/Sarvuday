@@ -5,7 +5,7 @@ import { Touch } from './Touch';
 export const MOODS = [
   { label: 'Very low', emoji: '😔' },
   { label: 'Low', emoji: '🙁' },
-  { label: 'Okay', emoji: '😐' },
+  { label: 'Neutral', emoji: '😐' },
   { label: 'Good', emoji: '🙂' },
   { label: 'Great', emoji: '😊' },
 ];

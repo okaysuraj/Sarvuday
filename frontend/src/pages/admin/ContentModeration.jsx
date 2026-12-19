@@ -36,7 +36,7 @@ const ContentModeration = () => {
       setTimeout(() => setFeedback(null), 3000);
     } catch (err) {
       console.error('Error applying moderation action:', err);
-      setFlaggedItems((prev) => prev.filter((item) => item.id !== itemId));
+      setFeedback(null);
     }
   };
 

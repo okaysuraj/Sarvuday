@@ -1,6 +1,8 @@
 # Mobile application
 
-Expo SDK 57 and React Native power the Android and iOS client. Both platforms use the shared FastAPI backend.
+Expo SDK `58.0.7` and React Native `0.88.2` (React `19.3.0`, Expo Router `58.0.x`, TypeScript `6.0.3`, NativeWind `4.2.7`, Tailwind CSS `3.4.19`) power the Android and iOS client. Both platforms use the shared FastAPI backend.
+
+> **Version pins:** Expo is pinned to `58.0.7` as requested (with React Native `0.88.2` stable for clean peer resolution with `@daily-co/react-native-webrtc`). `npx expo install --check` reports newer SDK 58 patch releases (`~58.1.4`) when checking against the live SDK 58 manifest. TypeScript stays on `~6.0.3` because TypeScript 7.x removed the legacy root JS compiler API used by `scripts/audit-ui.mjs`, and Tailwind CSS stays on `3.4.19` for NativeWind v4 compatibility.
 
 ## Setup
 
@@ -78,4 +80,4 @@ npm run export:ios
 
 Exports go into `dist/android` and `dist/ios`. Use EAS for signed store builds. The optional `npm run web` command runs the Expo browser client; the separate `frontend/` directory contains the main web application.
 
-Refer to the [Expo SDK 57 documentation](https://docs.expo.dev/versions/v57.0.0/) when changing native configuration or framework APIs.
+Refer to the [Expo SDK 58 documentation](https://docs.expo.dev/versions/v58.0.0/) when changing native configuration or framework APIs.

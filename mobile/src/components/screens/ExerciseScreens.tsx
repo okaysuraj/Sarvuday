@@ -26,7 +26,7 @@ export function ExerciseLibrary() {
         ListEmptyComponent={
           !state.loading && !state.error ? (
             <Text className="text-on-surface-variant">No exercises have been published yet.</Text>
-          ) : null
+          ) : undefined
         }
         renderItem={({ item }: any) => (
           <Card>

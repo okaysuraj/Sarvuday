@@ -40,7 +40,8 @@ export default function DailySession() {
         if (!state.data?.video_url || !state.data?.token) return;
         try {
           if (Platform.OS === 'android') {
-            const permissions = [PermissionsAndroid.PERMISSIONS.RECORD_AUDIO];
+            const permissions: (typeof PermissionsAndroid.PERMISSIONS)[keyof typeof PermissionsAndroid.PERMISSIONS][] =
+              [PermissionsAndroid.PERMISSIONS.RECORD_AUDIO];
             if (params.type !== 'audio') permissions.push(PermissionsAndroid.PERMISSIONS.CAMERA);
             const granted = await PermissionsAndroid.requestMultiple(permissions);
             if (

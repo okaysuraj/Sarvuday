@@ -1,4 +1,4 @@
-﻿import { Link } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { DataState, PageHeading } from '../../components/common/DataState';
 import useApiData from '../../hooks/useApiData';
 
@@ -15,7 +15,7 @@ export default function AIChatHome() {
         <Link to="/ai-chat/session" className="btn-primary">
           Start a conversation
         </Link>
-        <Link to="/emergency-help" className="underline self-center">
+        <Link to="/emergency" className="underline self-center">
           Urgent support
         </Link>
         <Link to="/journal" className="underline self-center">

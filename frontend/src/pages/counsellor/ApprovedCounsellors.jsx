@@ -1,7 +1,5 @@
-import axios from 'axios';
 import { useEffect, useState } from 'react';
 import {
-  FaCalendarAlt,
   FaCommentDots,
   FaHeadset,
   FaPhone,
@@ -9,8 +7,9 @@ import {
   FaUser,
   FaVideo,
 } from 'react-icons/fa';
+import { Link } from 'react-router-dom';
 import CounsellorCard from '../../components/counsellor/CounsellorCard';
-import BASE_URL from '../../config/apiConfig';
+import axiosInstance from '../../utils/axiosInstance';
 import styles from './ApprovedCounsellors.module.css';
 
 const ApprovedCounsellors = () => {
@@ -23,10 +22,10 @@ const ApprovedCounsellors = () => {
   useEffect(() => {
     const fetchCounsellors = async () => {
       try {
-        const response = await axios.get(`${BASE_URL}/content/counsellors`);
+        const response = await axiosInstance.get('/content/counsellors', { silent: true });
         setCounsellors(response.data.counsellors || []);
       } catch (err) {
-        setError('No approved counsellors found.');
+        setError('Unable to load approved counsellors right now.');
         console.error(err);
       } finally {
         setLoading(false);
@@ -42,6 +41,9 @@ const ApprovedCounsellors = () => {
     { label: 'Direct Chat', icon: <FaCommentDots /> },
     { label: 'In-Person', icon: <FaUser /> },
   ];
+
+  const normalizeText = (value) =>
+    Array.isArray(value) ? value.join(' ').toLowerCase() : String(value || '').toLowerCase();
 
   return (
     <div className={styles.pageContainer}>
@@ -63,7 +65,7 @@ const ApprovedCounsellors = () => {
           </div>
 
           <div className={styles.section}>
-            <h3 className={styles.sectionTitle}>Select Appointment Type</h3>
+            <h3 className={styles.sectionTitle}>Preferred Format</h3>
             <div className={styles.typeButtons}>
               {types.map((type) => (
                 <button
@@ -93,12 +95,11 @@ const ApprovedCounsellors = () => {
                     if (!searchTerm) return true;
                     const searchLower = searchTerm.toLowerCase();
                     return (
-                      (c.name && c.name.toLowerCase().includes(searchLower)) ||
-                      (c.specializations &&
-                        c.specializations.toLowerCase().includes(searchLower)) ||
-                      (c.certifications && c.certifications.toLowerCase().includes(searchLower)) ||
-                      (c.city && c.city.toLowerCase().includes(searchLower)) ||
-                      (c.state && c.state.toLowerCase().includes(searchLower))
+                      normalizeText(c.name).includes(searchLower) ||
+                      normalizeText(c.specializations).includes(searchLower) ||
+                      normalizeText(c.certifications).includes(searchLower) ||
+                      normalizeText(c.city).includes(searchLower) ||
+                      normalizeText(c.state).includes(searchLower)
                     );
                   })
                   .map((c) => (
@@ -111,41 +112,15 @@ const ApprovedCounsellors = () => {
 
         {/* Right Sidebar */}
         <div className={styles.sidebar}>
-          <div className={styles.widgetYellow}>
-            <h3 className={styles.widgetTitle}>Next Session</h3>
-            <div className={styles.sessionDetails}>
-              <div className={styles.sessionDoc}>
-                <img src="/default-avatar.png" alt="Doc" className={styles.docAvatar} />
-                <div>
-                  <div className={styles.docName}>Dr. Marcus Thorne</div>
-                  <div className={styles.docSpec}>Anxiety & Burnout</div>
-                </div>
-              </div>
-              <div className={styles.sessionTime}>
-                <FaCalendarAlt /> Tomorrow, Oct 2, 10:00 AM
-              </div>
-            </div>
-
-            <div className={styles.widgetButtons}>
-              <button className={styles.btnSolid}>Join Meeting</button>
-              <button className={styles.btnOutline}>Reschedule</button>
-            </div>
-
-            <div className={styles.tipBox}>
-              <strong>Preparation Tip:</strong> Take 5 deep breaths before joining the call to
-              center yourself.
-            </div>
-          </div>
-
           <div className={styles.widgetBlue}>
             <div className={styles.helpIcon}>
               <FaHeadset />
             </div>
             <h3 className={styles.widgetTitle}>Need Help?</h3>
             <p>Having trouble finding the right specialist?</p>
-            <a href="#" className={styles.helpLink}>
+            <Link to="/contact" className={styles.helpLink}>
               Talk to Support →
-            </a>
+            </Link>
           </div>
         </div>
       </div>

@@ -151,7 +151,7 @@ const MoodTracker = () => {
           </p>
           <div className="mt-4">
             <button
-              onClick={() => navigate('/tracking/mood-check-in')}
+              onClick={() => navigate('/mood-tracker/add')}
               className="bg-primary text-on-primary text-xs font-bold px-5 py-2.5 rounded-full inline-flex items-center gap-1.5 shadow-xs"
             >
               <span className="material-symbols-outlined text-sm">edit</span>
@@ -217,7 +217,7 @@ const MoodTracker = () => {
                   <div
                     key={`day-${dayNum}`}
                     onClick={() => {
-                      if (!log) navigate('/tracking/mood-check-in');
+                      if (!log) navigate('/mood-tracker/add');
                     }}
                     title={
                       log

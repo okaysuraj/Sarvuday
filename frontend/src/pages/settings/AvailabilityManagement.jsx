@@ -68,7 +68,7 @@ export default function AvailabilityManagement() {
           />
         </label>
         <button className="btn-primary" disabled={saving}>
-          {saving ? 'Saving?' : 'Add time slot'}
+          {saving ? 'Saving…' : 'Add time slot'}
         </button>
       </form>
       {message && <p role="status">{message}</p>}

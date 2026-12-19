@@ -66,9 +66,10 @@ export default function BookingPayment() {
   const state = useApiData(
     `/content/counsellors/${encodeURIComponent(booking?.counsellorId || '')}`,
   );
+  const publishableKey = intent?.publishableKey;
   const stripe = useMemo(
-    () => (intent?.publishableKey ? loadStripe(intent.publishableKey) : null),
-    [intent?.publishableKey],
+    () => (publishableKey ? loadStripe(publishableKey) : null),
+    [publishableKey],
   );
   const returnPaymentId = new URLSearchParams(location.search).get('payment_id');
   const fee = state.data?.session_fee == null ? null : Number(state.data.session_fee);

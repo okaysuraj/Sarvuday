@@ -7,14 +7,15 @@ from fastapi import HTTPException
 
 from app.config import settings
 
-DAILY_BASE_URL = settings.daily_base_url
-DAILY_API_KEY = settings.daily_api_key
-
 
 class DailyService:
-    def __init__(self):
-        self.headers = {
-            "Authorization": f"Bearer {DAILY_API_KEY}",
+    def _headers(self) -> dict[str, str]:
+        if not settings.daily_api_key:
+            raise HTTPException(
+                status_code=503, detail="Video consultation service is not configured"
+            )
+        return {
+            "Authorization": f"Bearer {settings.daily_api_key}",
             "Content-Type": "application/json",
         }
 
@@ -22,10 +23,7 @@ class DailyService:
         self, name: str, scheduled_start_time: datetime, scheduled_end_time: datetime
     ) -> dict:
         """Create a Daily room valid from scheduled time for given duration."""
-        if not DAILY_API_KEY:
-            raise HTTPException(
-                status_code=503, detail="Video consultation service is not configured"
-            )
+        headers = self._headers()
         room_expires_at = (
             scheduled_end_time.replace(tzinfo=timezone.utc)
             if scheduled_end_time.tzinfo is None
@@ -45,7 +43,7 @@ class DailyService:
 
         async with httpx.AsyncClient() as client:
             response = await client.post(
-                f"{DAILY_BASE_URL}/rooms", headers=self.headers, json=payload
+                f"{settings.daily_base_url}/rooms", headers=headers, json=payload
             )
 
         if response.status_code != 200:
@@ -61,10 +59,7 @@ class DailyService:
         scheduled_end_time: datetime,
     ) -> str:
         """Create a token to join the specified Daily room."""
-        if not DAILY_API_KEY:
-            raise HTTPException(
-                status_code=503, detail="Video consultation service is not configured"
-            )
+        headers = self._headers()
         room_expires_at = (
             scheduled_end_time.replace(tzinfo=timezone.utc)
             if scheduled_end_time.tzinfo is None
@@ -92,7 +87,9 @@ class DailyService:
 
         async with httpx.AsyncClient() as client:
             response = await client.post(
-                f"{DAILY_BASE_URL}/meeting-tokens", headers=self.headers, json=payload
+                f"{settings.daily_base_url}/meeting-tokens",
+                headers=headers,
+                json=payload,
             )
 
         if response.status_code not in (200, 201):
@@ -103,13 +100,12 @@ class DailyService:
         return response.json()["token"]
 
     async def delete_room(self, room_name: str):
-        headers = {
-            "Authorization": f"Bearer {DAILY_API_KEY}",
-            "Content-Type": "application/json",
-        }
+        if not settings.daily_api_key:
+            return False
+        headers = self._headers()
         async with httpx.AsyncClient() as client:
             response = await client.delete(
-                f"{DAILY_BASE_URL}/rooms/{room_name}", headers=headers
+                f"{settings.daily_base_url}/rooms/{room_name}", headers=headers
             )
             if response.status_code in (200, 204, 404):
                 return True

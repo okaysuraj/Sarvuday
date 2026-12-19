@@ -19,11 +19,15 @@ const VoiceMoodJournal = () => {
       recognitionRef.current.interimResults = true;
 
       recognitionRef.current.onresult = (event) => {
-        let currentTranscript = '';
+        let finalTranscript = '';
         for (let i = event.resultIndex; i < event.results.length; i++) {
-          currentTranscript += event.results[i][0].transcript;
+          if (event.results[i].isFinal) {
+            finalTranscript += event.results[i][0].transcript;
+          }
         }
-        setTranscript((prev) => prev + currentTranscript);
+        if (finalTranscript) {
+          setTranscript((prev) => (prev ? `${prev} ${finalTranscript.trim()}` : finalTranscript.trim()));
+        }
       };
 
       recognitionRef.current.onerror = (event) => {
@@ -207,27 +211,15 @@ const VoiceMoodJournal = () => {
             </ul>
           </div>
 
-          <div className="bg-surface border-outline rounded-xl p-6 shadow-subtle flex-1 flex flex-col justify-between hover:scale-[1.02] transition-transform">
+          <div className="bg-surface border-outline rounded-xl p-6 shadow-subtle flex-1 flex flex-col justify-between">
             <div>
               <h4 className="font-label-bold text-ink-black mb-2 uppercase tracking-wider text-xs">
-                Current Tag
+                Browser Support
               </h4>
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border-outline bg-surface-container-lowest text-ink-black font-label-md">
-                <span
-                  className="material-symbols-outlined text-sm"
-                  style={{ fontVariationSettings: "'FILL' 1" }}
-                >
-                  favorite
-                </span>
-                Anxiety
-              </div>
-            </div>
-            <div className="mt-8 relative h-32 w-full border-outline rounded-xl bg-surface-container-lowest overflow-hidden">
-              <img
-                className="absolute inset-0 w-full h-full object-cover"
-                alt="Stylized illustration"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuByUSNudtV1yi1Y_MThDv9TuAngrDYpz_EsyZFfU6hHhgcdT3uEvYQDZ8oHPjYqn3-n-VvSIOYJQLdSsuizijeu80S5Cw0GwVWOx_FzBXzyYQPij1avzgkgR65ThihRH_LYI64gd2tEzbWB2yMyIvTtQSjG50vqdnUo7iCm7OXEpLuHk4BpFuDqD6aBHTT0ymRp4uUpYtHHB38ypXiKaci1NlgvpYV2gpDqEJdAhjEMjZmxLG_IhDeuUA"
-              />
+              <p className="font-body-md text-sm text-on-surface-variant">
+                Uses your browser&apos;s built-in speech transcription to save text reflections to
+                your journal. Raw audio is not uploaded or analyzed on the server.
+              </p>
             </div>
           </div>
         </div>

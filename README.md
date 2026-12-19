@@ -4,9 +4,9 @@ The web and mobile clients share one FastAPI backend for authentication, appoint
 
 | Directory   | Purpose                                            | Setup                              |
 | ----------- | -------------------------------------------------- | ---------------------------------- |
-| `backend/`  | API, database models and deployment commands       | [Backend guide](backend/README.md) |
-| `frontend/` | React web application, built with Vite             | [Web guide](frontend/README.md)    |
-| `mobile/`   | Expo application for Android and iOS               | [Mobile guide](mobile/README.md)   |
+| `backend/`  | FastAPI `0.168.3` / SQLAlchemy `2.1.10` / Alembic `1.20.1` API | [Backend guide](backend/README.md) |
+| `frontend/` | React `19.3.1` / Vite `8.4.4` / Router `7.18.8` web application | [Web guide](frontend/README.md)    |
+| `mobile/`   | Expo SDK `58.0.7` / React Native `0.88.2` / TypeScript `6.0.3` app | [Mobile guide](mobile/README.md)   |
 | `shared/`   | Generated API types and the shared request adapter | Generated from FastAPI             |
 | `scripts/`  | Contract generation and repository checks          | `npm run check`                    |
 
@@ -71,7 +71,7 @@ The web client uses [frontend/netlify.toml](frontend/netlify.toml). Set Netlify'
 
 AI replies use the OpenAI API through the backend. Configure `OPENAI_API_KEY` on the server; model binaries and a separate inference server are unnecessary.
 
-PostgreSQL is the only application database. The [backend guide](backend/README.md#database-architecture) explains table ownership, transactional updates, backups and hosted security requirements.
+PostgreSQL is the only application database (via SQLAlchemy 2.1 asyncio and Alembic; Prisma is not used in this repository). The [backend guide](backend/README.md#database-architecture) explains table ownership, transactional updates, backups and hosted security requirements.
 
 JavaScript and TypeScript formatting follows the shared `.prettierrc.json`. Keep comments focused on ownership rules, compatibility requirements and decisions that would otherwise be unclear.
 

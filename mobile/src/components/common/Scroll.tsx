@@ -40,8 +40,11 @@ export function AppScroll({
   ref,
   resetKey,
   ...props
-}: ScrollViewProps & { ref?: React.Ref<ScrollView>; resetKey?: string | number }) {
-  const scroll = useRef<ScrollView>(null);
+}: ScrollViewProps & {
+  ref?: React.Ref<React.ComponentRef<typeof ScrollView>>;
+  resetKey?: string | number;
+}) {
+  const scroll = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const { reduceMotion, isDark } = useDesign();
   useImperativeHandle(ref, () => scroll.current!, []);
   useScrollToTop(

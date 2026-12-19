@@ -30,6 +30,8 @@ const CounsellorDashboard = lazy(() => import('./pages/counsellor/CounsellorDash
 const AdminDashboard = lazy(() => import('./pages/admin/AdminDashboard'));
 const ContentModeration = lazy(() => import('./pages/admin/ContentModeration'));
 const UserManagement = lazy(() => import('./pages/admin/UserManagement'));
+const TherapistVerification = lazy(() => import('./pages/admin/TherapistVerification'));
+const CrisisEventLog = lazy(() => import('./pages/admin/CrisisEventLog'));
 const TherapistSearch = lazy(() => import('./pages/counsellor/TherapistSearch'));
 const TherapistProfile = lazy(() => import('./pages/counsellor/TherapistProfile'));
 const BookingType = lazy(() => import('./pages/booking/BookingType'));
@@ -100,9 +102,6 @@ export const publicRoutes = [
   { path: '/disorders', Page: Disorders },
   { path: '/approved-counsellors', Page: ApprovedCounsellors },
   { path: '/counsellors', Page: ApprovedCounsellors },
-  { path: 'counsellors/:id/book', Page: BookingSlot },
-  { path: 'counsellors/:counsellorId/reviews', Page: TherapistReviews },
-  { path: 'appointments', Page: AppointmentsList },
   { path: '/assessments', Page: Assessments },
   { path: '/contact-us', Page: ContactUs },
   { path: '/contact', Page: ContactUs },
@@ -120,6 +119,9 @@ export const dashboardRoutes = [
   { path: '/booking/type', Page: BookingType },
   { path: '/booking/slot', Page: BookingSlot },
   { path: '/booking/payment', Page: BookingPayment },
+  { path: '/counsellors/:id/book', Page: BookingSlot },
+  { path: '/counsellors/:counsellorId/reviews', Page: TherapistReviews },
+  { path: '/appointments', Page: AppointmentsList },
   { path: '/profile', Page: UserProfile },
   { path: '/profile/edit', Page: EditProfile },
   { path: '/notifications', Page: Notifications },
@@ -192,4 +194,6 @@ export const dashboardRoutes = [
   { path: '/admin/users', roles: ['admin'], Page: UserManagement },
   { path: '/admin/analytics', roles: ['admin'], Page: AdminDashboard },
   { path: '/admin/moderation', roles: ['admin'], Page: ContentModeration },
+  { path: '/admin/therapist-verification', roles: ['admin'], Page: TherapistVerification },
+  { path: '/admin/crisis-logs', roles: ['admin'], Page: CrisisEventLog },
 ];
