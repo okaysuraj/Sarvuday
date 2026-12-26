@@ -1,6 +1,6 @@
-﻿import { useState } from 'react';
+import { useState } from 'react';
 import { Text } from 'react-native';
-import type { components } from '../../../../shared/api-types';
+import type { components } from '../../api/api-types';
 import { api } from '../../api/client';
 import { Action, Card, RequestState, Screen } from '../../components/common/Screen';
 import { CustomInput } from '../../components/forms/CustomInput';

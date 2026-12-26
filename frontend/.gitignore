@@ -1,0 +1,22 @@
+# Local configuration, credentials and editor state
+.env
+.env.*
+*.local
+.vscode/
+.idea/
+.DS_Store
+*.pem
+*.key
+
+# Installed dependencies and build caches
+node_modules/
+.cache/
+.turbo/
+*.tsbuildinfo
+
+# Generated bundles and logs
+dist/
+dist-ssr/
+dist-audit-*/
+logs/
+*.log

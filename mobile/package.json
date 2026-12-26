@@ -37,6 +37,7 @@
   },
   "devDependencies": {
     "@types/react": "~19.3.4",
+    "openapi-typescript": "7.13.0",
     "playwright": "^1.66.1",
     "typescript": "~6.0.3"
   },
@@ -48,11 +49,17 @@
     "typecheck": "tsc --noEmit",
     "ui:audit": "node scripts/audit-ui.mjs",
     "ui:review": "node scripts/review-ui.mjs",
+    "api:generate": "node scripts/generate-api.mjs",
+    "check": "node scripts/check.mjs",
+    "check:full": "node scripts/check.mjs --full",
     "export:android": "expo export --platform android --output-dir dist/android",
     "export:ios": "expo export --platform ios --output-dir dist/ios"
   },
   "private": true,
   "overrides": {
-    "@grpc/grpc-js": "^1.14.6"
+    "@grpc/grpc-js": "^1.14.6",
+    "openapi-typescript": {
+      "typescript": "$typescript"
+    }
   }
 }

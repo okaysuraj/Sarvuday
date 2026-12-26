@@ -30,7 +30,7 @@ The development server listens on port 5180. Configure the backend to allow that
 - `src/pages/`: Route-level page composition.
 - `src/components/`: Reusable feature views and UI components.
 - `src/hooks/useApiData.js`: Cancelable data loading and retry behavior.
-- `src/utils/axiosInstance.js`: API address, bearer headers and session handling; its named `api` export uses the shared typed request adapter.
+- `src/utils/axiosInstance.js`: API address, bearer headers and session handling; its named `api` export uses `src/utils/api.js`.
 - `src/components/common/FormField.jsx`: Accessible field labels, help and validation messages.
 - `src/components/common/DataState.jsx`: Shared loading, retry and configurable empty states.
 - `src/utils/session.js`: Token decoding for navigation, role-based destinations and session clearing.
@@ -51,6 +51,6 @@ Vite writes the production app to `dist/`. Netlify uses [netlify.toml](netlify.t
 
 The backend verifies token signatures and authorizes data access. Browser role checks only control navigation. Logging out clears the API session and intake draft even when Firebase sign-out fails.
 
-The root `npm run check` command also checks API contract freshness and mobile types. Regenerate `shared/api-types.d.ts` with `npm run api:generate` after changing FastAPI schemas.
+From `mobile/`, `npm run check` also checks API contract freshness and mobile types. Regenerate `mobile/src/api/api-types.d.ts` with `npm run api:generate` in `mobile/` after changing FastAPI schemas.
 
 ESLint uses `9.39.5` because `eslint-plugin-react` `7.37.5` supports ESLint up to v9. `eslint-plugin-react-hooks` `7.1.1` has `react-hooks/set-state-in-effect` disabled to preserve existing effect-based data loading without churning working screens. Tailwind CSS stays on `3.4.19` for parity with the mobile app's NativeWind v4 setup.

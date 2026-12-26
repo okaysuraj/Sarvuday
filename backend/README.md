@@ -162,9 +162,9 @@ The command requires an existing verified Firebase identity and never installs a
 
 ## Maintenance commands
 
-Run `npm run check` from the repository root for contract freshness, web lint/build and mobile types. It does not require Docker or connect to a database. Test fixtures and the completed cutover importer are omitted from the application tree.
+Run `npm run check` from `mobile/` for contract freshness, web lint/build and mobile types. It does not require Docker or connect to a database. Test fixtures and the completed cutover importer are omitted from the application tree.
 
-`python -m scripts.export_openapi` exports the shared client contract using inert configuration without entering the application lifespan or opening hosted connections. Update Pydantic schemas alongside endpoint behavior, then run the root API generator.
+`python -m scripts.export_openapi` exports the mobile client contract using inert configuration without entering the application lifespan or opening hosted connections. Update Pydantic schemas alongside endpoint behavior, then run `npm run api:generate` from `mobile/`.
 
 | File or folder | Why it stays |
 | --- | --- |

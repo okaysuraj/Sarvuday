@@ -1,4 +1,4 @@
-// Generated from FastAPI. Run npm run api:generate; do not edit by hand.
+// Generated from FastAPI. Run npm run api:generate in mobile/; do not edit by hand.
 export interface paths {
     "/": {
         parameters: {

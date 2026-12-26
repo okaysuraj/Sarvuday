@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { createApi, apiErrorMessage } from '../../../shared/api';
+import { createApi, apiErrorMessage } from './api';
 import { toast } from 'react-toastify';
 import BASE_URL from '../config/apiConfig';
 import { clearSession, getAccessToken } from './session';

@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { createApi, apiErrorMessage } from '../../../shared/api';
+import { createApi, apiErrorMessage } from './contract';
 import { useAuthStore } from '../store/authStore';
 import { API_CONFIGURATION_ERROR, BASE_URL } from './config';
 

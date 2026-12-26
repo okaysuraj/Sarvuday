@@ -1,8 +1,8 @@
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
 import { apiClient } from '../api/client';
-import { apiErrorMessage as errorMessage } from '../../../shared/api';
-export { apiErrorMessage as errorMessage } from '../../../shared/api';
+import { apiErrorMessage as errorMessage } from '../api/contract';
+export { apiErrorMessage as errorMessage } from '../api/contract';
 
 /** Refresh in place, abort stale requests, and only fetch while this screen is focused. */
 export function useApiResource<T = any>(path: string | null) {

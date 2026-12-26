@@ -12,15 +12,8 @@
 *.p12
 *.mobileprovision
 
-# Installed dependencies and language caches
+# Installed dependencies and build caches
 node_modules/
-venv/
-.venv/
-__pycache__/
-*.py[cod]
-.pytest_cache/
-.ruff_cache/
-.mypy_cache/
 .cache/
 .turbo/
 *.tsbuildinfo
@@ -38,9 +31,6 @@ test-results/
 playwright-report/
 
 # Native projects are generated from the Expo configuration
-mobile/android/
-mobile/ios/
-mobile/.kotlin/
-
-# Local agent skills
-skills/
+android/
+ios/
+.kotlin/

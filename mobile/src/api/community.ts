@@ -1,4 +1,4 @@
-import type { components } from '../../../shared/api-types';
+import type { components } from './api-types';
 import { api } from './client';
 
 type Schema = components['schemas'];

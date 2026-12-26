@@ -4,7 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-export const root = fileURLToPath(new URL('../', import.meta.url));
+export const mobile = fileURLToPath(new URL('../', import.meta.url));
+export const root = resolve(mobile, '..');
 export const backend = resolve(root, 'backend');
 const localPython = resolve(
   backend,
@@ -20,7 +21,7 @@ export function run(command, args, options = {}) {
   return result.stdout;
 }
 
-export function npm(args, cwd = root) {
+export function npm(args, cwd = mobile) {
   // npm_execpath avoids shell quoting and .cmd execution differences on Windows.
   if (!process.env.npm_execpath) throw new Error('Run this command through npm.');
   return run(process.execPath, [process.env.npm_execpath, ...args], { cwd });

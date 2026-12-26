@@ -36,7 +36,7 @@ The EAS production profile sets `EXPO_PUBLIC_API_URL` to `https://sarvuday-backe
 - `src/components/dashboard/`: Patient, therapist and administrator dashboards.
 - `src/components/booking/`, `calls/`, `chat/`: Booking, platform payments, video and messaging flows.
 - `src/components/common/Screen.tsx`: Shared page, action, card and request-state UI.
-- `src/api/`: Authenticated request transport and feature operations using `shared/api.ts` and generated backend types.
+- `src/api/`: Authenticated request transport and feature operations using `src/api/contract.ts` and generated backend types in `src/api/api-types.d.ts`.
 - `src/store/authStore.ts`: Authentication state and platform-appropriate persistence.
 - `src/hooks/use-api-resource.ts`: Focus-aware data loading, cancellation and retry.
 
@@ -70,7 +70,7 @@ Physical-device validation is still required for native keyboard and back gestur
 
 ## Check and export
 
-From the repository root, `npm run check` verifies API contract freshness, the web build and mobile types. Use `npm run check:full` for all-platform exports. The root guide explains setup.
+From `mobile/`, `npm run check` verifies API contract freshness, the web build and mobile types. Use `npm run check:full` for all-platform exports, and `npm run api:generate` after changing backend schemas.
 
 ```bash
 npm run typecheck

@@ -1,7 +1,7 @@
 // Verify the API contract and client builds without databases or test fixtures.
 import { resolve } from 'node:path';
 import { generateApi } from './generate-api.mjs';
-import { npm, root } from './tooling.mjs';
+import { mobile, npm, root } from './tooling.mjs';
 
 try {
   console.log('Checking generated API types…');
@@ -19,7 +19,7 @@ try {
     console.log('Exporting the Android, iOS and Expo web clients…');
     npm(
       ['exec', '--', 'expo', 'export', '--platform', 'all', '--output-dir', 'dist/check'],
-      resolve(root, 'mobile'),
+      mobile,
     );
   }
   console.log('All repository checks passed.');

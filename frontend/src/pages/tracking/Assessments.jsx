@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { api } from '../../utils/axiosInstance';
-import { apiErrorMessage } from '../../../../shared/api';
+import { apiErrorMessage } from '../../utils/api';
 import styles from './Assessments.module.css';
 
 const Assessments = () => {
