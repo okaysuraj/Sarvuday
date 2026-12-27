@@ -70,13 +70,13 @@ const AppointmentsList = () => {
 
       {loading ? (
         <div className="flex justify-center items-center h-40">
-          <span className="material-symbols-outlined animate-spin text-4xl text-primary">
+          <span className="material-symbols-rounded animate-spin text-4xl text-primary">
             autorenew
           </span>
         </div>
       ) : appointments.length === 0 ? (
         <div className="bg-white border-outline rounded-xl p-12 text-center shadow-subtle">
-          <span className="material-symbols-outlined text-6xl text-on-surface-variant mb-4">
+          <span className="material-symbols-rounded text-6xl text-on-surface-variant mb-4">
             calendar_month
           </span>
           <h2 className="font-headline-md text-ink-black mb-2">No {filter} appointments</h2>
@@ -139,11 +139,11 @@ const AppointmentsList = () => {
 
                 <div className="flex flex-col gap-2 mb-6 flex-grow">
                   <div className="flex items-center gap-2 text-ink-black font-label-bold">
-                    <span className="material-symbols-outlined text-[18px]">event</span>
+                    <span className="material-symbols-rounded text-[18px]">event</span>
                     <span>{dateStr}</span>
                   </div>
                   <div className="flex items-center gap-2 text-on-surface-variant font-body-md text-sm">
-                    <span className="material-symbols-outlined text-[18px]">videocam</span>
+                    <span className="material-symbols-rounded text-[18px]">videocam</span>
                     <span>Video Consultation</span>
                   </div>
                 </div>
@@ -170,7 +170,7 @@ const AppointmentsList = () => {
                       }}
                       className="flex-1 bg-primary text-white border-outline py-2 rounded-xl font-label-bold hover:opacity-90 transition-all active:scale-[0.98] text-sm flex justify-center items-center gap-1"
                     >
-                      <span className="material-symbols-outlined text-[16px]">videocam</span> Join
+                      <span className="material-symbols-rounded text-[16px]">videocam</span> Join
                     </button>
                   )}
                 </div>

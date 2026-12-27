@@ -75,7 +75,7 @@ const WaitingRoom = () => {
   if (loading) {
     return (
       <div className="min-h-[calc(100vh-5rem)] flex items-center justify-center">
-        <span className="material-symbols-outlined animate-spin text-primary text-6xl">
+        <span className="material-symbols-rounded animate-spin text-primary text-6xl">
           autorenew
         </span>
       </div>
@@ -92,7 +92,7 @@ const WaitingRoom = () => {
             onClick={() => navigate(-1)}
             className="w-10 h-10 flex items-center justify-center mr-4 hover:bg-surface-container rounded-full"
           >
-            <span className="material-symbols-outlined">arrow_back</span>
+            <span className="material-symbols-rounded">arrow_back</span>
           </button>
           <h2 className="font-headline-sm text-headline-sm font-bold text-ink-black">
             Waiting Room
@@ -128,7 +128,7 @@ const WaitingRoom = () => {
             <div className="absolute top-0 right-0 -mr-16 -mt-16 w-64 h-64 bg-white rounded-full opacity-30 blur-3xl"></div>
             <div className="absolute bottom-0 right-0 mr-12 mb-12">
               <span
-                className={`material-symbols-outlined text-ink-black text-6xl opacity-20 ${isReady ? '' : ' animate-pulse'}`}
+                className={`material-symbols-rounded text-ink-black text-6xl opacity-20 ${isReady ? '' : ' animate-pulse'}`}
               >
                 {isReady ? 'check_circle' : 'hourglass_top'}
               </span>
@@ -138,7 +138,7 @@ const WaitingRoom = () => {
           {/* Video Preview Sticker */}
           <div className="bg-ink-black aspect-video rounded-xl neo-border relative overflow-hidden group">
             <div className="w-full h-full bg-surface-variant flex items-center justify-center flex-col">
-              <span className="material-symbols-outlined text-on-surface-variant text-6xl mb-2">
+              <span className="material-symbols-rounded text-on-surface-variant text-6xl mb-2">
                 videocam_off
               </span>
               <span className="text-on-surface-variant font-label-bold">
@@ -149,13 +149,13 @@ const WaitingRoom = () => {
             <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity bg-ink-black/20">
               <div className="bg-white/90 neo-border p-4 rounded-2xl flex gap-4">
                 <button className="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container hover:bg-primary-container hover:text-on-primary transition-all">
-                  <span className="material-symbols-outlined">mic</span>
+                  <span className="material-symbols-rounded">mic</span>
                 </button>
                 <button className="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container hover:bg-primary-container hover:text-on-primary transition-all">
-                  <span className="material-symbols-outlined">videocam</span>
+                  <span className="material-symbols-rounded">videocam</span>
                 </button>
                 <button className="w-12 h-12 flex items-center justify-center rounded-full bg-surface-container hover:bg-primary-container hover:text-on-primary transition-all">
-                  <span className="material-symbols-outlined">settings</span>
+                  <span className="material-symbols-rounded">settings</span>
                 </button>
               </div>
             </div>
@@ -222,7 +222,7 @@ const WaitingRoom = () => {
                   <p className="text-xs text-on-surface-variant">System access granted</p>
                 </div>
                 {checks.camera && (
-                  <span className="material-symbols-outlined text-secondary">check_circle</span>
+                  <span className="material-symbols-rounded text-secondary">check_circle</span>
                 )}
               </li>
 
@@ -241,7 +241,7 @@ const WaitingRoom = () => {
                   <p className="text-xs text-on-surface-variant">Minimal background noise</p>
                 </div>
                 {checks.quiet && (
-                  <span className="material-symbols-outlined text-secondary">check_circle</span>
+                  <span className="material-symbols-rounded text-secondary">check_circle</span>
                 )}
               </li>
 
@@ -260,7 +260,7 @@ const WaitingRoom = () => {
                   <p className="text-xs text-on-surface-variant">Keep yourself hydrated</p>
                 </div>
                 {checks.water && (
-                  <span className="material-symbols-outlined text-secondary">check_circle</span>
+                  <span className="material-symbols-rounded text-secondary">check_circle</span>
                 )}
               </li>
             </ul>
@@ -271,7 +271,7 @@ const WaitingRoom = () => {
                 disabled={!isReady}
                 className={`w-full py-4 rounded-2xl neo-border shadow-subtle font-headline-sm flex items-center justify-center gap-3 transition-all ${isReady ? 'bg-primary text-on-primary hover:shadow-subtle-active' : 'bg-surface-variant text-on-surface-variant opacity-70 cursor-not-allowed'}`}
               >
-                {isReady && <span className="material-symbols-outlined">videocam</span>}
+                {isReady && <span className="material-symbols-rounded">videocam</span>}
                 {isReady ? 'Start Meeting Now' : 'Join Session'}
               </button>
 
@@ -279,7 +279,7 @@ const WaitingRoom = () => {
                 onClick={() => navigate(-1)}
                 className="w-full bg-surface-container text-on-surface py-3 rounded-2xl neo-border font-label-bold flex items-center justify-center gap-2 hover:bg-error-container hover:text-on-error-container transition-colors"
               >
-                <span className="material-symbols-outlined">exit_to_app</span>
+                <span className="material-symbols-rounded">exit_to_app</span>
                 Leave Waiting Room
               </button>
             </div>

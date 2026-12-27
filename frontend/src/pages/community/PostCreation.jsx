@@ -42,7 +42,7 @@ const PostCreation = () => {
           onClick={() => navigate(-1)}
           className="font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-2"
         >
-          <span className="material-symbols-outlined">close</span>
+          <span className="material-symbols-rounded">close</span>
           Cancel
         </button>
       </header>
@@ -64,7 +64,7 @@ const PostCreation = () => {
           <div className="bg-accent-sage border-outline rounded-xl p-8">
             <div className="flex items-center gap-3 mb-4">
               <span
-                className="material-symbols-outlined text-ink-black"
+                className="material-symbols-rounded text-ink-black"
                 style={{ fontVariationSettings: "'FILL' 1" }}
               >
                 info
@@ -97,7 +97,7 @@ const PostCreation = () => {
                   onClick={() => setAlias('bunny')}
                   className={`border-outline rounded-full px-4 py-2 font-label-md text-label-md flex items-center gap-2 transition-colors ${alias === 'bunny' ? 'bg-primary-container text-on-primary-container shadow-subtle active:scale-[0.98]-sm' : 'bg-surface text-ink-black hover:bg-surface-variant'}`}
                 >
-                  <span className="material-symbols-outlined text-[18px]">cruelty_free</span>{' '}
+                  <span className="material-symbols-rounded text-[18px]">cruelty_free</span>{' '}
                   Friendly Bunny
                 </button>
                 <button
@@ -105,7 +105,7 @@ const PostCreation = () => {
                   onClick={() => setAlias('flower')}
                   className={`border-outline rounded-full px-4 py-2 font-label-md text-label-md flex items-center gap-2 transition-colors ${alias === 'flower' ? 'bg-primary-container text-on-primary-container shadow-subtle active:scale-[0.98]-sm' : 'bg-surface text-ink-black hover:bg-surface-variant'}`}
                 >
-                  <span className="material-symbols-outlined text-[18px]">local_florist</span> Wild
+                  <span className="material-symbols-rounded text-[18px]">local_florist</span> Wild
                   Flower
                 </button>
                 <button
@@ -113,7 +113,7 @@ const PostCreation = () => {
                   onClick={() => setAlias('cloud')}
                   className={`border-outline rounded-full px-4 py-2 font-label-md text-label-md flex items-center gap-2 transition-colors ${alias === 'cloud' ? 'bg-primary-container text-on-primary-container shadow-subtle active:scale-[0.98]-sm' : 'bg-surface text-ink-black hover:bg-surface-variant'}`}
                 >
-                  <span className="material-symbols-outlined text-[18px]">cloud</span> Gentle Cloud
+                  <span className="material-symbols-rounded text-[18px]">cloud</span> Gentle Cloud
                 </button>
               </div>
             </div>
@@ -189,7 +189,7 @@ const PostCreation = () => {
                 className="bg-primary text-white border-outline rounded-lg px-8 py-3 font-label-bold text-label-bold flex items-center gap-2 shadow-subtle active:scale-[0.98] transition-all disabled:opacity-50 disabled:active:shadow-subtle disabled:active:translate-y-0"
               >
                 {isSubmitting ? 'Posting...' : 'Post Anonymously'}
-                <span className="material-symbols-outlined text-[20px]">send</span>
+                <span className="material-symbols-rounded text-[20px]">send</span>
               </button>
             </div>
           </form>

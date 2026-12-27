@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { DataState, PageHeading } from '../../components/common/DataState';
 import useApiData from '../../hooks/useApiData';
 import axiosInstance from '../../utils/axiosInstance';
@@ -70,6 +71,12 @@ export default function TherapistVerification() {
                   >
                     Remove approval
                   </button>
+                  <Link
+                    to={`/admin/therapist-verification/${encodeURIComponent(record.user_id)}`}
+                    className="btn-secondary"
+                  >
+                    View details
+                  </Link>
                 </div>
               </li>
             ))}

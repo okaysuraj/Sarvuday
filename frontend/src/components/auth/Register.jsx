@@ -7,14 +7,15 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import sarvudayLogo from '../../assets/sarvuday_logo.png';
+import sarvudayLogo from '../../assets/sarvuday_logo.webp';
+import therapySpace from '../../assets/therapy-space.webp';
 import { auth } from '../../config/firebase';
 import axiosInstance from '../../utils/axiosInstance';
 
 const Register = () => {
   const navigate = useNavigate();
 
-  const [registerMethod, setRegisterMethod] = useState('email'); // 'email' or 'phone'
+  const [registerMethod, setRegisterMethod] = useState('email');
   const [formData, setFormData] = useState({
     user_type: 'normal_user',
     name: '',
@@ -30,6 +31,7 @@ const Register = () => {
   const [otpCode, setOtpCode] = useState('');
   const [confirmationResult, setConfirmationResult] = useState(null);
   const [showPassword, setShowPassword] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const recaptchaVerifierRef = useRef(null);
   const recaptchaContainerRef = useRef(null);
@@ -69,7 +71,7 @@ const Register = () => {
 
   const sendPhoneOtp = async () => {
     if (!formData.phone_number) {
-      toast.error('Please enter your phone number with country code (e.g. +1234567890)');
+      toast.error('Please enter your phone number with country code (e.g. +919876543210).');
       return;
     }
     let formattedPhone = formData.phone_number.trim();
@@ -82,7 +84,7 @@ const Register = () => {
       const confirmation = await signInWithPhoneNumber(auth, formattedPhone, verifier);
       setConfirmationResult(confirmation);
       setOtpSent(true);
-      toast.success('OTP sent successfully!');
+      toast.success('OTP sent successfully.');
     } catch (error) {
       console.error(error);
       toast.error(`Failed to send OTP: ${error.message}`);
@@ -107,7 +109,7 @@ const Register = () => {
         privacy_policy_accepted: formData.privacy_policy_accepted,
       });
       if (response.status === 201 || response.status === 200) {
-        toast.success('Registration successful! Please login.');
+        toast.success('Account created. Please log in.');
         navigate('/login');
       }
     } catch (error) {
@@ -118,124 +120,165 @@ const Register = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (submitting) return;
 
     if (!formData.terms_accepted || !formData.privacy_policy_accepted) {
-      toast.error('Please accept Terms and Privacy Policy.');
+      toast.error('Please accept the Terms of Service and Privacy Policy.');
       return;
     }
 
-    if (registerMethod === 'email') {
-      if (!formData.password || formData.password.length < 8) {
-        toast.error('Password must be at least 8 characters long.');
-        return;
+    setSubmitting(true);
+    try {
+      if (registerMethod === 'email') {
+        if (!formData.password || formData.password.length < 8) {
+          toast.error('Password must be at least 8 characters long.');
+          return;
+        }
+        try {
+          const userCredential = await createUserWithEmailAndPassword(
+            auth,
+            formData.email,
+            formData.password,
+          );
+          await sendEmailVerification(userCredential.user);
+          toast.info('A verification link has been sent to your email.');
+          const idToken = await userCredential.user.getIdToken();
+          await handleBackendRegister(idToken);
+          await auth.signOut();
+        } catch (error) {
+          toast.error(error.message);
+        }
+      } else if (registerMethod === 'phone' && otpSent) {
+        try {
+          const result = await confirmationResult.confirm(otpCode);
+          const idToken = await result.user.getIdToken();
+          await handleBackendRegister(idToken);
+        } catch {
+          toast.error('Invalid verification code.');
+        }
+      } else if (registerMethod === 'phone' && !otpSent) {
+        await sendPhoneOtp();
       }
-      try {
-        const userCredential = await createUserWithEmailAndPassword(
-          auth,
-          formData.email,
-          formData.password,
-        );
-
-        await sendEmailVerification(userCredential.user);
-        toast.info('A verification link has been sent to your email.');
-
-        const idToken = await userCredential.user.getIdToken();
-        await handleBackendRegister(idToken);
-
-        await auth.signOut();
-      } catch (error) {
-        toast.error(error.message);
-      }
-    } else if (registerMethod === 'phone' && otpSent) {
-      try {
-        const result = await confirmationResult.confirm(otpCode);
-        const idToken = await result.user.getIdToken();
-        await handleBackendRegister(idToken);
-      } catch {
-        toast.error('Invalid OTP.');
-      }
-    } else if (registerMethod === 'phone' && !otpSent) {
-      await sendPhoneOtp();
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
-    <div className="bg-[#FAF9F6] min-h-[calc(100vh-64px)] flex items-center justify-center p-4 sm:p-6 md:p-10 font-body-md text-[#121214] selection:bg-[#18181B] selection:text-white">
-      <div className="w-full max-w-4xl flex flex-col lg:flex-row rounded-2xl overflow-hidden border-[#EAEAEA] shadow-sm bg-white my-8">
-        {/* Left Side: Clinical Mission & Peace */}
-        <div className="hidden lg:flex lg:w-5/12 bg-[#F5F4F0] border-r border-[#EAEAEA] flex-col justify-between p-10">
-          <div className="space-y-6">
-            <Link to="/" className="inline-flex items-center gap-2.5 group">
-              <div className="w-9 h-9 rounded-xl bg-white border border-[#EAEAEA] p-1 flex items-center justify-center shadow-xs overflow-hidden group-hover:scale-105 transition-all">
-                <img src={sarvudayLogo} alt="SarvUday" className="w-full h-full object-contain" />
-              </div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white text-[#244B36] text-xs font-medium border border-[#EAEAEA]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#346538]"></span>
-                SarvUday Sanctuary
-              </div>
-            </Link>
-
-            <h2 className="text-2xl font-semibold text-[#121214] tracking-tight">
-              Begin your path to calm &amp; psychological clarity.
-            </h2>
-
-            <ul className="space-y-3 text-xs text-[#6E6D7A] leading-relaxed">
-              <li className="flex items-center gap-2">
-                <span className="material-symbols-rounded text-emerald-600 text-base">
-                  check_circle
-                </span>
-                <span>Licensed, vetted clinical therapists</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="material-symbols-rounded text-emerald-600 text-base">
-                  check_circle
-                </span>
-                <span>24/7 compassionate AI companion</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="material-symbols-rounded text-emerald-600 text-base">
-                  check_circle
-                </span>
-                <span>HIPAA-aligned encrypted tele-health</span>
-              </li>
-            </ul>
+    <div className="bg-[#F4F6F3] min-h-[calc(100dvh-68px)] flex items-center justify-center p-4 sm:p-6 md:p-10 text-[#131B17]">
+      <div className="w-full max-w-[960px] grid grid-cols-1 lg:grid-cols-12 rounded-[26px] overflow-hidden border border-[#DCE2DA] shadow-card bg-white my-4">
+        {/* Left Editorial Column */}
+        <div className="hidden lg:flex lg:col-span-5 bg-[#12271F] text-white flex-col justify-between overflow-hidden relative">
+          <div className="relative h-56 overflow-hidden shrink-0">
+            <img
+              src={therapySpace}
+              alt="Open journal and tea mug beside a sunlit window"
+              width="1200"
+              height="675"
+              className="w-full h-full object-cover"
+            />
+            <div
+              className="absolute inset-0 bg-gradient-to-t from-[#12271F] via-[#12271F]/25 to-transparent"
+              aria-hidden="true"
+            />
           </div>
 
-          <div className="p-5 rounded-xl bg-white border-[#EAEAEA] shadow-sm mt-8">
-            <p className="text-xs italic text-[#121214] leading-relaxed">
-              &ldquo;Healing begins the moment you have a safe, quiet space to be heard without
-              judgment.&rdquo;
-            </p>
-            <span className="block text-[11px] text-[#71717A] mt-2 font-medium">
-              SarvUday Clinical Guidance
-            </span>
+          <div className="p-8 pt-2 flex-grow flex flex-col justify-between gap-8">
+            <div className="space-y-5">
+              <Link to="/" className="inline-flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-lg bg-white p-0.5 flex items-center justify-center overflow-hidden">
+                  <img
+                    src={sarvudayLogo}
+                    alt="SarvUday"
+                    width="32"
+                    height="32"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <span className="font-semibold text-base text-white">SarvUday</span>
+              </Link>
+
+              <h2 className="text-2xl font-semibold text-white tracking-[-0.025em] leading-snug">
+                Begin your path to calm and steady clarity.
+              </h2>
+
+              <ul className="space-y-3 text-sm text-[#D1DFD6]">
+                <li className="flex items-center gap-2.5">
+                  <span
+                    className="material-symbols-rounded text-[#BDD3C5] text-[18px]"
+                    aria-hidden="true"
+                  >
+                    check_circle
+                  </span>
+                  <span>Licensed, vetted counsellors</span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <span
+                    className="material-symbols-rounded text-[#BDD3C5] text-[18px]"
+                    aria-hidden="true"
+                  >
+                    check_circle
+                  </span>
+                  <span>24/7 empathetic AI companion</span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <span
+                    className="material-symbols-rounded text-[#BDD3C5] text-[18px]"
+                    aria-hidden="true"
+                  >
+                    check_circle
+                  </span>
+                  <span>Encrypted tele-counselling &amp; records</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="p-5 rounded-2xl bg-white/[0.07] border border-white/15">
+              <p className="text-xs italic text-[#F3F7F4] leading-relaxed">
+                &ldquo;Healing begins the moment you have a quiet space to be heard without
+                judgment.&rdquo;
+              </p>
+              <span className="block text-[11px] text-[#BDD3C5] mt-2 font-medium">
+                SarvUday Clinical Standards
+              </span>
+            </div>
           </div>
         </div>
 
-        {/* Right Side: Sign Up Form */}
-        <div className="w-full lg:w-7/12 p-6 sm:p-10 flex flex-col justify-center bg-white overflow-y-auto">
+        {/* Right Form Column */}
+        <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
           <div className="max-w-md w-full mx-auto">
-            <div className="mb-6 text-center lg:text-left">
-              <Link to="/" className="lg:hidden inline-flex items-center gap-2.5 mb-3">
-                <div className="w-8 h-8 rounded-lg bg-[#FAF9F6] border border-[#EAEAEA] p-0.5 flex items-center justify-center shadow-xs overflow-hidden">
-                  <img src={sarvudayLogo} alt="SarvUday" className="w-full h-full object-contain" />
+            <div className="mb-6">
+              <Link to="/" className="lg:hidden inline-flex items-center gap-2 mb-4">
+                <div className="w-8 h-8 rounded-lg bg-[#F4F6F3] border border-[#DCE2DA] p-0.5 flex items-center justify-center overflow-hidden">
+                  <img
+                    src={sarvudayLogo}
+                    alt="SarvUday"
+                    width="32"
+                    height="32"
+                    className="w-full h-full object-contain"
+                  />
                 </div>
-                <span className="font-semibold text-lg text-[#121214]">SarvUday</span>
+                <span className="font-semibold text-base text-[#131B17]">SarvUday</span>
               </Link>
-              <h1 className="text-2xl font-semibold text-[#121214] tracking-tight mb-1">
+              <h1 className="text-2xl sm:text-3xl font-semibold text-[#131B17] tracking-[-0.03em]">
                 Create Account
               </h1>
-              <p className="text-xs sm:text-sm text-[#71717A]">
+              <p className="text-sm text-[#526058] mt-1">
                 Join SarvUday to access confidential care.
               </p>
             </div>
 
-            {/* Registration Method Toggle */}
-            <div className="flex gap-2 mb-6 bg-[#F5F4F0] p-1 rounded-lg">
+            {/* Method Toggle */}
+            <div className="flex gap-1 mb-6 bg-[#ECEFE9] p-1 rounded-full border border-[#DCE2DA]/70">
               <button
                 type="button"
                 onClick={() => setRegisterMethod('email')}
-                className={`flex-1 py-1.5 text-xs font-medium rounded-md transition-all duration-150 ${registerMethod === 'email' ? 'bg-white text-[#121214] shadow-sm' : 'text-[#71717A] hover:text-[#121214]'}`}
+                className={`flex-1 py-2 text-xs font-medium rounded-full transition-colors ${
+                  registerMethod === 'email'
+                    ? 'bg-white text-[#131B17] shadow-subtle border border-[#DCE2DA]/60'
+                    : 'text-[#526058] hover:text-[#131B17]'
+                }`}
               >
                 Email
               </button>
@@ -245,7 +288,11 @@ const Register = () => {
                   setRegisterMethod('phone');
                   setOtpSent(false);
                 }}
-                className={`flex-1 py-1.5 text-xs font-medium rounded-md transition-all duration-150 ${registerMethod === 'phone' ? 'bg-white text-[#121214] shadow-sm' : 'text-[#71717A] hover:text-[#121214]'}`}
+                className={`flex-1 py-2 text-xs font-medium rounded-full transition-colors ${
+                  registerMethod === 'phone'
+                    ? 'bg-white text-[#131B17] shadow-subtle border border-[#DCE2DA]/60'
+                    : 'text-[#526058] hover:text-[#131B17]'
+                }`}
               >
                 Phone Number
               </button>
@@ -253,28 +300,29 @@ const Register = () => {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-[#121214]" htmlFor="name">
+                <label className="text-xs font-medium text-[#131B17]" htmlFor="name">
                   Full Name
                 </label>
                 <input
-                  className="w-full h-11 bg-white border-[#EAEAEA] rounded-lg px-3.5 text-sm text-[#121214] placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#18181B] focus:ring-2 focus:ring-black/[0.05] transition-all"
+                  className="input-field h-11"
                   id="name"
                   name="name"
+                  autoComplete="name"
                   value={formData.name}
                   onChange={handleChange}
-                  placeholder="Jane Doe"
+                  placeholder="Your full name…"
                   type="text"
                   required
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-[#121214]" htmlFor="gender">
+                  <label className="text-xs font-medium text-[#131B17]" htmlFor="gender">
                     Gender
                   </label>
                   <select
-                    className="w-full h-11 bg-white border-[#EAEAEA] rounded-lg px-3 text-sm text-[#121214] focus:outline-none focus:border-[#18181B] focus:ring-2 focus:ring-black/[0.05]"
+                    className="input-field h-11"
                     id="gender"
                     name="gender"
                     value={formData.gender}
@@ -287,11 +335,11 @@ const Register = () => {
                   </select>
                 </div>
                 <div className="space-y-1.5">
-                  <label className="text-xs font-medium text-[#121214]" htmlFor="user_type">
+                  <label className="text-xs font-medium text-[#131B17]" htmlFor="user_type">
                     Role
                   </label>
                   <select
-                    className="w-full h-11 bg-white border-[#EAEAEA] rounded-lg px-3 text-sm text-[#121214] focus:outline-none focus:border-[#18181B] focus:ring-2 focus:ring-black/[0.05]"
+                    className="input-field h-11"
                     id="user_type"
                     name="user_type"
                     value={formData.user_type}
@@ -307,142 +355,150 @@ const Register = () => {
               {registerMethod === 'email' ? (
                 <>
                   <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-[#121214]" htmlFor="email">
+                    <label className="text-xs font-medium text-[#131B17]" htmlFor="email">
                       Email Address
                     </label>
                     <input
-                      className="w-full h-11 bg-white border-[#EAEAEA] rounded-lg px-3.5 text-sm text-[#121214] placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#18181B] focus:ring-2 focus:ring-black/[0.05] transition-all"
+                      className="input-field h-11"
                       id="email"
                       name="email"
+                      type="email"
+                      autoComplete="email"
+                      spellCheck={false}
                       value={formData.email}
                       onChange={handleChange}
-                      placeholder="name@example.com"
-                      type="email"
+                      placeholder="name@example.com…"
                       required
                     />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-xs font-medium text-[#121214]" htmlFor="password">
+                    <label className="text-xs font-medium text-[#131B17]" htmlFor="password">
                       Password
                     </label>
                     <div className="relative">
                       <input
-                        className="w-full h-11 bg-white border-[#EAEAEA] rounded-lg pl-3.5 pr-10 text-sm text-[#121214] placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#18181B] focus:ring-2 focus:ring-black/[0.05] transition-all"
+                        className="input-field h-11 pr-10"
                         id="password"
                         name="password"
+                        type={showPassword ? 'text' : 'password'}
+                        autoComplete="new-password"
                         value={formData.password}
                         onChange={handleChange}
-                        placeholder="••••••••"
-                        type={showPassword ? 'text' : 'password'}
+                        placeholder="At least 8 characters…"
                         required
                       />
                       <button
-                        aria-label="Toggle password visibility"
-                        onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#A1A1AA] hover:text-[#121214] transition-colors"
+                        aria-label={showPassword ? 'Hide password' : 'Show password'}
+                        onClick={() => setShowPassword((v) => !v)}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#526058] hover:text-[#131B17] p-1"
                         type="button"
                       >
-                        <span className="material-symbols-rounded text-lg">
+                        <span className="material-symbols-rounded text-[19px]" aria-hidden="true">
                           {showPassword ? 'visibility_off' : 'visibility'}
                         </span>
                       </button>
                     </div>
-                    <p className="text-[11px] text-[#71717A]">At least 8 characters</p>
                   </div>
                 </>
-              ) : (
-                <>
-                  {!otpSent ? (
-                    <div className="space-y-1.5">
-                      <label className="text-xs font-medium text-[#121214]" htmlFor="phone_number">
-                        Phone Number
-                      </label>
-                      <input
-                        className="w-full h-11 bg-white border-[#EAEAEA] rounded-lg px-3.5 text-sm text-[#121214] placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#18181B] focus:ring-2 focus:ring-black/[0.05] transition-all"
-                        id="phone_number"
-                        name="phone_number"
-                        value={formData.phone_number}
-                        onChange={handleChange}
-                        placeholder="+91 9876543210"
-                        type="tel"
-                        required
-                      />
-                    </div>
-                  ) : (
-                    <div className="space-y-1.5">
-                      <label className="text-xs font-medium text-[#121214]" htmlFor="otpCode">
-                        Verification Code
-                      </label>
-                      <input
-                        className="w-full h-11 bg-white border-[#EAEAEA] rounded-lg px-3.5 text-sm text-[#121214] placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#18181B] focus:ring-2 focus:ring-black/[0.05] transition-all font-mono tracking-widest text-center"
-                        id="otpCode"
-                        name="otpCode"
-                        value={otpCode}
-                        onChange={(e) => setOtpCode(e.target.value)}
-                        placeholder="123456"
-                        type="text"
-                        required
-                      />
-                    </div>
-                  )}
-                </>
-              )}
-
-              <div className="pt-1">
-                <label className="flex items-start gap-2.5 cursor-pointer">
+              ) : !otpSent ? (
+                <div className="space-y-1.5">
+                  <label className="text-xs font-medium text-[#131B17]" htmlFor="phone_number">
+                    Phone Number
+                  </label>
                   <input
-                    type="checkbox"
-                    className="mt-1 rounded border-[#EAEAEA] text-[#18181B] focus:ring-[#18181B]"
-                    name="terms_accepted"
-                    checked={formData.terms_accepted}
-                    onChange={(e) => {
-                      const checked = e.target.checked;
-                      handleChange(e);
-                      setFormData((p) => ({
-                        ...p,
-                        privacy_policy_accepted: checked,
-                      }));
-                    }}
+                    className="input-field h-11"
+                    id="phone_number"
+                    name="phone_number"
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    value={formData.phone_number}
+                    onChange={handleChange}
+                    placeholder="+91 9876543210…"
                     required
                   />
-                  <span className="text-xs text-[#71717A] leading-relaxed">
-                    I agree to the{' '}
-                    <Link to="/terms" className="text-[#121214] underline font-medium">
-                      Terms of Service
-                    </Link>{' '}
-                    and{' '}
-                    <Link to="/privacy" className="text-[#121214] underline font-medium">
-                      Privacy Policy
-                    </Link>
-                  </span>
-                </label>
-              </div>
+                </div>
+              ) : (
+                <div className="space-y-1.5">
+                  <label className="text-xs font-medium text-[#131B17]" htmlFor="otpCode">
+                    Verification Code
+                  </label>
+                  <input
+                    className="input-field h-11 font-mono tracking-widest text-center tabular-nums"
+                    id="otpCode"
+                    name="otpCode"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    value={otpCode}
+                    onChange={(e) => setOtpCode(e.target.value)}
+                    placeholder="123456…"
+                    required
+                  />
+                </div>
+              )}
 
-              <div ref={recaptchaContainerRef}></div>
+              <label className="flex items-start gap-2.5 cursor-pointer pt-1">
+                <input
+                  type="checkbox"
+                  className="mt-0.5 rounded-[4px] border border-[#C7D0C4] text-[#153227] focus:ring-[#153227]"
+                  name="terms_accepted"
+                  checked={formData.terms_accepted}
+                  onChange={(e) => {
+                    const checked = e.target.checked;
+                    handleChange(e);
+                    setFormData((p) => ({
+                      ...p,
+                      privacy_policy_accepted: checked,
+                    }));
+                  }}
+                  required
+                />
+                <span className="text-xs text-[#526058] leading-relaxed">
+                  I agree to the{' '}
+                  <Link to="/terms" className="text-[#153227] underline font-medium">
+                    Terms of Service
+                  </Link>{' '}
+                  and{' '}
+                  <Link to="/privacy" className="text-[#153227] underline font-medium">
+                    Privacy Policy
+                  </Link>
+                  .
+                </span>
+              </label>
 
-              <div className="pt-2">
-                <button
-                  className="w-full h-11 bg-[#18181B] text-white rounded-lg text-sm font-medium hover:bg-[#27272A] active:scale-[0.98] transition-all shadow-sm flex items-center justify-center gap-2"
-                  type="submit"
-                >
-                  <span>
-                    {registerMethod === 'phone'
+              <div ref={recaptchaContainerRef} />
+
+              <button
+                className="btn-forest btn-forest-icon w-full h-11 group"
+                type="submit"
+                disabled={submitting}
+              >
+                <span>
+                  {submitting
+                    ? 'Creating account…'
+                    : registerMethod === 'phone'
                       ? otpSent
                         ? 'Verify & Register'
                         : 'Send Verification Code'
                       : 'Create Free Account'}
+                </span>
+                {!submitting && (
+                  <span className="btn-icon-circle bg-white/15">
+                    <span className="material-symbols-rounded text-[15px]" aria-hidden="true">
+                      arrow_forward
+                    </span>
                   </span>
-                  <span className="material-symbols-rounded text-base">arrow_forward</span>
-                </button>
-              </div>
+                )}
+              </button>
             </form>
 
-            <div className="mt-6 text-center text-xs text-[#71717A]">
-              Already have an account?
-              <Link to="/login" className="font-semibold text-[#121214] hover:underline ml-1">
+            <p className="mt-6 pt-5 border-t border-[#E9EDE7] text-center text-xs text-[#526058]">
+              Already have an account?{' '}
+              <Link to="/login" className="font-semibold text-[#153227] hover:underline">
                 Log In
               </Link>
-            </div>
+            </p>
           </div>
         </div>
       </div>

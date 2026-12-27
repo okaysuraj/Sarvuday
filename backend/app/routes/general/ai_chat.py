@@ -14,7 +14,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database.postgres import get_db
-from app.models import Counsellor, NormalUser
+from app.models import Counsellor, NormalUser, UserPreference
 from app.services.chatbot.chatbot_service import ChatBotService
 from app.utils.oauth import ensure_normal_user
 
@@ -123,10 +123,22 @@ async def ai_chat(
         session_id = new_session.session_id
 
     try:
+        pref = await db.get(UserPreference, current_user.user_id)
+        message_text = payload.message
+        if pref and (
+            pref.ai_tone != "warm"
+            or pref.ai_response_length != "balanced"
+            or pref.ai_focus_area
+        ):
+            focus = f", focusing on {pref.ai_focus_area}" if pref.ai_focus_area else ""
+            message_text = (
+                f"[User style preference: {pref.ai_tone} tone, "
+                f"{pref.ai_response_length} length{focus}]\n{payload.message}"
+            )
         result = await service.chat_inference(
             user_id=current_user.user_id,
             session_id=session_id,
-            user_input=payload.message,
+            user_input=message_text,
         )
 
         return AIChatResponse(

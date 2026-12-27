@@ -6,6 +6,12 @@ from .assessment import AssessmentQuestion, AssessmentResult
 from .community import CommunityPost, CounsellorReview, SupportGroup
 from .content import Disorder, Exercise, ExerciseProgress
 from .safety import ContactSubmission, CrisisLog, FlaggedContent
+from .preferences import (
+    ReminderSchedule,
+    SharedSessionNote,
+    SupportRequest,
+    UserPreference,
+)
 from .sessions.chat_turn import ChatTurn
 from .wellness import (
     BiofeedbackTelemetry,
@@ -37,6 +43,10 @@ __all__ = [
     "ContactSubmission",
     "CrisisLog",
     "FlaggedContent",
+    "UserPreference",
+    "ReminderSchedule",
+    "SharedSessionNote",
+    "SupportRequest",
     "ChatTurn",
     "BiofeedbackTelemetry",
     "JournalEntry",

@@ -48,7 +48,7 @@ const TriggerStressFactors = () => {
           onClick={() => navigate(-1)}
           className="flex items-center gap-3 cursor-pointer hover:opacity-80 transition-opacity active:translate-x-[2px] active:translate-y-[2px]"
         >
-          <span className="material-symbols-outlined text-primary text-2xl">arrow_back</span>
+          <span className="material-symbols-rounded text-primary text-2xl">arrow_back</span>
         </div>
         <div className="font-headline-md text-2xl md:text-headline-md text-primary font-bold">
           SarvUday
@@ -89,7 +89,7 @@ const TriggerStressFactors = () => {
               onClick={() => toggleTrigger(trigger.id)}
               className={`trigger-card bg-surface-container-lowest neo-border rounded-xl p-6 md:p-8 flex flex-col items-center justify-center gap-3 aspect-square transition-all duration-200  hover:shadow-subtle ${selectedTriggers.includes(trigger.id) ? 'selected' : ''}`}
             >
-              <span className="material-symbols-outlined text-[40px] md:text-[48px] text-primary">
+              <span className="material-symbols-rounded text-[40px] md:text-[48px] text-primary">
                 {trigger.icon}
               </span>
               <span className="font-headline-sm text-lg md:text-xl">{trigger.label}</span>
@@ -103,7 +103,7 @@ const TriggerStressFactors = () => {
             onClick={() => navigate(-1)}
             className="bg-surface-container-lowest text-ink-black neo-border px-6 md:px-8 py-3 rounded-lg font-label-bold text-label-bold shadow-subtle transition-all duration-100 flex items-center gap-2"
           >
-            <span className="material-symbols-outlined">arrow_back</span>
+            <span className="material-symbols-rounded">arrow_back</span>
             Previous
           </button>
           <button
@@ -112,7 +112,7 @@ const TriggerStressFactors = () => {
             className="bg-primary text-on-primary neo-border px-6 md:px-8 py-3 rounded-lg font-label-bold text-label-bold shadow-subtle transition-all duration-100 flex items-center gap-2"
           >
             {saving ? 'Saving…' : 'Save triggers'}
-            <span className="material-symbols-outlined">arrow_forward</span>
+            <span className="material-symbols-rounded">arrow_forward</span>
           </button>
         </div>
       </main>

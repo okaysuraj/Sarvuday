@@ -2,7 +2,7 @@ import { sendPasswordResetEmail } from 'firebase/auth';
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import sarvudayLogo from '../../assets/sarvuday_logo.png';
+import sarvudayLogo from '../../assets/sarvuday_logo.webp';
 import { auth } from '../../config/firebase';
 
 const ForgotPassword = () => {

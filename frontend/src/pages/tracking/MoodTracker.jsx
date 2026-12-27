@@ -125,7 +125,7 @@ const MoodTracker = () => {
             }
             className="p-2 border border-stone-300 rounded-full hover:bg-stone-100 transition-colors bg-white"
           >
-            <span className="material-symbols-outlined">chevron_left</span>
+            <span className="material-symbols-rounded">chevron_left</span>
           </button>
           <button
             onClick={() =>
@@ -133,7 +133,7 @@ const MoodTracker = () => {
             }
             className="p-2 border border-stone-300 rounded-full hover:bg-stone-100 transition-colors bg-white"
           >
-            <span className="material-symbols-outlined">chevron_right</span>
+            <span className="material-symbols-rounded">chevron_right</span>
           </button>
         </div>
       </div>
@@ -154,7 +154,7 @@ const MoodTracker = () => {
               onClick={() => navigate('/mood-tracker/add')}
               className="bg-primary text-on-primary text-xs font-bold px-5 py-2.5 rounded-full inline-flex items-center gap-1.5 shadow-xs"
             >
-              <span className="material-symbols-outlined text-sm">edit</span>
+              <span className="material-symbols-rounded text-sm">edit</span>
               Log Today's Mood
             </button>
           </div>
@@ -171,7 +171,7 @@ const MoodTracker = () => {
           <div className="flex justify-between items-end relative z-10 mt-4">
             <p className="text-xs text-stone-600 font-medium">Verified platform logs</p>
             <span
-              className="material-symbols-outlined text-3xl text-rose-500"
+              className="material-symbols-rounded text-3xl text-rose-500"
               style={{ fontVariationSettings: "'FILL' 1" }}
             >
               favorite
@@ -227,7 +227,7 @@ const MoodTracker = () => {
                     className={`aspect-square border rounded-xl flex flex-col p-2 cursor-pointer transition-all hover:scale-102 ${visual.color}`}
                   >
                     <span className="text-xs font-bold">{dayNum}</span>
-                    <span className="mt-auto self-end material-symbols-outlined text-base sm:text-xl">
+                    <span className="mt-auto self-end material-symbols-rounded text-base sm:text-xl">
                       {visual.icon}
                     </span>
                   </div>

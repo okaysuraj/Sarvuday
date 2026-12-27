@@ -8,14 +8,15 @@ import {
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
-import sarvudayLogo from '../../assets/sarvuday_logo.png';
+import heroSanctuary from '../../assets/hero-sanctuary.webp';
+import sarvudayLogo from '../../assets/sarvuday_logo.webp';
 import { auth } from '../../config/firebase';
 import axiosInstance from '../../utils/axiosInstance';
 
 const Login = () => {
   const navigate = useNavigate();
 
-  const [loginMethod, setLoginMethod] = useState('email'); // 'email' or 'phone'
+  const [loginMethod, setLoginMethod] = useState('email');
   const [formData, setFormData] = useState({
     email: '',
     phone_number: '',
@@ -26,6 +27,7 @@ const Login = () => {
   const [otpCode, setOtpCode] = useState('');
   const [confirmationResult, setConfirmationResult] = useState(null);
   const [showPassword, setShowPassword] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
 
   const recaptchaVerifierRef = useRef(null);
   const recaptchaContainerRef = useRef(null);
@@ -62,7 +64,7 @@ const Login = () => {
 
   const sendPhoneOtp = async () => {
     if (!formData.phone_number) {
-      toast.error('Please enter your phone number with country code (e.g. +1234567890)');
+      toast.error('Please enter your phone number with country code (e.g. +919876543210).');
       return;
     }
     let formattedPhone = formData.phone_number.trim();
@@ -75,7 +77,7 @@ const Login = () => {
       const confirmation = await signInWithPhoneNumber(auth, formattedPhone, verifier);
       setConfirmationResult(confirmation);
       setOtpSent(true);
-      toast.success('OTP sent successfully!');
+      toast.success('OTP sent successfully.');
     } catch (error) {
       console.error(error);
       toast.error(`Failed to send OTP: ${error.message}`);
@@ -91,12 +93,12 @@ const Login = () => {
 
   const handleResetPassword = async () => {
     if (!formData.email) {
-      toast.error('Please enter your email to reset password.');
+      toast.error('Please enter your email address first to reset your password.');
       return;
     }
     try {
       await sendPasswordResetEmail(auth, formData.email);
-      toast.success('Password reset email sent!');
+      toast.success('Password reset email sent.');
     } catch (error) {
       toast.error(error.message);
     }
@@ -107,12 +109,11 @@ const Login = () => {
       const response = await axiosInstance.post(
         '/auth/firebase-login',
         { id_token: idToken },
-        { silent: true }, // This form owns the error toast for this request.
+        { silent: true },
       );
       if (response.status === 200) {
-        toast.success('Login successful!');
+        toast.success('Welcome back.');
         saveSession(response.data);
-
         navigate(dashboardPath(response.data.user_type));
       }
     } catch (error) {
@@ -123,257 +124,263 @@ const Login = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-
-    if (loginMethod === 'email') {
-      if (!formData.email || !formData.password) {
-        toast.error('Please fill email and password.');
-        return;
-      }
-      try {
-        const userCredential = await signInWithEmailAndPassword(
-          auth,
-          formData.email,
-          formData.password,
-        );
-
-        if (!userCredential.user.emailVerified) {
-          await auth.signOut();
-          toast.error('Please verify your email address to log in.');
+    if (submitting) return;
+    setSubmitting(true);
+    try {
+      if (loginMethod === 'email') {
+        if (!formData.email || !formData.password) {
+          toast.error('Please enter both your email and password.');
           return;
         }
-
-        const idToken = await userCredential.user.getIdToken();
-        await handleBackendLogin(idToken);
-      } catch {
-        toast.error('Invalid email or password.');
+        try {
+          const userCredential = await signInWithEmailAndPassword(
+            auth,
+            formData.email,
+            formData.password,
+          );
+          if (!userCredential.user.emailVerified) {
+            await auth.signOut();
+            toast.error('Please verify your email address before logging in.');
+            return;
+          }
+          const idToken = await userCredential.user.getIdToken();
+          await handleBackendLogin(idToken);
+        } catch {
+          toast.error('Invalid email or password.');
+        }
+      } else if (loginMethod === 'phone' && otpSent) {
+        try {
+          const result = await confirmationResult.confirm(otpCode);
+          const idToken = await result.user.getIdToken();
+          await handleBackendLogin(idToken);
+        } catch {
+          toast.error('Invalid verification code.');
+        }
+      } else if (loginMethod === 'phone' && !otpSent) {
+        await sendPhoneOtp();
       }
-    } else if (loginMethod === 'phone' && otpSent) {
-      try {
-        const result = await confirmationResult.confirm(otpCode);
-        const idToken = await result.user.getIdToken();
-        await handleBackendLogin(idToken);
-      } catch {
-        toast.error('Invalid OTP.');
-      }
-    } else if (loginMethod === 'phone' && !otpSent) {
-      await sendPhoneOtp();
+    } finally {
+      setSubmitting(false);
     }
   };
 
   return (
-    <div className="bg-[#FAF9F6] min-h-[calc(100vh-64px)] flex items-center justify-center p-4 sm:p-6 selection:bg-[#18181B] selection:text-white">
-      {/* Main Content Container */}
-      <div className="w-full max-w-md my-8">
-        {/* Login Card */}
-        <div className="bg-white rounded-2xl border-[#EAEAEA] shadow-sm p-7 sm:p-9">
-          <div className="text-center mb-6">
-            <Link to="/" className="inline-flex items-center gap-2.5 mb-3 group">
-              <div className="w-10 h-10 rounded-xl bg-[#FAF9F6] border border-[#EAEAEA] p-1 flex items-center justify-center shadow-xs overflow-hidden group-hover:scale-105 transition-all">
-                <img src={sarvudayLogo} alt="SarvUday" className="w-full h-full object-contain" />
+    <div className="bg-[#F4F6F3] min-h-[calc(100dvh-68px)] flex items-center justify-center p-4 sm:p-6 md:p-10 text-[#131B17]">
+      <div className="w-full max-w-[920px] grid grid-cols-1 lg:grid-cols-12 rounded-[26px] overflow-hidden border border-[#DCE2DA] shadow-card bg-white my-4">
+        {/* Editorial Left Panel */}
+        <div className="hidden lg:flex lg:col-span-5 relative flex-col justify-between bg-[#12271F] text-white overflow-hidden">
+          <img
+            src={heroSanctuary}
+            alt="Quiet sunlit sanctuary corner"
+            width="1152"
+            height="864"
+            className="absolute inset-0 w-full h-full object-cover opacity-55"
+          />
+          <div
+            className="absolute inset-0 bg-gradient-to-t from-[#0F211A]/95 via-[#12271F]/55 to-[#12271F]/40"
+            aria-hidden="true"
+          />
+
+          <div className="relative z-10 p-8">
+            <Link to="/" className="inline-flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-xl bg-white p-1 flex items-center justify-center shadow-subtle overflow-hidden">
+                <img
+                  src={sarvudayLogo}
+                  alt="SarvUday"
+                  width="36"
+                  height="36"
+                  className="w-full h-full object-contain"
+                />
               </div>
-              <span className="font-semibold text-xl tracking-tight text-[#121214]">SarvUday</span>
+              <span className="font-semibold text-base tracking-[-0.02em] text-white">
+                SarvUday
+              </span>
             </Link>
-            <h1 className="text-2xl font-semibold text-[#121214] tracking-tight">Welcome Back</h1>
-            <p className="text-xs sm:text-sm text-[#71717A] mt-1">
-              Access your confidential sanctuary
+          </div>
+
+          <div className="relative z-10 p-8 space-y-3">
+            <p className="text-xl font-semibold leading-snug text-white tracking-[-0.02em]">
+              A quiet space to check in, reflect, and move forward at your own pace.
+            </p>
+            <p className="text-xs text-[#D1DFD6] leading-relaxed">
+              Your sessions, mood records, and journal entries remain private to your account.
             </p>
           </div>
+        </div>
 
-          {/* Login Method Toggle */}
-          <div className="flex gap-2 mb-6 bg-[#F5F4F0] p-1 rounded-lg">
-            <button
-              type="button"
-              onClick={() => setLoginMethod('email')}
-              className={`flex-1 py-1.5 text-xs font-medium rounded-md transition-all duration-150 ${loginMethod === 'email' ? 'bg-white text-[#121214] shadow-sm' : 'text-[#71717A] hover:text-[#121214]'}`}
-            >
-              Email
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setLoginMethod('phone');
-                setOtpSent(false);
-              }}
-              className={`flex-1 py-1.5 text-xs font-medium rounded-md transition-all duration-150 ${loginMethod === 'phone' ? 'bg-white text-[#121214] shadow-sm' : 'text-[#71717A] hover:text-[#121214]'}`}
-            >
-              Phone Number
-            </button>
-          </div>
+        {/* Form Column */}
+        <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-center">
+          <div className="max-w-md w-full mx-auto">
+            <div className="mb-6">
+              <Link to="/" className="lg:hidden inline-flex items-center gap-2 mb-4">
+                <div className="w-8 h-8 rounded-lg bg-[#F4F6F3] border border-[#DCE2DA] p-0.5 flex items-center justify-center overflow-hidden">
+                  <img
+                    src={sarvudayLogo}
+                    alt="SarvUday"
+                    width="32"
+                    height="32"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
+                <span className="font-semibold text-base text-[#131B17]">SarvUday</span>
+              </Link>
+              <h1 className="text-2xl sm:text-3xl font-semibold text-[#131B17] tracking-[-0.03em]">
+                Welcome back
+              </h1>
+              <p className="text-sm text-[#526058] mt-1">
+                Sign in to access your private wellbeing workspace.
+              </p>
+            </div>
 
-          {/* Form */}
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
-            {loginMethod === 'email' ? (
-              <>
-                {/* Email Field */}
-                <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-medium text-[#121214]" htmlFor="email">
-                    Email Address
+            {/* Method Toggle */}
+            <div className="flex gap-1 mb-6 bg-[#ECEFE9] p-1 rounded-full border border-[#DCE2DA]/70">
+              <button
+                type="button"
+                onClick={() => setLoginMethod('email')}
+                className={`flex-1 py-2 text-xs font-medium rounded-full transition-colors ${
+                  loginMethod === 'email'
+                    ? 'bg-white text-[#131B17] shadow-subtle border border-[#DCE2DA]/60'
+                    : 'text-[#526058] hover:text-[#131B17]'
+                }`}
+              >
+                Email
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setLoginMethod('phone');
+                  setOtpSent(false);
+                }}
+                className={`flex-1 py-2 text-xs font-medium rounded-full transition-colors ${
+                  loginMethod === 'phone'
+                    ? 'bg-white text-[#131B17] shadow-subtle border border-[#DCE2DA]/60'
+                    : 'text-[#526058] hover:text-[#131B17]'
+                }`}
+              >
+                Phone Number
+              </button>
+            </div>
+
+            <form onSubmit={handleSubmit} className="space-y-4">
+              {loginMethod === 'email' ? (
+                <>
+                  <div className="space-y-1.5">
+                    <label className="text-xs font-medium text-[#131B17]" htmlFor="email">
+                      Email Address
+                    </label>
+                    <input
+                      className="input-field h-11"
+                      id="email"
+                      name="email"
+                      type="email"
+                      autoComplete="email"
+                      spellCheck={false}
+                      placeholder="name@example.com…"
+                      required
+                      value={formData.email}
+                      onChange={handleChange}
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <div className="flex justify-between items-center">
+                      <label className="text-xs font-medium text-[#131B17]" htmlFor="password">
+                        Password
+                      </label>
+                      <button
+                        type="button"
+                        onClick={handleResetPassword}
+                        className="text-xs font-medium text-[#265341] hover:underline"
+                      >
+                        Forgot password?
+                      </button>
+                    </div>
+                    <div className="relative">
+                      <input
+                        className="input-field h-11 pr-10"
+                        id="password"
+                        name="password"
+                        type={showPassword ? 'text' : 'password'}
+                        autoComplete="current-password"
+                        placeholder="Enter your password…"
+                        required
+                        value={formData.password}
+                        onChange={handleChange}
+                      />
+                      <button
+                        onClick={() => setShowPassword((v) => !v)}
+                        aria-label={showPassword ? 'Hide password' : 'Show password'}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#526058] hover:text-[#131B17] p-1"
+                        type="button"
+                      >
+                        <span className="material-symbols-rounded text-[19px]" aria-hidden="true">
+                          {showPassword ? 'visibility_off' : 'visibility'}
+                        </span>
+                      </button>
+                    </div>
+                  </div>
+                </>
+              ) : !otpSent ? (
+                <div className="space-y-1.5">
+                  <label className="text-xs font-medium text-[#131B17]" htmlFor="phone_number">
+                    Phone Number
                   </label>
                   <input
-                    className="w-full h-11 bg-white border-[#EAEAEA] rounded-lg px-3.5 text-sm text-[#121214] placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#18181B] focus:ring-2 focus:ring-black/[0.05] transition-all"
-                    id="email"
-                    name="email"
-                    placeholder="name@example.com"
+                    className="input-field h-11"
+                    id="phone_number"
+                    name="phone_number"
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    placeholder="+91 9876543210…"
                     required
-                    type="email"
-                    value={formData.email}
+                    value={formData.phone_number}
                     onChange={handleChange}
                   />
                 </div>
-                {/* Password Field */}
-                <div className="flex flex-col gap-1.5">
-                  <div className="flex justify-between items-center">
-                    <label className="text-xs font-medium text-[#121214]" htmlFor="password">
-                      Password
-                    </label>
-                    <button
-                      type="button"
-                      onClick={handleResetPassword}
-                      className="text-xs text-[#71717A] hover:text-[#121214] transition-colors"
-                    >
-                      Forgot password?
-                    </button>
-                  </div>
-                  <div className="relative">
-                    <input
-                      className="w-full h-11 bg-white border-[#EAEAEA] rounded-lg pl-3.5 pr-10 text-sm text-[#121214] placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#18181B] focus:ring-2 focus:ring-black/[0.05] transition-all"
-                      id="password"
-                      name="password"
-                      placeholder="••••••••"
-                      required
-                      type={showPassword ? 'text' : 'password'}
-                      value={formData.password}
-                      onChange={handleChange}
-                    />
-                    <button
-                      onClick={() => setShowPassword(!showPassword)}
-                      aria-label="Toggle password visibility"
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-[#A1A1AA] hover:text-[#121214] transition-colors"
-                      type="button"
-                    >
-                      <span className="material-symbols-rounded text-lg">
-                        {showPassword ? 'visibility_off' : 'visibility'}
-                      </span>
-                    </button>
-                  </div>
+              ) : (
+                <div className="space-y-1.5">
+                  <label className="text-xs font-medium text-[#131B17]" htmlFor="otpCode">
+                    Verification Code
+                  </label>
+                  <input
+                    className="input-field h-11 font-mono tracking-widest text-center tabular-nums"
+                    id="otpCode"
+                    name="otpCode"
+                    type="text"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                    placeholder="123456…"
+                    required
+                    value={otpCode}
+                    onChange={(e) => setOtpCode(e.target.value)}
+                  />
                 </div>
-              </>
-            ) : (
-              <>
-                {!otpSent ? (
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-xs font-medium text-[#121214]" htmlFor="phone_number">
-                      Phone Number
-                    </label>
-                    <input
-                      className="w-full h-11 bg-white border-[#EAEAEA] rounded-lg px-3.5 text-sm text-[#121214] placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#18181B] focus:ring-2 focus:ring-black/[0.05] transition-all"
-                      id="phone_number"
-                      name="phone_number"
-                      placeholder="+91 9876543210"
-                      required
-                      type="tel"
-                      value={formData.phone_number}
-                      onChange={handleChange}
-                    />
-                  </div>
-                ) : (
-                  <div className="flex flex-col gap-1.5">
-                    <label className="text-xs font-medium text-[#121214]" htmlFor="otpCode">
-                      Verification Code
-                    </label>
-                    <input
-                      className="w-full h-11 bg-white border-[#EAEAEA] rounded-lg px-3.5 text-sm text-[#121214] placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#18181B] focus:ring-2 focus:ring-black/[0.05] transition-all font-mono tracking-widest text-center"
-                      id="otpCode"
-                      name="otpCode"
-                      placeholder="123456"
-                      required
-                      type="text"
-                      value={otpCode}
-                      onChange={(e) => setOtpCode(e.target.value)}
-                    />
-                  </div>
-                )}
-              </>
-            )}
+              )}
 
-            <div ref={recaptchaContainerRef}></div>
+              <div ref={recaptchaContainerRef} />
 
-            {/* Submit Button */}
-            <button
-              className="mt-2 w-full h-11 bg-[#18181B] text-white rounded-lg text-sm font-medium hover:bg-[#27272A] active:scale-[0.98] transition-all shadow-sm"
-              type="submit"
-            >
-              {loginMethod === 'phone'
-                ? otpSent
-                  ? 'Verify Code'
-                  : 'Send Verification SMS'
-                : 'Log In'}
-            </button>
-          </form>
-
-          {/* Divider */}
-          <div className="flex items-center gap-3 my-6">
-            <div className="flex-grow border-t border-[#EAEAEA]"></div>
-            <span className="text-[11px] text-[#A1A1AA] uppercase tracking-wider">
-              Or continue with
-            </span>
-            <div className="flex-grow border-t border-[#EAEAEA]"></div>
-          </div>
-
-          {/* Social Logins */}
-          <div className="grid grid-cols-2 gap-3">
-            <button
-              className="h-10 bg-white text-[#121214] border-[#EAEAEA] rounded-lg text-xs font-medium flex items-center justify-center gap-2 hover:bg-[#F5F4F0] active:scale-[0.98] transition-all"
-              type="button"
-            >
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
+              <button
+                className="btn-forest w-full h-11 mt-2"
+                type="submit"
+                disabled={submitting}
               >
-                <path
-                  d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
-                  fill="#4285F4"
-                ></path>
-                <path
-                  d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"
-                  fill="#34A853"
-                ></path>
-                <path
-                  d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"
-                  fill="#FBBC05"
-                ></path>
-                <path
-                  d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"
-                  fill="#EA4335"
-                ></path>
-              </svg>
-              <span>Google</span>
-            </button>
-            <button
-              className="h-10 bg-white text-[#121214] border-[#EAEAEA] rounded-lg text-xs font-medium flex items-center justify-center gap-2 hover:bg-[#F5F4F0] active:scale-[0.98] transition-all"
-              type="button"
-            >
-              <svg
-                className="w-4 h-4 text-[#121214]"
-                fill="currentColor"
-                viewBox="0 0 24 24"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.62-1.48 3.604-2.923 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.858-.026-3.04 2.48-4.494 2.597-4.56-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.688.792-1.364 2.234-1.182 3.598 1.35.104 2.623-.571 3.468-1.585z"></path>
-              </svg>
-              <span>Apple</span>
-            </button>
-          </div>
+                {submitting
+                  ? 'Signing in…'
+                  : loginMethod === 'phone'
+                    ? otpSent
+                      ? 'Verify Code'
+                      : 'Send Verification SMS'
+                    : 'Log In'}
+              </button>
+            </form>
 
-          {/* Sign Up Link */}
-          <p className="mt-6 text-center text-xs text-[#71717A]">
-            Don&apos;t have an account yet?
-            <Link to="/register" className="font-semibold text-[#121214] hover:underline ml-1">
-              Create free account
-            </Link>
-          </p>
+            <p className="mt-7 pt-6 border-t border-[#E9EDE7] text-center text-xs text-[#526058]">
+              New to SarvUday?{' '}
+              <Link to="/register" className="font-semibold text-[#153227] hover:underline">
+                Create a free account
+              </Link>
+            </p>
+          </div>
         </div>
       </div>
     </div>

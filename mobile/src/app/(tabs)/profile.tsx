@@ -13,7 +13,17 @@ export default function ProfileScreen() {
   const { user, logout } = useAuthStore();
   const role = user?.role || 'patient';
   return (
-    <Screen title="Your space" subtitle="Your wellbeing, on your terms." back={false}>
+    <Screen
+      title="Your space"
+      subtitle={
+        role === 'therapist'
+          ? 'Manage your practice and account.'
+          : role === 'admin'
+            ? 'Platform tools and account settings.'
+            : 'Your wellbeing, on your terms.'
+      }
+      back={false}
+    >
       <Touch
         onPress={() => router.push('/profile/edit')}
         accessibilityLabel="Edit your profile"
@@ -74,8 +84,35 @@ export default function ProfileScreen() {
             <SettingRow
               title="Moderation queue"
               icon="shield-outline"
-              last
               onPress={() => router.push('/admin/moderation')}
+            />
+            <SettingRow
+              title="Support request logs"
+              icon="help-buoy-outline"
+              tone="pink"
+              onPress={() => router.push('/admin/crisis_event_log')}
+            />
+            <SettingRow
+              title="Refund & deletion requests"
+              icon="document-text-outline"
+              onPress={() => router.push('/admin/requests')}
+            />
+            <SettingRow
+              title="Condition guides CMS"
+              icon="library-outline"
+              tone="blue"
+              onPress={() => router.push('/admin/disorders')}
+            />
+            <SettingRow
+              title="Platform analytics"
+              icon="analytics-outline"
+              onPress={() => router.push('/admin/analytics')}
+            />
+            <SettingRow
+              title="Admin team"
+              icon="shield-checkmark-outline"
+              last
+              onPress={() => router.push('/admin/team')}
             />
           </>
         ) : (
@@ -87,6 +124,22 @@ export default function ProfileScreen() {
             />
             {role === 'therapist' ? (
               <>
+                <SettingRow
+                  title="Manage availability"
+                  icon="time-outline"
+                  onPress={() => router.push('/counsellor/availability')}
+                />
+                <SettingRow
+                  title="Prescriptions"
+                  icon="medical-outline"
+                  tone="blue"
+                  onPress={() => router.push('/prescriptions')}
+                />
+                <SettingRow
+                  title="Session notes"
+                  icon="reader-outline"
+                  onPress={() => router.push('/(tabs)/therapist_notes')}
+                />
                 <SettingRow
                   title="Your patients"
                   icon="people-outline"
@@ -131,12 +184,14 @@ export default function ProfileScreen() {
           icon="person-circle-outline"
           onPress={() => router.push('/profile/edit')}
         />
-        <SettingRow
-          title="Wallet & payments"
-          icon="wallet-outline"
-          tone="blue"
-          onPress={() => router.push('/finance/wallet')}
-        />
+        {role === 'patient' && (
+          <SettingRow
+            title="Wallet & payments"
+            icon="wallet-outline"
+            tone="blue"
+            onPress={() => router.push('/finance/wallet')}
+          />
+        )}
         {role === 'patient' && (
           <SettingRow
             title="Care preferences"

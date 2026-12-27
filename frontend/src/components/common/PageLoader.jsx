@@ -1,31 +1,15 @@
 const PageLoader = () => {
   return (
     <div
-      style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        minHeight: '60vh',
-        width: '100%',
-        gap: '16px',
-      }}
+      role="status"
+      aria-label="Loading page"
+      className="flex flex-col items-center justify-center min-h-[60vh] w-full gap-3 bg-[#F4F6F3]"
     >
       <div
-        style={{
-          width: '36px',
-          height: '36px',
-          border: '3px solid rgba(0, 45, 165, 0.15)',
-          borderTopColor: '#002da5',
-          borderRadius: '50%',
-          animation: 'spin 0.7s linear infinite',
-        }}
+        className="w-8 h-8 rounded-full border-2 border-[#DCE2DA] border-t-[#153227] animate-spin"
+        aria-hidden="true"
       />
-      <style>{`
-        @keyframes spin {
-          to { transform: rotate(360deg); }
-        }
-      `}</style>
+      <span className="text-xs font-medium text-[#526058]">Loading…</span>
     </div>
   );
 };

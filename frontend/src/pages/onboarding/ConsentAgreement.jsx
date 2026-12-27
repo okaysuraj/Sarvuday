@@ -24,7 +24,7 @@ const ConsentAgreement = () => {
             <div className="flex items-center gap-3 mb-stack-lg">
               <div className="w-10 h-10 bg-primary rounded-xl border-outline flex items-center justify-center text-on-primary">
                 <span
-                  className="material-symbols-outlined"
+                  className="material-symbols-rounded"
                   style={{ fontVariationSettings: "'FILL' 1" }}
                 >
                   psychology
@@ -49,7 +49,7 @@ const ConsentAgreement = () => {
           <div className="relative w-full rounded-2xl overflow-hidden border border-stone-300 shadow-subtle bg-white p-6 mt-6">
             <div className="flex items-center gap-3 mb-3">
               <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-800">
-                <span className="material-symbols-outlined text-sm">lock</span>
+                <span className="material-symbols-rounded text-sm">lock</span>
               </div>
               <div>
                 <p className="font-bold text-xs text-stone-900">End-to-End Encrypted</p>
@@ -178,7 +178,7 @@ const ConsentAgreement = () => {
               className={`bg-primary text-on-primary font-label-bold text-label-bold px-8 py-4 rounded-xl border-outline shadow-subtle flex items-center gap-2 group ${!isFormValid ? 'opacity-50 cursor-not-allowed' : 'hover:opacity-90'}`}
             >
               Accept &amp; Continue
-              <span className="material-symbols-outlined group-hover:translate-x-1 transition-transform">
+              <span className="material-symbols-rounded group-hover:translate-x-1 transition-transform">
                 arrow_forward
               </span>
             </button>

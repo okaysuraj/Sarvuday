@@ -6,9 +6,9 @@ import { SCROLL_TO_TOP } from '../../components/common/Scroll';
 import { Touch } from '../../components/common/Touch';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDesign } from '../../design/theme';
+import { useAuthStore } from '../../store/authStore';
 
 const secondaryScreens = [
-  'appointments',
   'ai_chat',
   'exercises',
   'insights',
@@ -18,10 +18,15 @@ const secondaryScreens = [
   'notifications',
   'therapist_notes',
 ];
+
 export default function TabLayout() {
   const { colors, isDark, solid, highContrast } = useDesign();
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
+  const role = useAuthStore((state) => state.user?.role || 'patient');
+  const isPatient = role === 'patient';
+  const isTherapist = role === 'therapist';
+
   return (
     <Tabs
       screenListeners={({ navigation, route }) => ({
@@ -73,11 +78,23 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Today',
-          tabBarAccessibilityLabel: 'Today',
+          title: isTherapist ? 'Practice' : role === 'admin' ? 'Overview' : 'Today',
+          tabBarAccessibilityLabel: isTherapist
+            ? 'Practice'
+            : role === 'admin'
+              ? 'Overview'
+              : 'Today',
           tabBarIcon: ({ color, focused }) => (
             <Ionicons
-              name={focused ? 'sunny' : 'sunny-outline'}
+              name={
+                isTherapist || role === 'admin'
+                  ? focused
+                    ? 'grid'
+                    : 'grid-outline'
+                  : focused
+                    ? 'sunny'
+                    : 'sunny-outline'
+              }
               size={24}
               color={typeof color === 'string' ? color : colors.muted}
             />
@@ -87,11 +104,27 @@ export default function TabLayout() {
       <Tabs.Screen
         name="therapists"
         options={{
+          href: isPatient ? undefined : null,
           title: 'Care',
           tabBarAccessibilityLabel: 'Care',
           tabBarIcon: ({ color, focused }) => (
             <Ionicons
               name={focused ? 'heart' : 'heart-outline'}
+              size={24}
+              color={typeof color === 'string' ? color : colors.muted}
+            />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="appointments"
+        options={{
+          href: isTherapist ? undefined : null,
+          title: 'Schedule',
+          tabBarAccessibilityLabel: 'Schedule',
+          tabBarIcon: ({ color, focused }) => (
+            <Ionicons
+              name={focused ? 'calendar' : 'calendar-outline'}
               size={24}
               color={typeof color === 'string' ? color : colors.muted}
             />
@@ -115,6 +148,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="community"
         options={{
+          href: isPatient ? undefined : null,
           title: 'Community',
           tabBarAccessibilityLabel: 'Community',
           tabBarIcon: ({ color, focused }) => (

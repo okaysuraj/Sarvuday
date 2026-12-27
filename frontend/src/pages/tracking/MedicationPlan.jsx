@@ -102,7 +102,7 @@ const MedicationPlan = () => {
           onClick={() => setShowAddModal(true)}
           className="bg-primary text-white px-5 py-2.5 rounded-xl font-medium text-xs flex items-center gap-1.5 hover:bg-neutral-800 transition-all"
         >
-          <span className="material-symbols-outlined text-sm">add</span>
+          <span className="material-symbols-rounded text-sm">add</span>
           Add Prescription
         </button>
       </header>
@@ -125,7 +125,7 @@ const MedicationPlan = () => {
                   >
                     <div className="flex items-center gap-3.5">
                       <div className="w-9 h-9 rounded-lg bg-surface border border-outline flex items-center justify-center shrink-0">
-                        <span className="material-symbols-outlined text-sm text-secondary">
+                        <span className="material-symbols-rounded text-sm text-secondary">
                           {icon}
                         </span>
                       </div>
@@ -161,7 +161,7 @@ const MedicationPlan = () => {
                 <div>
                   <div className="flex justify-between items-start mb-2">
                     <h3 className="font-semibold text-base text-on-background">{med.name}</h3>
-                    <span className="material-symbols-outlined text-sm text-secondary">
+                    <span className="material-symbols-rounded text-sm text-secondary">
                       medication
                     </span>
                   </div>

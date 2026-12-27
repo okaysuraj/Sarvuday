@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
 import axiosInstance from '../../utils/axiosInstance';
+import { useSession } from '../../utils/session';
 
 const Notifications = () => {
+  const userType = useSession()?.userType || 'normal_user';
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -63,7 +65,7 @@ const Notifications = () => {
   if (loading) {
     return (
       <div className="flex items-center justify-center min-h-[50vh]">
-        <span className="material-symbols-outlined animate-spin text-4xl text-primary">
+        <span className="material-symbols-rounded animate-spin text-4xl text-primary">
           autorenew
         </span>
       </div>
@@ -81,7 +83,11 @@ const Notifications = () => {
         <div>
           <h1 className="font-display-lg text-display-lg text-primary">Notifications</h1>
           <p className="font-body-lg text-body-lg text-on-surface-variant">
-            Stay updated on your mental wellness journey.
+            {userType === 'admin'
+              ? 'Updates on platform activity, moderation, and your account.'
+              : userType === 'counsellor'
+                ? 'Updates on your consultations, clients, and payouts.'
+                : 'Stay updated on your mental wellness journey.'}
           </p>
         </div>
         <button
@@ -115,7 +121,7 @@ const Notifications = () => {
                       <div
                         className={`w-14 h-14 shrink-0 rounded-2xl ${style.bg} border-outline flex items-center justify-center`}
                       >
-                        <span className={`material-symbols-outlined ${style.color} text-3xl`}>
+                        <span className={`material-symbols-rounded ${style.color} text-3xl`}>
                           {style.icon}
                         </span>
                       </div>
@@ -159,7 +165,7 @@ const Notifications = () => {
                       <div
                         className={`w-14 h-14 shrink-0 rounded-2xl ${style.bg} border-outline flex items-center justify-center`}
                       >
-                        <span className={`material-symbols-outlined ${style.color} text-3xl`}>
+                        <span className={`material-symbols-rounded ${style.color} text-3xl`}>
                           {style.icon}
                         </span>
                       </div>

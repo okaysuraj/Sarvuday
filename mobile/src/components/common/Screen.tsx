@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { BlurView } from 'expo-blur';
-import { Href, useRouter } from 'expo-router';
+import { Href, useCanGoBack, useRouter } from 'expo-router';
 import React, { useRef, useState } from 'react';
 import {
   ActivityIndicator,
@@ -51,9 +51,10 @@ export function Screen({
   compact?: boolean;
 }) {
   const router = useRouter();
+  const canGoBack = useCanGoBack();
   const { colors, solid, isDark, highContrast, reduceMotion } = useDesign();
   const { inTabs, bottomSpace, safeBottom, isPrimaryTab } = useScrollInsets();
-  const showBack = back ?? (!isPrimaryTab && router.canGoBack());
+  const showBack = back ?? (!isPrimaryTab && canGoBack);
   const offset = useRef(new Animated.Value(0)).current;
   const { height, fontScale } = useWindowDimensions();
   const [toolbarHeight, setToolbarHeight] = useState(60);

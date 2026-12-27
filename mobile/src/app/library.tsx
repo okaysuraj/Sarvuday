@@ -26,7 +26,13 @@ export default function ToolsScreen() {
   return (
     <Screen
       title="Your tools"
-      subtitle="Care, connection, and the little things that help."
+      subtitle={
+        role === 'therapist'
+          ? 'Consultations, patients, prescriptions, and payouts.'
+          : role === 'admin'
+            ? 'Platform management and account controls.'
+            : 'Care, connection, and the little things that help.'
+      }
       keyboard
     >
       <CustomInput
@@ -41,7 +47,13 @@ export default function ToolsScreen() {
         <EmptyState
           icon="search-outline"
           title="Nothing matches just yet"
-          message="Try a different word, like sleep, goals, or appointments."
+          message={
+            role === 'therapist'
+              ? 'Try a different word, like schedule, patients, or payouts.'
+              : role === 'admin'
+                ? 'Try a different word, like users, approvals, or moderation.'
+                : 'Try a different word, like sleep, goals, or appointments.'
+          }
         />
       )}
       {groups.map((group) => (

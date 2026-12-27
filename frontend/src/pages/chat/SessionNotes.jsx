@@ -52,7 +52,7 @@ const SessionNotes = () => {
             onClick={() => navigate(-1)}
             className="w-10 h-10 flex items-center justify-center mr-2 hover:bg-surface-container rounded-full"
           >
-            <span className="material-symbols-outlined">arrow_back</span>
+            <span className="material-symbols-rounded">arrow_back</span>
           </button>
           <div className="h-10 w-10 rounded-full border-outline overflow-hidden bg-surface flex items-center justify-center text-xl font-bold">
             P
@@ -84,7 +84,7 @@ const SessionNotes = () => {
             <div className="flex justify-between items-center mb-6">
               <h3 className="font-headline-sm text-headline-sm text-ink-black flex items-center gap-2">
                 <span
-                  className="material-symbols-outlined text-primary"
+                  className="material-symbols-rounded text-primary"
                   style={{ fontVariationSettings: "'FILL' 1" }}
                 >
                   edit_note
@@ -93,13 +93,13 @@ const SessionNotes = () => {
               </h3>
               <div className="flex gap-2">
                 <button className="p-2 border-outline rounded-lg hover:bg-surface-container-low transition-all">
-                  <span className="material-symbols-outlined text-sm">format_bold</span>
+                  <span className="material-symbols-rounded text-sm">format_bold</span>
                 </button>
                 <button className="p-2 border-outline rounded-lg hover:bg-surface-container-low transition-all">
-                  <span className="material-symbols-outlined text-sm">format_italic</span>
+                  <span className="material-symbols-rounded text-sm">format_italic</span>
                 </button>
                 <button className="p-2 border-outline rounded-lg hover:bg-surface-container-low transition-all">
-                  <span className="material-symbols-outlined text-sm">format_list_bulleted</span>
+                  <span className="material-symbols-rounded text-sm">format_list_bulleted</span>
                 </button>
               </div>
             </div>
@@ -136,7 +136,7 @@ const SessionNotes = () => {
                 className={`group flex flex-col items-center gap-2 p-4 bg-white border-outline rounded-2xl active:scale-[0.98] transition-all ${mood === 'subdued' ? 'bg-surface translate-y-[2px] shadow-none' : 'shadow-subtle hover:bg-surface-container-low'}`}
               >
                 <span className="text-4xl">
-                  <span className="material-symbols-outlined text-xl">sentiment_dissatisfied</span>
+                  <span className="material-symbols-rounded text-xl">sentiment_dissatisfied</span>
                 </span>
                 <span className="font-label-bold text-label-md">Subdued</span>
               </button>
@@ -145,7 +145,7 @@ const SessionNotes = () => {
                 className={`group flex flex-col items-center gap-2 p-4 bg-white border-outline rounded-2xl active:scale-[0.98] transition-all ${mood === 'neutral' ? 'bg-secondary-container translate-y-[2px] shadow-none' : 'shadow-subtle hover:bg-surface-container-low'}`}
               >
                 <span className="text-4xl">
-                  <span className="material-symbols-outlined text-xl">sentiment_neutral</span>
+                  <span className="material-symbols-rounded text-xl">sentiment_neutral</span>
                 </span>
                 <span className="font-label-bold text-label-md">Neutral</span>
               </button>
@@ -154,7 +154,7 @@ const SessionNotes = () => {
                 className={`group flex flex-col items-center gap-2 p-4 bg-white border-outline rounded-2xl active:scale-[0.98] transition-all ${mood === 'relieved' ? 'bg-accent-sage translate-y-[2px] shadow-none' : 'shadow-subtle hover:bg-surface-container-low'}`}
               >
                 <span className="text-4xl">
-                  <span className="material-symbols-outlined text-xl">sentiment_satisfied</span>
+                  <span className="material-symbols-rounded text-xl">sentiment_satisfied</span>
                 </span>
                 <span className="font-label-bold text-label-md">Relieved</span>
               </button>
@@ -166,7 +166,7 @@ const SessionNotes = () => {
         <aside className="col-span-1 lg:col-span-4 flex flex-col gap-6">
           <div className="bg-surface p-8 rounded-xl neo-border flex flex-col gap-6">
             <h3 className="font-headline-sm text-headline-sm text-ink-black flex items-center gap-2">
-              <span className="material-symbols-outlined text-primary">auto_awesome</span>
+              <span className="material-symbols-rounded text-primary">auto_awesome</span>
               Key Takeaways
             </h3>
 
@@ -176,7 +176,7 @@ const SessionNotes = () => {
                   key={idx}
                   className="bg-white p-4 rounded-xl neo-border flex gap-3 shadow-subtle"
                 >
-                  <span className="material-symbols-outlined text-primary">circle</span>
+                  <span className="material-symbols-rounded text-primary">circle</span>
                   <p className="font-body-md text-body-md">{takeaway}</p>
                 </div>
               ))}
@@ -196,7 +196,7 @@ const SessionNotes = () => {
                   onClick={handleAddTakeaway}
                   className="absolute right-2 top-2 p-1.5 bg-primary text-white rounded-lg active:scale-[0.98] hover:bg-primary-container"
                 >
-                  <span className="material-symbols-outlined">add</span>
+                  <span className="material-symbols-rounded">add</span>
                 </button>
               </div>
               <p className="mt-3 text-xs text-on-surface-variant italic">
@@ -214,7 +214,7 @@ const SessionNotes = () => {
               "Think about one way you can be more compassionate toward yourself this week."
             </p>
             <div className="mt-6 flex items-center gap-3 p-3 bg-surface-container-low rounded-xl">
-              <span className="material-symbols-outlined text-secondary">lightbulb</span>
+              <span className="material-symbols-rounded text-secondary">lightbulb</span>
               <span className="font-label-md text-label-md">Related Topic: Self-Compassion</span>
             </div>
           </div>

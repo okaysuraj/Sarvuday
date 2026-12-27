@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom';
-import logo from '../../assets/sarvuday_logo.png';
+import logo from '../../assets/sarvuday_logo.webp';
 
 const RoleSelection = () => {
   const navigate = useNavigate();
@@ -16,7 +16,7 @@ const RoleSelection = () => {
         <div className="flex items-center gap-4">
           <button
             onClick={() => navigate(-1)}
-            className="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-2xl cursor-pointer hover:bg-surface-variant/20 rounded-full p-2 transition-all"
+            className="material-symbols-rounded text-primary dark:text-primary-fixed-dim text-2xl cursor-pointer hover:bg-surface-variant/20 rounded-full p-2 transition-all"
           >
             arrow_back
           </button>
@@ -30,7 +30,7 @@ const RoleSelection = () => {
           </h1>
         </div>
         <div className="flex items-center gap-4">
-          <span className="material-symbols-outlined text-primary dark:text-primary-fixed-dim text-2xl cursor-pointer hover:bg-surface-variant/20 rounded-full p-2 transition-all">
+          <span className="material-symbols-rounded text-primary dark:text-primary-fixed-dim text-2xl cursor-pointer hover:bg-surface-variant/20 rounded-full p-2 transition-all">
             account_circle
           </span>
         </div>
@@ -56,7 +56,7 @@ const RoleSelection = () => {
           >
             <div className="w-16 h-16 rounded-full bg-surface border-outline flex items-center justify-center shadow-subtle">
               <span
-                className="material-symbols-outlined text-on-surface text-3xl"
+                className="material-symbols-rounded text-on-surface text-3xl"
                 style={{ fontVariationSettings: "'FILL' 1" }}
               >
                 psychiatry
@@ -73,7 +73,7 @@ const RoleSelection = () => {
             </div>
             <div className="mt-auto pt-stack-sm flex items-center text-primary font-label-bold text-label-bold">
               <span>Get Started</span>
-              <span className="material-symbols-outlined ml-2 transition-transform group-hover:translate-x-1">
+              <span className="material-symbols-rounded ml-2 transition-transform group-hover:translate-x-1">
                 arrow_forward
               </span>
             </div>
@@ -86,7 +86,7 @@ const RoleSelection = () => {
           >
             <div className="w-16 h-16 rounded-full bg-secondary-container border-outline flex items-center justify-center shadow-subtle">
               <span
-                className="material-symbols-outlined text-on-secondary-container text-3xl"
+                className="material-symbols-rounded text-on-secondary-container text-3xl"
                 style={{ fontVariationSettings: "'FILL' 1" }}
               >
                 groups
@@ -103,7 +103,7 @@ const RoleSelection = () => {
             </div>
             <div className="mt-auto pt-stack-sm flex items-center text-secondary font-label-bold text-label-bold">
               <span>Join Network</span>
-              <span className="material-symbols-outlined ml-2 transition-transform group-hover:translate-x-1">
+              <span className="material-symbols-rounded ml-2 transition-transform group-hover:translate-x-1">
                 arrow_forward
               </span>
             </div>
@@ -116,7 +116,7 @@ const RoleSelection = () => {
           >
             <div className="w-16 h-16 rounded-full bg-accent-sage border-outline flex items-center justify-center shadow-subtle">
               <span
-                className="material-symbols-outlined text-on-surface text-3xl"
+                className="material-symbols-rounded text-on-surface text-3xl"
                 style={{ fontVariationSettings: "'FILL' 1" }}
               >
                 local_hospital
@@ -133,7 +133,7 @@ const RoleSelection = () => {
             </div>
             <div className="mt-auto pt-stack-sm flex items-center text-primary font-label-bold text-label-bold">
               <span>Access Portal</span>
-              <span className="material-symbols-outlined ml-2 transition-transform group-hover:translate-x-1">
+              <span className="material-symbols-rounded ml-2 transition-transform group-hover:translate-x-1">
                 arrow_forward
               </span>
             </div>

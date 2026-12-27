@@ -58,7 +58,7 @@ const DailyJournal = () => {
         </div>
         <div className="flex gap-4">
           <button className="bg-surface-container-lowest border-outline p-3 rounded-xl shadow-subtle hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all text-ink-black">
-            <span className="material-symbols-outlined">bookmark_add</span>
+            <span className="material-symbols-rounded">bookmark_add</span>
           </button>
           <button
             onClick={handleSaveEntry}
@@ -66,7 +66,7 @@ const DailyJournal = () => {
             className="bg-primary text-on-primary font-label-bold text-label-bold px-6 py-3 rounded-xl border-outline shadow-subtle hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all disabled:opacity-50 flex items-center gap-2"
           >
             {isSaving ? (
-              <span className="material-symbols-outlined animate-spin">progress_activity</span>
+              <span className="material-symbols-rounded animate-spin">progress_activity</span>
             ) : null}
             {isSaving ? 'Saving...' : 'Save Entry'}
           </button>
@@ -83,7 +83,7 @@ const DailyJournal = () => {
               Prompt of the Day
             </div>
             <div className="flex items-start gap-4 mt-2">
-              <span className="material-symbols-outlined text-4xl text-ink-black">lightbulb</span>
+              <span className="material-symbols-rounded text-4xl text-ink-black">lightbulb</span>
               <div>
                 <h3 className="font-headline-sm text-headline-sm text-ink-black mb-2">
                   What is one small victory you experienced today, and how did it make you feel?
@@ -112,7 +112,7 @@ const DailyJournal = () => {
           {/* Mood Tagging Card */}
           <div className="bg-surface border-outline rounded-xl p-container-padding">
             <h4 className="font-headline-sm text-headline-sm text-ink-black mb-4 flex items-center gap-2">
-              <span className="material-symbols-outlined">sentiment_satisfied</span>
+              <span className="material-symbols-rounded">sentiment_satisfied</span>
               Today's Mood
             </h4>
             <div className="flex flex-wrap gap-2">
@@ -129,7 +129,7 @@ const DailyJournal = () => {
                 Anxious
               </button>
               <button className="bg-surface-container-lowest border-outline p-2 rounded-full text-ink-black hover:bg-primary hover:text-on-primary transition-colors shadow-subtle hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none flex items-center justify-center">
-                <span className="material-symbols-outlined text-sm">add</span>
+                <span className="material-symbols-rounded text-sm">add</span>
               </button>
             </div>
           </div>
@@ -138,7 +138,7 @@ const DailyJournal = () => {
           <div className="bg-accent-sage border-outline rounded-xl p-container-padding flex-grow">
             <div className="flex justify-between items-center mb-6">
               <h4 className="font-headline-sm text-headline-sm text-ink-black flex items-center gap-2">
-                <span className="material-symbols-outlined">history</span>
+                <span className="material-symbols-rounded">history</span>
                 Recent
               </h4>
               <a className="font-label-bold text-label-bold text-primary hover:underline" href="#">
@@ -167,7 +167,7 @@ const DailyJournal = () => {
                         <span className="font-label-bold text-label-bold text-ink-black">
                           {dateStr}
                         </span>
-                        <span className="material-symbols-outlined text-sm text-outline">
+                        <span className="material-symbols-rounded text-sm text-outline">
                           history_edu
                         </span>
                       </div>

@@ -1,175 +1,175 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import heroSanctuary from '../../assets/hero-sanctuary.webp';
+import therapySpace from '../../assets/therapy-space.webp';
+
+const BREATH_PHASES = [
+  { key: 'inhale', label: 'Inhale gently', duration: 4, hint: 'Breathe in through your nose' },
+  { key: 'hold', label: 'Hold softly', duration: 7, hint: 'Keep your shoulders relaxed' },
+  { key: 'exhale', label: 'Exhale slowly', duration: 8, hint: 'Release tension through your mouth' },
+];
+
+const JOURNEY_STEPS = [
+  {
+    step: '01',
+    title: 'Check in privately',
+    description:
+      'Take a brief self-assessment or talk with the 24/7 AI companion to put words to how you feel.',
+  },
+  {
+    step: '02',
+    title: 'Match with a counsellor',
+    description:
+      'Browse verified practitioners, pick a slot that fits your week, and join confidential video sessions.',
+  },
+  {
+    step: '03',
+    title: 'Build steady clarity',
+    description:
+      'Log mood, sleep, and journal notes over time so you and your therapist see real patterns.',
+  },
+];
 
 const Home = () => {
-  // Interactive 4-7-8 Breathing Circle State
   const [breathingActive, setBreathingActive] = useState(false);
-  const [breathPhase, setBreathPhase] = useState('idle'); // 'idle' | 'inhale' | 'hold' | 'exhale'
-  const [secondsLeft, setSecondsLeft] = useState(0);
+  const [phaseIndex, setPhaseIndex] = useState(0);
+  const [secondsLeft, setSecondsLeft] = useState(BREATH_PHASES[0].duration);
 
   useEffect(() => {
-    let timer;
-    if (breathingActive) {
-      const cycle = () => {
-        setBreathPhase('inhale');
-        setSecondsLeft(4);
-        timer = setTimeout(() => {
-          setBreathPhase('hold');
-          setSecondsLeft(7);
-          timer = setTimeout(() => {
-            setBreathPhase('exhale');
-            setSecondsLeft(8);
-            timer = setTimeout(() => {
-              if (breathingActive) cycle();
-            }, 8000);
-          }, 7000);
-        }, 4000);
-      };
-      cycle();
-    } else {
-      setBreathPhase('idle');
-      setSecondsLeft(0);
+    if (!breathingActive) {
+      setPhaseIndex(0);
+      setSecondsLeft(BREATH_PHASES[0].duration);
+      return undefined;
     }
-    return () => clearTimeout(timer);
-  }, [breathingActive]);
+
+    const interval = window.setInterval(() => {
+      setSecondsLeft((prev) => {
+        if (prev > 1) return prev - 1;
+        setPhaseIndex((idx) => {
+          const nextIdx = (idx + 1) % BREATH_PHASES.length;
+          return nextIdx;
+        });
+        return BREATH_PHASES[(phaseIndex + 1) % BREATH_PHASES.length].duration;
+      });
+    }, 1000);
+
+    return () => window.clearInterval(interval);
+  }, [breathingActive, phaseIndex]);
+
+  const currentPhase = BREATH_PHASES[phaseIndex];
 
   return (
-    <div className="bg-[#FAF9F6] text-[#121214] min-h-screen selection:bg-[#18181B] selection:text-white">
+    <div className="bg-[#F4F6F3] text-[#131B17] selection:bg-[#153227] selection:text-white">
       {/* 1. HERO SECTION */}
-      <section className="relative pt-12 pb-20 md:pt-16 md:pb-28 overflow-hidden border-b border-[#EAEAEA]">
+      <section className="relative pt-8 pb-16 md:pt-12 md:pb-20 border-b border-[#DCE2DA]">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
-            {/* Left Content Column */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EDF3EC] text-[#244B36] text-xs font-medium border-[#D5E5D4]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#346538]"></span>
-                CLINICALLY BACKED • CONFIDENTIAL TELEHEALTH
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left Copy */}
+            <div className="lg:col-span-6 space-y-6 motion-enter">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#E4EFE9] text-[#1A4232] text-xs font-medium border border-[#C6DBD0]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#265341]" aria-hidden="true" />
+                Confidential tele-counselling &amp; wellbeing
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-[#121214] leading-[1.12]">
-                Therapy and mental wellness, designed for quiet human peace.
+              <h1 className="text-[clamp(2.35rem,4.6vw,3.9rem)] font-semibold tracking-[-0.035em] text-[#131B17] leading-[1.06]">
+                A calmer place for therapy, reflection, and daily care.
               </h1>
 
-              <p className="text-base sm:text-lg text-[#6E6D7A] leading-relaxed max-w-xl">
-                Connect with licensed counsellors, track your daily emotional rhythm, and access an
-                empathetic 24/7 companion whenever you need support.
+              <p className="text-base sm:text-[17px] text-[#526058] leading-relaxed max-w-[50ch]">
+                Meet licensed counsellors, track your emotional rhythm, and reach a supportive 24/7
+                companion whenever you need space to breathe.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
-                <Link
-                  to="/register"
-                  className="px-6 py-3 rounded-lg bg-[#18181B] text-white text-sm font-medium hover:bg-[#27272A] active:scale-[0.98] transition-all shadow-sm inline-flex items-center gap-2"
-                >
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <Link to="/register" className="btn-forest btn-forest-icon group">
                   <span>Begin Your Journey</span>
-                  <span className="material-symbols-rounded text-base">arrow_forward</span>
+                  <span className="btn-icon-circle bg-white/15">
+                    <span className="material-symbols-rounded text-[16px]" aria-hidden="true">
+                      arrow_forward
+                    </span>
+                  </span>
                 </Link>
 
-                <Link
-                  to="/therapists"
-                  className="px-6 py-3 rounded-lg bg-white border-[#EAEAEA] text-[#121214] text-sm font-medium hover:bg-[#F5F4F0] active:scale-[0.98] transition-all inline-flex items-center gap-2"
-                >
-                  <span className="material-symbols-rounded text-base text-[#71717A]">
+                <Link to="/therapists" className="btn-ghost-surface">
+                  <span
+                    className="material-symbols-rounded text-[18px] text-[#265341]"
+                    aria-hidden="true"
+                  >
                     stethoscope
                   </span>
-                  <span>Explore Therapists</span>
+                  <span>Browse Therapists</span>
                 </Link>
               </div>
-
-              {/* Trust Metric Micro-strip */}
-              <div className="pt-4 flex flex-wrap items-center gap-6 text-xs text-[#71717A]">
-                <div className="flex items-center gap-1.5">
-                  <span className="material-symbols-rounded text-emerald-600 text-base">
-                    verified_user
-                  </span>
-                  <span>Personal wellbeing tools</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="material-symbols-rounded text-emerald-600 text-base">lock</span>
-                  <span>256-Bit Encrypted WebRTC</span>
-                </div>
-                <div className="flex items-center gap-1.5">
-                  <span className="material-symbols-rounded text-emerald-600 text-base">
-                    psychology
-                  </span>
-                  <span>Licensed Practitioners</span>
-                </div>
-              </div>
             </div>
 
-            {/* Right Interactive Serenity Box (Breathing Exercise Widget) */}
-            <div className="lg:col-span-5">
-              <div className="bg-white border-[#EAEAEA] rounded-2xl p-7 shadow-sm relative overflow-hidden">
-                <div className="flex items-center justify-between pb-4 border-b border-[#EAEAEA]">
-                  <div className="flex items-center gap-2">
-                    <span className="material-symbols-rounded text-emerald-700 text-lg">air</span>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#121214]">
-                      Instant Grounding Tool
-                    </span>
-                  </div>
-                  <span className="text-[11px] font-mono text-[#71717A]">4-7-8 Breathing</span>
-                </div>
+            {/* Right Editorial Hero Frame + Docked Interactive 4-7-8 Breathing Card */}
+            <div className="lg:col-span-6 motion-enter motion-delay-1">
+              <div className="surface-shell">
+                <div className="relative rounded-[22px] overflow-hidden bg-[#12271F] border border-[#153227]/10 shadow-card">
+                  <img
+                    src={heroSanctuary}
+                    alt="Sunlit quiet room with pale sage plaster wall, oak armchair, and botanical branch"
+                    width="1152"
+                    height="864"
+                    fetchPriority="high"
+                    className="w-full aspect-[4/3] object-cover object-center"
+                  />
 
-                <div className="py-10 flex flex-col items-center justify-center text-center">
-                  <div className="relative flex items-center justify-center w-48 h-48 my-2">
-                    {/* Outer Breathing Ring */}
-                    <div
-                      className={`absolute inset-0 rounded-full border-emerald-500/20 transition-transform duration-[4000ms] ease-out ${
-                        breathPhase === 'inhale'
-                          ? 'scale-110 bg-[#EDF3EC]/50'
-                          : breathPhase === 'hold'
-                            ? 'scale-110 bg-[#EDF3EC]/70'
-                            : breathPhase === 'exhale'
-                              ? 'scale-90 bg-transparent'
-                              : 'scale-100 bg-[#F5F4F0]/60'
-                      }`}
-                    ></div>
+                  {/* Subtle bottom scrim for desktop overlay */}
+                  <div
+                    className="hidden sm:block absolute inset-0 bg-gradient-to-t from-[#0D1E17]/70 via-transparent to-transparent pointer-events-none"
+                    aria-hidden="true"
+                  />
 
-                    {/* Inner Center Circle */}
-                    <div className="relative z-10 w-28 h-28 rounded-full bg-white border-[#EAEAEA] shadow-sm flex flex-col items-center justify-center p-2">
-                      <span className="text-xs uppercase tracking-widest text-[#71717A] font-medium">
-                        {breathPhase === 'idle'
-                          ? 'Ready'
-                          : breathPhase === 'inhale'
-                            ? 'Inhale'
-                            : breathPhase === 'hold'
-                              ? 'Hold'
-                              : 'Exhale'}
-                      </span>
-                      {breathingActive && (
-                        <span className="text-lg font-mono font-semibold text-[#121214] mt-1">
-                          {secondsLeft}s
-                        </span>
-                      )}
+                  {/* Live 4-7-8 Breathing Control: docked below image on mobile, glass card on sm+ */}
+                  <div className="sm:absolute sm:inset-x-4 sm:bottom-4">
+                    <div className="sm:rounded-2xl bg-[#12271F] sm:bg-[#12271F]/90 sm:border sm:border-white/15 p-4 text-white sm:shadow-elevated">
+                      <div className="flex items-center justify-between gap-3">
+                        <div className="flex items-center gap-3.5 min-w-0">
+                          <div className="relative w-12 h-12 shrink-0 flex items-center justify-center">
+                            <span
+                              aria-hidden="true"
+                              className={`absolute inset-0 rounded-full border border-[#BDD3C5]/60 bg-[#E4EFE9]/15 transition-transform ease-out ${
+                                breathingActive
+                                  ? currentPhase.key === 'inhale'
+                                    ? 'duration-[4000ms] scale-110'
+                                    : currentPhase.key === 'hold'
+                                      ? 'duration-500 scale-110'
+                                      : 'duration-[8000ms] scale-75'
+                                  : 'duration-500 scale-95'
+                              }`}
+                            />
+                            <span className="relative text-[13px] font-semibold tabular-nums text-white">
+                              {breathingActive ? `${secondsLeft}s` : '4·7·8'}
+                            </span>
+                          </div>
+
+                          <div className="min-w-0" aria-live="polite">
+                            <p className="text-sm font-semibold text-white leading-snug">
+                              {breathingActive ? currentPhase.label : 'Take a 1-minute reset'}
+                            </p>
+                            <p className="text-xs text-[#D1DFD6] leading-snug mt-0.5">
+                              {breathingActive
+                                ? currentPhase.hint
+                                : 'Guided 4-7-8 breathing to settle your pulse.'}
+                            </p>
+                          </div>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => setBreathingActive((active) => !active)}
+                          className={`shrink-0 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-colors active:scale-[0.97] ${
+                            breathingActive
+                              ? 'bg-[#FBEBEC] text-[#8A2424] hover:bg-[#F6DADC]'
+                              : 'bg-white text-[#12271F] hover:bg-[#E4EFE9]'
+                          }`}
+                        >
+                          {breathingActive ? 'Stop' : 'Start'}
+                        </button>
+                      </div>
                     </div>
                   </div>
-
-                  <p className="text-xs text-[#71717A] mt-4 max-w-xs">
-                    {breathingActive
-                      ? 'Inhale through your nose (4s), hold gently (7s), exhale slowly (8s).'
-                      : 'Take one quiet minute to regulate your autonomic nervous system.'}
-                  </p>
-
-                  <button
-                    onClick={() => setBreathingActive(!breathingActive)}
-                    className={`mt-5 px-5 py-2 rounded-lg text-xs font-medium transition-all ${
-                      breathingActive
-                        ? 'bg-[#FDEBEC] text-[#8F2B26] hover:bg-[#FADBDC]'
-                        : 'bg-[#EDF3EC] text-[#244B36] hover:bg-[#DCEADA]'
-                    }`}
-                  >
-                    {breathingActive ? 'Stop Breathing Exercise' : 'Start 1-Min Calm Practice'}
-                  </button>
-                </div>
-
-                <div className="bg-[#FAF9F6] -mx-7 -mb-7 p-4 border-t border-[#EAEAEA] flex items-center justify-between text-xs text-[#71717A]">
-                  <span>Feeling distressed right now?</span>
-                  <Link
-                    to="/emergency"
-                    className="text-[#8F2B26] font-medium hover:underline flex items-center gap-1"
-                  >
-                    <span>Emergency SOS</span>
-                    <span className="material-symbols-rounded text-sm">arrow_forward</span>
-                  </Link>
                 </div>
               </div>
             </div>
@@ -177,221 +177,358 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 2. TRUST & COMPLIANCE BAR */}
-      <section className="py-6 border-b border-[#EAEAEA] bg-white">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center divide-y md:divide-y-0 md:divide-x divide-[#EAEAEA]">
-            <div className="py-2 px-4">
-              <span className="block text-xl font-semibold text-[#121214]">Your account</span>
-              <span className="text-xs text-[#71717A]">Personal records</span>
-            </div>
-            <div className="py-2 px-4">
-              <span className="block text-xl font-semibold text-[#121214]">Chat</span>
-              <span className="text-xs text-[#71717A]">Empathetic AI Companion</span>
-            </div>
-            <div className="py-2 px-4">
-              <span className="block text-xl font-semibold text-[#121214]">Find</span>
-              <span className="text-xs text-[#71717A]">Approved counsellors</span>
-            </div>
-            <div className="py-2 px-4">
-              <span className="block text-xl font-semibold text-[#121214]">Support</span>
-              <span className="text-xs text-[#71717A]">Saved emergency contacts</span>
-            </div>
+      {/* 2. CAPABILITIES STRIP */}
+      <section className="border-b border-[#DCE2DA] bg-white">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 py-7">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-4 lg:divide-x lg:divide-[#E9EDE7]">
+            {[
+              {
+                icon: 'verified_user',
+                title: 'Verified counsellors',
+                desc: 'Licensed professionals reviewed by our team',
+              },
+              {
+                icon: 'lock',
+                title: 'Encrypted sessions',
+                desc: 'Private video rooms & personal records',
+              },
+              {
+                icon: 'smart_toy',
+                title: '24/7 AI support',
+                desc: 'Calm conversation between appointments',
+              },
+              {
+                icon: 'support',
+                title: 'Crisis readiness',
+                desc: 'Direct helpline links & saved contacts',
+              },
+            ].map((item) => (
+              <div key={item.title} className="flex items-start gap-3 lg:px-5 first:lg:pl-0">
+                <div className="w-9 h-9 rounded-xl bg-[#E4EFE9] text-[#1A4232] border border-[#C6DBD0]/60 flex items-center justify-center shrink-0">
+                  <span className="material-symbols-rounded text-[19px]" aria-hidden="true">
+                    {item.icon}
+                  </span>
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-[#131B17] leading-snug">{item.title}</p>
+                  <p className="text-xs text-[#526058] mt-0.5 leading-snug">{item.desc}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 3. ASYMMETRICAL BENTO FEATURE GRID */}
-      <section className="py-20 md:py-28 max-w-[1240px] mx-auto px-4 sm:px-6">
-        <div className="max-w-2xl mb-12">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#71717A]">
-            Comprehensive Clinical Care
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#121214] mt-2">
-            Four pillars designed for your mental sanctuary.
+      {/* 3. ASYMMETRICAL BENTO PILLARS */}
+      <section className="py-20 md:py-24 max-w-[1240px] mx-auto px-4 sm:px-6">
+        <div className="max-w-2xl mb-10 md:mb-12">
+          <h2 className="text-3xl sm:text-[40px] font-semibold tracking-[-0.03em] text-[#131B17] leading-[1.12]">
+            Four pillars built for calm, lasting progress.
           </h2>
+          <p className="text-sm sm:text-base text-[#526058] mt-3 max-w-[56ch]">
+            Everything you need to speak with a therapist, understand your triggers, and stay
+            supported day to day lives in one quiet workspace.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-          {/* Card 1: Tele-Counselling (Col 7) */}
-          <div className="md:col-span-7 bg-white border-[#EAEAEA] rounded-2xl p-8 flex flex-col justify-between shadow-sm hover:border-outline/20 transition-all">
-            <div className="space-y-4">
-              <div className="w-10 h-10 rounded-xl bg-[#EDF3EC] text-[#244B36] flex items-center justify-center">
-                <span className="material-symbols-rounded text-xl">videocam</span>
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+          {/* Pillar 1: Dark Forest Hero Card with Editorial Photo (7 cols) */}
+          <article className="md:col-span-7 rounded-[24px] overflow-hidden bg-[#12271F] text-white border border-[#1E3B2F] shadow-card flex flex-col justify-between group">
+            <div className="relative overflow-hidden">
+              <img
+                src={therapySpace}
+                alt="Sunlit oak desk with tea mug, open linen journal, and garden pine trees outside"
+                width="1200"
+                height="675"
+                loading="lazy"
+                className="w-full h-52 sm:h-60 object-cover object-center transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-[#12271F] via-[#12271F]/25 to-transparent pointer-events-none"
+                aria-hidden="true"
+              />
+            </div>
+
+            <div className="p-7 sm:p-8 pt-2 flex flex-col justify-between flex-grow gap-6">
+              <div className="space-y-2.5">
+                <div className="inline-flex items-center gap-2 text-xs font-medium text-[#BDD3C5]">
+                  <span className="material-symbols-rounded text-[17px]" aria-hidden="true">
+                    videocam
+                  </span>
+                  <span>One-on-One Tele-Counselling</span>
+                </div>
+                <h3 className="text-2xl font-semibold text-white tracking-[-0.02em]">
+                  Private sessions with verified therapists
+                </h3>
+                <p className="text-sm text-[#D1DFD6] leading-relaxed max-w-[52ch]">
+                  Book open slots directly from your counsellor&apos;s calendar and meet over
+                  private video rooms with confidential session notes.
+                </p>
               </div>
-              <h3 className="text-xl font-semibold text-[#121214]">One-on-One Tele-Counselling</h3>
-              <p className="text-sm text-[#6E6D7A] leading-relaxed">
-                Connect face-to-face or via private audio with licensed psychotherapists. Seamless
-                WebRTC telehealth rooms, calendar slot-locking, and confidential session notes.
-              </p>
-            </div>
 
-            <div className="mt-8 pt-6 border-t border-[#EAEAEA] flex items-center justify-between">
-              <span className="text-xs text-[#71717A]">Verified practitioners</span>
-              <Link
-                to="/therapists"
-                className="text-xs font-semibold text-[#121214] flex items-center gap-1 hover:underline"
-              >
-                <span>Browse Therapists</span>
-                <span className="material-symbols-rounded text-sm">arrow_forward</span>
-              </Link>
-            </div>
-          </div>
-
-          {/* Card 2: 24/7 AI Companion (Col 5) */}
-          <div className="md:col-span-5 bg-white border-[#EAEAEA] rounded-2xl p-8 flex flex-col justify-between shadow-sm hover:border-outline/20 transition-all">
-            <div className="space-y-4">
-              <div className="w-10 h-10 rounded-xl bg-[#EEF3F8] text-[#214467] flex items-center justify-center">
-                <span className="material-symbols-rounded text-xl">smart_toy</span>
+              <div className="pt-5 border-t border-white/[0.14] flex items-center justify-between gap-4">
+                <span className="text-xs text-[#BDD3C5]">Verified practitioners</span>
+                <Link
+                  to="/therapists"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-[#12271F] text-xs font-semibold whitespace-nowrap hover:bg-[#E4EFE9] active:scale-[0.97] transition-colors"
+                >
+                  <span>Browse Therapists</span>
+                  <span className="material-symbols-rounded text-[15px]" aria-hidden="true">
+                    arrow_forward
+                  </span>
+                </Link>
               </div>
-              <h3 className="text-xl font-semibold text-[#121214]">24/7 AI Companion</h3>
-              <p className="text-sm text-[#6E6D7A] leading-relaxed">
-                When anxious thoughts arise at 3 AM, our trained AI companion listens without
-                judgment, provides structured CBT prompts, and monitors sentiment safety.
-              </p>
+            </div>
+          </article>
+
+          {/* Pillar 2: Soft Sage Card with Real Mini Dialogue Preview (5 cols) */}
+          <article className="md:col-span-5 rounded-[24px] bg-[#E4EFE9] border border-[#C6DBD0] p-7 sm:p-8 flex flex-col justify-between gap-6 shadow-subtle hover-lift">
+            <div className="space-y-4">
+              <div className="w-10 h-10 rounded-xl bg-white text-[#1A4232] border border-[#C6DBD0] flex items-center justify-center shadow-subtle">
+                <span className="material-symbols-rounded text-[20px]" aria-hidden="true">
+                  smart_toy
+                </span>
+              </div>
+              <div className="space-y-2">
+                <h3 className="text-xl font-semibold text-[#131B17]">24/7 AI Companion</h3>
+                <p className="text-sm text-[#395146] leading-relaxed">
+                  Work through restless nights with gentle reflection prompts whenever your
+                  counsellor is offline.
+                </p>
+              </div>
+
+              {/* Compact calm preview */}
+              <div className="space-y-2 pt-2" aria-hidden="true">
+                <div className="ml-auto max-w-[85%] rounded-2xl rounded-tr-sm bg-[#153227] text-white px-3.5 py-2 text-xs leading-relaxed">
+                  My mind will not slow down before tomorrow.
+                </div>
+                <div className="mr-auto max-w-[90%] rounded-2xl rounded-tl-sm bg-white border border-[#C6DBD0] text-[#131B17] px-3.5 py-2 text-xs leading-relaxed shadow-subtle">
+                  Let&apos;s break tomorrow into one small step. What feels heaviest right now?
+                </div>
+              </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-[#EAEAEA] flex items-center justify-between">
-              <span className="text-xs text-[#71717A]">Always available</span>
+            <div className="pt-5 border-t border-[#C6DBD0] flex items-center justify-between gap-4">
+              <span className="text-xs text-[#395146]">Always ready</span>
               <Link
                 to="/ai-chat"
-                className="text-xs font-semibold text-[#121214] flex items-center gap-1 hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#153227] hover:underline whitespace-nowrap"
               >
-                <span>Talk Now</span>
-                <span className="material-symbols-rounded text-sm">arrow_forward</span>
+                <span>Open Companion</span>
+                <span className="material-symbols-rounded text-[15px]" aria-hidden="true">
+                  arrow_forward
+                </span>
               </Link>
             </div>
-          </div>
+          </article>
 
-          {/* Card 3: Emotion & Sleep Tracking (Col 5) */}
-          <div className="md:col-span-5 bg-white border-[#EAEAEA] rounded-2xl p-8 flex flex-col justify-between shadow-sm hover:border-outline/20 transition-all">
+          {/* Pillar 3: Crisp White Card with Mini Rhythm Line (5 cols) */}
+          <article className="md:col-span-5 rounded-[24px] bg-white border border-[#DCE2DA] p-7 sm:p-8 flex flex-col justify-between gap-6 shadow-subtle hover-lift">
             <div className="space-y-4">
-              <div className="w-10 h-10 rounded-xl bg-[#F6F3EB] text-[#6B5524] flex items-center justify-center">
-                <span className="material-symbols-rounded text-xl">query_stats</span>
+              <div className="w-10 h-10 rounded-xl bg-[#F4EFE4] text-[#5D4A22] border border-[#E5DAC2] flex items-center justify-center">
+                <span className="material-symbols-rounded text-[20px]" aria-hidden="true">
+                  query_stats
+                </span>
               </div>
-              <h3 className="text-xl font-semibold text-[#121214]">Mood &amp; Sleep Analytics</h3>
-              <p className="text-sm text-[#6E6D7A] leading-relaxed">
-                Log morning sentiment, track restorative sleep, and correlate stress triggers. Turn
-                subtle emotional shifts into actionable personal insights.
-              </p>
+              <div className="space-y-2">
+                <h3 className="text-xl font-semibold text-[#131B17]">Mood &amp; Sleep Rhythm</h3>
+                <p className="text-sm text-[#526058] leading-relaxed">
+                  Track daily check-ins, rest duration, and recurring stress triggers in one quiet
+                  timeline.
+                </p>
+              </div>
+
+              {/* Minimal illustrative trend line */}
+              <div className="rounded-xl bg-[#F9FAF8] border border-[#E9EDE7] p-3.5" aria-hidden="true">
+                <div className="flex items-center justify-between text-[11px] text-[#526058] mb-2">
+                  <span>Weekly balance</span>
+                  <span className="font-medium text-[#1A4232] tabular-nums">7 days</span>
+                </div>
+                <svg
+                  viewBox="0 0 220 44"
+                  className="w-full h-11 overflow-visible"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M4 34 C 28 32, 42 18, 68 22 S 110 30, 138 14 S 184 18, 216 8"
+                    stroke="#265341"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                  />
+                  <circle cx="68" cy="22" r="3" fill="#FFFFFF" stroke="#265341" strokeWidth="2" />
+                  <circle cx="138" cy="14" r="3" fill="#FFFFFF" stroke="#265341" strokeWidth="2" />
+                  <circle cx="216" cy="8" r="3.5" fill="#153227" />
+                </svg>
+              </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-[#EAEAEA] flex items-center justify-between">
-              <span className="text-xs text-[#71717A]">Visual health trends</span>
+            <div className="pt-5 border-t border-[#E9EDE7] flex items-center justify-between gap-4">
+              <span className="text-xs text-[#526058]">Personal records</span>
               <Link
                 to="/mood-tracker"
-                className="text-xs font-semibold text-[#121214] flex items-center gap-1 hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#153227] hover:underline whitespace-nowrap"
               >
                 <span>Track Mood</span>
-                <span className="material-symbols-rounded text-sm">arrow_forward</span>
+                <span className="material-symbols-rounded text-[15px]" aria-hidden="true">
+                  arrow_forward
+                </span>
               </Link>
             </div>
-          </div>
+          </article>
 
-          {/* Card 4: Safe Community & Crisis Helpline (Col 7) */}
-          <div className="md:col-span-7 bg-white border-[#EAEAEA] rounded-2xl p-8 flex flex-col justify-between shadow-sm hover:border-outline/20 transition-all">
+          {/* Pillar 4: Mist-Sky Card with Community Topics (7 cols) */}
+          <article className="md:col-span-7 rounded-[24px] bg-[#E6F0F4] border border-[#CADCE4] p-7 sm:p-8 flex flex-col justify-between gap-6 shadow-subtle hover-lift">
             <div className="space-y-4">
-              <div className="w-10 h-10 rounded-xl bg-[#FDEBEC] text-[#8F2B26] flex items-center justify-center">
-                <span className="material-symbols-rounded text-xl">support</span>
+              <div className="w-10 h-10 rounded-xl bg-white text-[#1F4150] border border-[#CADCE4] flex items-center justify-center shadow-subtle">
+                <span className="material-symbols-rounded text-[20px]" aria-hidden="true">
+                  groups
+                </span>
               </div>
-              <h3 className="text-xl font-semibold text-[#121214]">
-                Moderated Circles &amp; Crisis Protocol
-              </h3>
-              <p className="text-sm text-[#6E6D7A] leading-relaxed">
-                Browse peer support groups and keep an emergency contact saved in your profile.
-              </p>
+              <div className="space-y-2 max-w-[54ch]">
+                <h3 className="text-xl font-semibold text-[#131B17]">
+                  Moderated Circles &amp; Safety Protocol
+                </h3>
+                <p className="text-sm text-[#314A56] leading-relaxed">
+                  Join peer support groups with optional anonymous posting, and keep a trusted
+                  emergency contact one tap away in your profile.
+                </p>
+              </div>
+
+              <div className="flex flex-wrap gap-2 pt-1">
+                {['Anxiety relief', 'Sleep habits', 'Burnout recovery', 'New parents', 'Grief support'].map(
+                  (topic) => (
+                    <span
+                      key={topic}
+                      className="px-3 py-1 rounded-full text-xs font-medium bg-white/85 text-[#1F4150] border border-[#CADCE4]"
+                    >
+                      {topic}
+                    </span>
+                  ),
+                )}
+              </div>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-[#EAEAEA] flex items-center justify-between">
-              <span className="text-xs text-[#71717A]">You are never alone</span>
+            <div className="pt-5 border-t border-[#CADCE4] flex items-center justify-between gap-4">
+              <span className="text-xs text-[#314A56]">Anonymous option included</span>
               <Link
                 to="/community"
-                className="text-xs font-semibold text-[#121214] flex items-center gap-1 hover:underline"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#1F4150] hover:underline whitespace-nowrap"
               >
-                <span>Join Circles</span>
-                <span className="material-symbols-rounded text-sm">arrow_forward</span>
+                <span>Explore Circles</span>
+                <span className="material-symbols-rounded text-[15px]" aria-hidden="true">
+                  arrow_forward
+                </span>
               </Link>
             </div>
+          </article>
+        </div>
+      </section>
+
+      {/* 4. HOW IT WORKS (3-step sequence) */}
+      <section className="py-16 md:py-20 bg-white border-y border-[#DCE2DA]">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+          <div className="max-w-xl mb-10">
+            <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.025em] text-[#131B17]">
+              How care unfolds at your own pace.
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+            {JOURNEY_STEPS.map((item) => (
+              <div
+                key={item.step}
+                className="pt-5 border-t border-[#DCE2DA] space-y-2.5 flex flex-col"
+              >
+                <span className="text-xs font-mono font-medium text-[#265341] tabular-nums">
+                  {item.step}
+                </span>
+                <h3 className="text-lg font-semibold text-[#131B17]">{item.title}</h3>
+                <p className="text-sm text-[#526058] leading-relaxed">{item.description}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 4. CLINICAL PHILOSOPHY QUOTE */}
-      <section className="py-16 bg-[#F5F4F0] border-y border-[#EAEAEA]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-4">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#71717A]">
-            Our Care Philosophy
-          </span>
-          <blockquote className="text-2xl sm:text-3xl font-serif italic text-[#121214] leading-snug">
-            &ldquo;Mental health care shouldn&apos;t feel like an impersonal clinical maze. We built
-            SarvUday as a calm digital harbor where healing begins with dignity and genuine human
-            listening.&rdquo;
+      {/* 5. PHILOSOPHY QUOTE */}
+      <section className="py-20 bg-[#EDF1EC] border-b border-[#DCE2DA]">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-4">
+          <blockquote className="text-2xl sm:text-[30px] font-medium italic tracking-[-0.02em] text-[#131B17] leading-[1.32] pb-1">
+            &ldquo;Mental health care shouldn&apos;t feel like an impersonal maze. We designed
+            SarvUday as a quiet space where care begins with dignity and real listening.&rdquo;
           </blockquote>
-          <p className="text-xs text-[#71717A]">
-            SarvUday Clinical Advisory Board &bull; Licensed Psychological Care Standards
+          <p className="text-xs font-medium text-[#526058]">
+            SarvUday Clinical Standards
           </p>
         </div>
       </section>
 
-      {/* 5. CRISIS REASSURANCE BANNER */}
-      <section className="py-14 bg-white border-b border-[#EAEAEA]">
+      {/* 6. CRISIS REASSURANCE */}
+      <section className="py-12 bg-[#F4F6F3]">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
-          <div className="bg-[#FAF9F6] border-[#EAEAEA] rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+          <div className="rounded-2xl bg-white border border-[#EFCFD1] p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5 shadow-subtle">
             <div className="flex items-start gap-4">
-              <div className="w-10 h-10 rounded-full bg-[#FDEBEC] text-[#8F2B26] flex items-center justify-center shrink-0 mt-0.5">
-                <span className="material-symbols-rounded text-xl">emergency</span>
+              <div className="w-10 h-10 rounded-full bg-[#FBEBEC] text-[#8A2424] border border-[#EFCFD1] flex items-center justify-center shrink-0">
+                <span className="material-symbols-rounded text-[20px]" aria-hidden="true">
+                  emergency
+                </span>
               </div>
               <div>
-                <h4 className="font-semibold text-base text-[#121214]">
-                  In immediate crisis or feeling unsafe?
-                </h4>
-                <p className="text-xs sm:text-sm text-[#6E6D7A] mt-1">
-                  Help is free, confidential, and available 24 hours a day, 7 days a week.
+                <h3 className="font-semibold text-base text-[#131B17]">
+                  In immediate distress or feeling unsafe?
+                </h3>
+                <p className="text-sm text-[#526058] mt-0.5">
+                  Free, confidential crisis support is available 24 hours a day.
                 </p>
               </div>
             </div>
 
-            <div className="flex items-center gap-3 shrink-0 w-full sm:w-auto">
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0 w-full sm:w-auto">
               <a
                 href="tel:988"
-                className="flex-1 sm:flex-initial px-5 py-2.5 rounded-lg bg-[#8F2B26] text-white text-xs font-semibold hover:bg-[#782420] text-center transition-colors"
+                className="flex-1 sm:flex-initial px-5 py-2.5 rounded-full bg-[#8A2424] text-white text-xs sm:text-sm font-medium whitespace-nowrap hover:bg-[#741D1D] text-center transition-colors"
               >
                 Call or Text 988
               </a>
               <Link
                 to="/emergency"
-                className="flex-1 sm:flex-initial px-5 py-2.5 rounded-lg border-[#EAEAEA] bg-white text-xs font-semibold text-[#121214] hover:bg-[#F5F4F0] text-center transition-colors"
+                className="flex-1 sm:flex-initial px-5 py-2.5 rounded-full border border-[#DCE2DA] bg-white text-xs sm:text-sm font-medium whitespace-nowrap text-[#131B17] hover:bg-[#F4F6F3] text-center transition-colors"
               >
-                View SOS Guide
+                SOS Guide
               </Link>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 6. CALL TO ACTION */}
-      <section className="py-20 md:py-28 max-w-[1240px] mx-auto px-4 sm:px-6 text-center">
-        <div className="max-w-xl mx-auto space-y-6">
-          <h2 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#121214]">
-            Take the first step toward peace of mind.
-          </h2>
-          <p className="text-sm sm:text-base text-[#6E6D7A] leading-relaxed">
-            Create an account in less than two minutes. Confidential, personalized, and backed by
-            licensed care.
-          </p>
-          <div className="flex justify-center gap-3 pt-2">
-            <Link
-              to="/register"
-              className="px-6 py-3 rounded-lg bg-[#18181B] text-white text-sm font-medium hover:bg-[#27272A] active:scale-[0.98] transition-all shadow-sm"
-            >
-              Get Started Free
-            </Link>
-            <Link
-              to="/assessments"
-              className="px-6 py-3 rounded-lg border-[#EAEAEA] bg-white text-[#121214] text-sm font-medium hover:bg-[#F5F4F0] active:scale-[0.98] transition-all"
-            >
-              Take Free Assessment
-            </Link>
+      {/* 7. CLOSING DARK FOREST CTA ISLAND */}
+      <section className="pt-4 pb-20 md:pb-24">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6">
+          <div className="rounded-[28px] bg-[#12271F] text-white border border-[#1E3B2F] px-6 py-14 sm:px-12 sm:py-16 text-center shadow-elevated">
+            <div className="max-w-xl mx-auto space-y-5">
+              <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-white leading-[1.12]">
+                Start when you feel ready.
+              </h2>
+              <p className="text-sm sm:text-base text-[#D1DFD6] leading-relaxed">
+                Create a private account in under two minutes, or explore a brief self-assessment
+                first.
+              </p>
+              <div className="flex flex-wrap justify-center gap-3 pt-2">
+                <Link
+                  to="/register"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#12271F] text-sm font-semibold whitespace-nowrap hover:bg-[#E4EFE9] active:scale-[0.97] transition-colors"
+                >
+                  <span>Create Free Account</span>
+                </Link>
+                <Link
+                  to="/assessments"
+                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 border border-white/30 text-white text-sm font-medium whitespace-nowrap hover:bg-white/20 active:scale-[0.97] transition-colors"
+                >
+                  <span>Take Assessment</span>
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       </section>

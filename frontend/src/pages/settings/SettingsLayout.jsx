@@ -33,6 +33,14 @@ const SettingsLayout = () => {
           >
             Account & Data
           </NavLink>
+          <NavLink
+            to="/settings/language"
+            className={({ isActive }) =>
+              `px-6 py-2 rounded-full font-label-bold transition-all ${isActive ? 'active-tab shadow-subtle' : 'inactive-tab'}`
+            }
+          >
+            Language
+          </NavLink>
         </div>
       </div>
 

@@ -31,7 +31,7 @@ const ContactUs = () => {
       setStatus({
         submitted: true,
         success: false,
-        message: 'Sending your inquiry...',
+        message: 'Sending your inquiry…',
       });
 
       await axiosInstance.post('/contact', formData);
@@ -60,56 +60,62 @@ const ContactUs = () => {
   };
 
   return (
-    <div className="bg-[#FAF9F6] text-[#121214] min-h-[calc(100vh-64px)] py-16 sm:py-24 selection:bg-[#18181B] selection:text-white">
-      <div className="max-w-[1100px] mx-auto px-4 sm:px-6 space-y-12">
+    <div className="bg-[#F4F6F3] text-[#131B17] min-h-[calc(100dvh-68px)] py-14 sm:py-20">
+      <div className="max-w-[1100px] mx-auto px-4 sm:px-6 space-y-10">
         {/* Header */}
         <div className="max-w-2xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EDF3EC] text-[#244B36] text-xs font-medium border-[#D5E5D4]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#346538]"></span>
-            We Are Here To Listen
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#E4EFE9] text-[#1A4232] text-xs font-medium border border-[#C6DBD0]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#265341]" aria-hidden="true" />
+            We are here to listen
           </div>
-          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#121214]">
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-[#131B17]">
             Get in Touch with SarvUday
           </h1>
-          <p className="text-sm sm:text-base text-[#6E6D7A] leading-relaxed">
-            Have questions about clinical appointments, technical support, or partnership inquiries?
-            Fill out the form below or reach our team.
+          <p className="text-sm sm:text-base text-[#526058] leading-relaxed">
+            Questions about appointments, account support, or partnerships? Send a note below or
+            reach our team directly.
           </p>
         </div>
 
-        {/* Emergency Callout Card */}
-        <div className="bg-[#FDEBEC] border-[#F6D0D2] rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        {/* Emergency Callout */}
+        <div className="bg-[#FBEBEC] border border-[#EFCFD1] rounded-2xl p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div className="flex items-start gap-3">
-            <span className="material-symbols-rounded text-[#8F2B26] text-xl mt-0.5">
+            <span
+              className="material-symbols-rounded text-[#8A2424] text-[22px] mt-0.5"
+              aria-hidden="true"
+            >
               emergency
             </span>
             <div>
-              <span className="text-xs font-semibold text-[#8F2B26] uppercase tracking-wider block">
-                Crisis Notice
-              </span>
-              <p className="text-xs sm:text-sm text-[#8F2B26]/90 mt-0.5">
-                This contact form is for non-emergency inquiries only. If you are in acute distress,
-                please call or text <strong>988</strong> immediately.
+              <span className="text-xs font-semibold text-[#8A2424] block">Crisis Notice</span>
+              <p className="text-xs sm:text-sm text-[#8A2424]/90 mt-0.5">
+                This form is for non-emergency inquiries only. If you are in immediate distress,
+                please call or text <strong>988</strong>.
               </p>
             </div>
           </div>
           <Link
             to="/emergency"
-            className="px-4 py-2 rounded-lg bg-[#8F2B26] text-white text-xs font-medium shrink-0 hover:bg-[#782420] transition-colors"
+            className="px-4 py-2 rounded-full bg-[#8A2424] text-white text-xs font-medium shrink-0 whitespace-nowrap hover:bg-[#741D1D] transition-colors"
           >
             Emergency Resources
           </Link>
         </div>
 
-        {/* Form and Contact Info Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Contact Form (7 cols) */}
-          <div className="lg:col-span-7 bg-white border-[#EAEAEA] rounded-2xl p-7 sm:p-9 shadow-sm">
-            <h2 className="text-xl font-semibold text-[#121214] mb-6">Send an Inquiry</h2>
+        {/* Form & Info */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7">
+          <div className="lg:col-span-7 bg-white border border-[#DCE2DA] rounded-[24px] p-7 sm:p-9 shadow-subtle">
+            <h2 className="text-xl font-semibold text-[#131B17] mb-6">Send an Inquiry</h2>
 
             {status.submitted && (
               <div
-                className={`p-4 rounded-xl mb-6 text-xs sm:text-sm ${status.success ? 'bg-[#EDF3EC] text-[#244B36] border-[#D5E5D4]' : 'bg-[#FDEBEC] text-[#8F2B26] border-[#F6D0D2]'}`}
+                role="status"
+                aria-live="polite"
+                className={`p-4 rounded-xl border mb-6 text-xs sm:text-sm ${
+                  status.success
+                    ? 'bg-[#E4EFE9] text-[#1A4232] border-[#C6DBD0]'
+                    : 'bg-[#FBEBEC] text-[#8A2424] border-[#EFCFD1]'
+                }`}
               >
                 {status.message}
               </div>
@@ -117,39 +123,42 @@ const ContactUs = () => {
 
             <form onSubmit={handleSubmit} className="space-y-4">
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-[#121214]" htmlFor="name">
+                <label className="text-xs font-medium text-[#131B17]" htmlFor="name">
                   Your Name
                 </label>
                 <input
                   type="text"
                   id="name"
                   name="name"
+                  autoComplete="name"
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  placeholder="Jane Doe"
-                  className="w-full h-11 bg-white border-[#EAEAEA] rounded-lg px-3.5 text-sm text-[#121214] placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#18181B] focus:ring-2 focus:ring-black/[0.05] transition-all"
+                  placeholder="Your name…"
+                  className="input-field h-11"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-[#121214]" htmlFor="email">
+                <label className="text-xs font-medium text-[#131B17]" htmlFor="email">
                   Email Address
                 </label>
                 <input
                   type="email"
                   id="email"
                   name="email"
+                  autoComplete="email"
+                  spellCheck={false}
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  placeholder="jane@example.com"
-                  className="w-full h-11 bg-white border-[#EAEAEA] rounded-lg px-3.5 text-sm text-[#121214] placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#18181B] focus:ring-2 focus:ring-black/[0.05] transition-all"
+                  placeholder="you@example.com…"
+                  className="input-field h-11"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-[#121214]" htmlFor="subject">
+                <label className="text-xs font-medium text-[#131B17]" htmlFor="subject">
                   Subject
                 </label>
                 <select
@@ -158,7 +167,7 @@ const ContactUs = () => {
                   value={formData.subject}
                   onChange={handleChange}
                   required
-                  className="w-full h-11 bg-white border-[#EAEAEA] rounded-lg px-3 text-sm text-[#121214] focus:outline-none focus:border-[#18181B] focus:ring-2 focus:ring-black/[0.05]"
+                  className="input-field h-11"
                 >
                   <option value="">Select a topic</option>
                   <option value="General Inquiry">General Inquiry</option>
@@ -169,7 +178,7 @@ const ContactUs = () => {
               </div>
 
               <div className="space-y-1.5">
-                <label className="text-xs font-medium text-[#121214]" htmlFor="message">
+                <label className="text-xs font-medium text-[#131B17]" htmlFor="message">
                   Your Message
                 </label>
                 <textarea
@@ -179,47 +188,42 @@ const ContactUs = () => {
                   onChange={handleChange}
                   required
                   rows="4"
-                  placeholder="How can we assist your wellness journey?"
-                  className="w-full p-3.5 bg-white border-[#EAEAEA] rounded-lg text-sm text-[#121214] placeholder:text-[#A1A1AA] focus:outline-none focus:border-[#18181B] focus:ring-2 focus:ring-black/[0.05] transition-all resize-none"
-                ></textarea>
+                  placeholder="How can we help you today…"
+                  className="input-field resize-none"
+                />
               </div>
 
               <button
                 type="submit"
-                className="w-full h-11 bg-[#18181B] text-white rounded-lg text-sm font-medium hover:bg-[#27272A] active:scale-[0.98] transition-all shadow-sm"
+                className="btn-forest w-full h-11"
                 disabled={status.submitted && status.success}
               >
-                Submit Inquiry
+                Send Inquiry
               </button>
             </form>
           </div>
 
-          {/* Contact Details (5 cols) */}
           <div className="lg:col-span-5 space-y-4">
-            <div className="bg-white border-[#EAEAEA] rounded-2xl p-6 shadow-sm space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#71717A]">
-                Direct Email
-              </span>
-              <p className="text-sm font-medium text-[#121214]">support@sarvuday.com</p>
-              <p className="text-xs text-[#71717A]">
+            <div className="bg-white border border-[#DCE2DA] rounded-2xl p-6 shadow-subtle space-y-1.5">
+              <span className="text-xs font-semibold text-[#526058]">Direct Email</span>
+              <p className="text-sm font-semibold text-[#131B17]">support@sarvuday.com</p>
+              <p className="text-xs text-[#526058]">
                 General inquiries &amp; confidential feedback
               </p>
             </div>
 
-            <div className="bg-white border-[#EAEAEA] rounded-2xl p-6 shadow-sm space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#71717A]">
-                Helpline Phone
-              </span>
-              <p className="text-sm font-medium text-[#121214]">+91 9876543210 / +91 9965402768</p>
-              <p className="text-xs text-[#71717A]">Monday – Friday, 9:00 AM – 6:00 PM IST</p>
+            <div className="bg-white border border-[#DCE2DA] rounded-2xl p-6 shadow-subtle space-y-1.5">
+              <span className="text-xs font-semibold text-[#526058]">Helpline Phone</span>
+              <p className="text-sm font-semibold text-[#131B17] tabular-nums">
+                +91 9876543210 / +91 9965402768
+              </p>
+              <p className="text-xs text-[#526058]">Monday – Friday, 9:00 AM – 6:00 PM IST</p>
             </div>
 
-            <div className="bg-white border-[#EAEAEA] rounded-2xl p-6 shadow-sm space-y-2">
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#71717A]">
-                Location
-              </span>
-              <p className="text-sm font-medium text-[#121214]">SarvUday Digital Care</p>
-              <p className="text-xs text-[#71717A]">Guwahati, Assam, India</p>
+            <div className="bg-white border border-[#DCE2DA] rounded-2xl p-6 shadow-subtle space-y-1.5">
+              <span className="text-xs font-semibold text-[#526058]">Location</span>
+              <p className="text-sm font-semibold text-[#131B17]">SarvUday Digital Care</p>
+              <p className="text-xs text-[#526058]">Guwahati, Assam, India</p>
             </div>
           </div>
         </div>

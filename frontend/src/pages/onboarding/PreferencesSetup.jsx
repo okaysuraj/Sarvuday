@@ -95,7 +95,7 @@ const PreferencesSetup = () => {
             aria-label="Go back"
             className="text-on-surface-variant hover:opacity-80 transition-opacity active:translate-x-[2px] active:translate-y-[2px]"
           >
-            <span className="material-symbols-outlined text-[24px]">arrow_back</span>
+            <span className="material-symbols-rounded text-[24px]">arrow_back</span>
           </button>
           <h1 className="font-headline-md text-headline-md text-primary font-bold">SarvUday</h1>
         </div>
@@ -132,7 +132,7 @@ const PreferencesSetup = () => {
               <div className="bg-surface border-outline rounded-xl bg-white p-container-padding flex flex-col gap-stack-sm md:col-span-2">
                 <div className="flex items-center gap-3 mb-2">
                   <div className="w-10 h-10 rounded-full bg-surface border-outline flex items-center justify-center">
-                    <span className="material-symbols-outlined text-ink-black">language</span>
+                    <span className="material-symbols-rounded text-ink-black">language</span>
                   </div>
                   <h3 className="font-headline-sm text-headline-sm text-ink-black">
                     Preferred Language
@@ -165,7 +165,7 @@ const PreferencesSetup = () => {
               <div className="bg-surface border-outline rounded-xl bg-accent-sage/30 p-container-padding flex flex-col gap-stack-sm h-full">
                 <div className="flex items-center gap-3 mb-2">
                   <div className="w-10 h-10 rounded-full bg-white border-outline flex items-center justify-center">
-                    <span className="material-symbols-outlined text-ink-black">groups</span>
+                    <span className="material-symbols-rounded text-ink-black">groups</span>
                   </div>
                   <h3 className="font-headline-sm text-headline-sm text-ink-black">Therapy Type</h3>
                 </div>
@@ -185,7 +185,7 @@ const PreferencesSetup = () => {
                         className={`flex items-center justify-between w-full py-4 px-5 border-outline-variant rounded-xl cursor-pointer hover:border-outline transition-colors radio-custom-label ${formData.therapyType === type.id ? 'selected' : 'bg-white'}`}
                       >
                         <span className="font-label-bold text-label-bold">{type.label}</span>
-                        <span className="material-symbols-outlined">{type.icon}</span>
+                        <span className="material-symbols-rounded">{type.icon}</span>
                       </button>
                     </div>
                   ))}
@@ -196,7 +196,7 @@ const PreferencesSetup = () => {
               <div className="bg-surface border-outline rounded-xl bg-surface/30 p-container-padding flex flex-col gap-stack-sm h-full">
                 <div className="flex items-center gap-3 mb-2">
                   <div className="w-10 h-10 rounded-full bg-white border-outline flex items-center justify-center">
-                    <span className="material-symbols-outlined text-ink-black">
+                    <span className="material-symbols-rounded text-ink-black">
                       notifications_active
                     </span>
                   </div>
@@ -223,7 +223,7 @@ const PreferencesSetup = () => {
                           className={`w-5 h-5 border-outline rounded flex items-center justify-center ${formData.notifications[notif.id] ? 'bg-primary' : 'bg-white'}`}
                         >
                           <span
-                            className={`material-symbols-outlined text-[16px] text-white transition-opacity ${formData.notifications[notif.id] ? 'opacity-100' : 'opacity-0'}`}
+                            className={`material-symbols-rounded text-[16px] text-white transition-opacity ${formData.notifications[notif.id] ? 'opacity-100' : 'opacity-0'}`}
                             style={{ fontVariationSettings: "'FILL' 1" }}
                           >
                             check
@@ -253,7 +253,7 @@ const PreferencesSetup = () => {
                 type="submit"
               >
                 Complete Onboarding
-                <span className="material-symbols-outlined">celebration</span>
+                <span className="material-symbols-rounded">celebration</span>
               </button>
             </div>
           </form>

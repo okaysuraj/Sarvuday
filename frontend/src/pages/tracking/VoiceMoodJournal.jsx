@@ -115,7 +115,7 @@ const VoiceMoodJournal = () => {
         </div>
         <div className="flex items-center gap-4">
           <button className="w-12 h-12 rounded-full border-outline bg-surface-container-lowest flex items-center justify-center shadow-subtle active:scale-[0.98]">
-            <span className="material-symbols-outlined text-ink-black">notifications</span>
+            <span className="material-symbols-rounded text-ink-black">notifications</span>
           </button>
         </div>
       </header>
@@ -161,7 +161,7 @@ const VoiceMoodJournal = () => {
                 onClick={toggleRecording}
                 className="w-16 h-16 rounded-full border-outline bg-surface-container-lowest flex items-center justify-center shadow-subtle transition-transform active:scale-[0.98]"
               >
-                <span className="material-symbols-outlined text-ink-black text-3xl">
+                <span className="material-symbols-rounded text-ink-black text-3xl">
                   {isRecording ? 'pause' : 'mic'}
                 </span>
               </button>
@@ -171,7 +171,7 @@ const VoiceMoodJournal = () => {
                 className={`w-20 h-20 rounded-full border-outline flex items-center justify-center shadow-subtle transition-transform active:scale-[0.98] ${!isRecording && time === 0 ? 'bg-surface-variant opacity-50' : 'bg-primary '}`}
               >
                 <span
-                  className="material-symbols-outlined text-on-primary text-4xl"
+                  className="material-symbols-rounded text-on-primary text-4xl"
                   style={{ fontVariationSettings: "'FILL' 1" }}
                 >
                   stop
@@ -192,7 +192,7 @@ const VoiceMoodJournal = () => {
         <div className="col-span-1 md:col-span-4 flex flex-col gap-6">
           <div className="bg-accent-sage border-outline rounded-xl p-6 shadow-subtle">
             <h3 className="font-headline-sm text-xl text-ink-black mb-4 flex items-center gap-2">
-              <span className="material-symbols-outlined">lightbulb</span>
+              <span className="material-symbols-rounded">lightbulb</span>
               Tips for Reflection
             </h3>
             <ul className="flex flex-col gap-4 font-body-md text-ink-black text-sm md:text-base">

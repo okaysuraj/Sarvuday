@@ -87,7 +87,7 @@ const MoodCheckIn = () => {
           aria-label="Close check-in"
           className="w-12 h-12 flex items-center justify-center bg-surface-container-lowest border-outline rounded-full shadow-subtle hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all group"
         >
-          <span className="material-symbols-outlined text-ink-black group-hover:text-error transition-colors">
+          <span className="material-symbols-rounded text-ink-black group-hover:text-error transition-colors">
             close
           </span>
         </button>
@@ -137,7 +137,7 @@ const MoodCheckIn = () => {
                     className={`mood-icon-container w-20 h-20 md:w-32 md:h-32 rounded-full border-outline shadow-subtle flex items-center justify-center transition-all duration-200 ${!isSelected ? `bg-surface-variant group-hover:-translate-y-2 ${mood.hoverBg}` : mood.selectedBg}`}
                   >
                     <span
-                      className="material-symbols-outlined text-ink-black text-4xl md:text-5xl"
+                      className="material-symbols-rounded text-ink-black text-4xl md:text-5xl"
                       style={{ fontVariationSettings: "'FILL' 1" }}
                     >
                       {mood.icon}
@@ -159,7 +159,7 @@ const MoodCheckIn = () => {
             >
               {isLoading ? (
                 <>
-                  <span className="material-symbols-outlined animate-spin">progress_activity</span>
+                  <span className="material-symbols-rounded animate-spin">progress_activity</span>
                   Saving...
                 </>
               ) : (

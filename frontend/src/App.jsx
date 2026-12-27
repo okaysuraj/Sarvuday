@@ -54,7 +54,7 @@ export default function App() {
           />
         </Routes>
       </Suspense>
-      <ToastContainer />
+      <ToastContainer position="bottom-right" autoClose={4000} limit={3} newestOnTop />
     </BrowserRouter>
   );
 }

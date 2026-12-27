@@ -91,7 +91,7 @@ const GoalTracking = () => {
             onClick={() => setShowAddModal(true)}
             className="bg-primary text-white border-outline px-6 py-3 rounded-full shadow-subtle font-label-bold flex items-center gap-2 transition-all hover:bg-neutral-800"
           >
-            <span className="material-symbols-outlined text-sm">add</span>
+            <span className="material-symbols-rounded text-sm">add</span>
             New Goal
           </button>
         </div>
@@ -136,7 +136,7 @@ const GoalTracking = () => {
               >
                 <div className="flex justify-between items-start">
                   <div className="w-12 h-12 bg-surface-container border border-outline rounded-xl flex items-center justify-center">
-                    <span className={`material-symbols-outlined ${theme.iconColor}`}>
+                    <span className={`material-symbols-rounded ${theme.iconColor}`}>
                       {theme.icon}
                     </span>
                   </div>
@@ -146,7 +146,7 @@ const GoalTracking = () => {
                       className="w-9 h-9 bg-surface-container border border-outline rounded-lg flex items-center justify-center hover:bg-surface-container-high transition-all"
                       title="Record Progress"
                     >
-                      <span className="material-symbols-outlined text-secondary text-sm font-bold">
+                      <span className="material-symbols-rounded text-secondary text-sm font-bold">
                         check
                       </span>
                     </button>
@@ -156,7 +156,7 @@ const GoalTracking = () => {
                 <div className="mt-4">
                   <h4 className="font-display-lg text-xl mb-1 text-on-surface">{goal.title}</h4>
                   <div className="flex items-center gap-2 text-on-surface-variant font-label-bold uppercase tracking-wider text-xs">
-                    <span className="material-symbols-outlined text-sm text-secondary">
+                    <span className="material-symbols-rounded text-sm text-secondary">
                       local_fire_department
                     </span>
                     {goal.streak || 1} Day Streak
@@ -184,7 +184,7 @@ const GoalTracking = () => {
           {/* Habit Insight Card */}
           <div className="bg-surface-container border border-outline rounded-2xl p-6 flex items-center justify-center text-center relative overflow-hidden min-h-[280px]">
             <div>
-              <span className="material-symbols-outlined text-4xl mb-3 text-secondary">
+              <span className="material-symbols-rounded text-4xl mb-3 text-secondary">
                 psychology_alt
               </span>
               <h5 className="font-headline-sm text-xl mb-2 text-on-surface">

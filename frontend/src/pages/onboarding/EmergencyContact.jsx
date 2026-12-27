@@ -42,7 +42,7 @@ const EmergencyContact = () => {
             className="flex items-center justify-center p-2 rounded-full hover:bg-surface-container transition-colors shadow-subtle-active"
           >
             <span
-              className="material-symbols-outlined text-primary"
+              className="material-symbols-rounded text-primary"
               style={{ fontVariationSettings: "'FILL' 0" }}
             >
               arrow_back
@@ -95,7 +95,7 @@ const EmergencyContact = () => {
             {/* Safety Info Box */}
             <div className="bg-surface bg-opacity-30 rounded-xl neo-border p-stack-sm mb-stack-md flex items-start gap-3">
               <span
-                className="material-symbols-outlined text-tertiary-container mt-1"
+                className="material-symbols-rounded text-tertiary-container mt-1"
                 style={{ fontVariationSettings: "'FILL' 1" }}
               >
                 security
@@ -165,7 +165,7 @@ const EmergencyContact = () => {
                     <option value="other">Other</option>
                   </select>
                   <div className="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-ink-black">
-                    <span className="material-symbols-outlined">expand_more</span>
+                    <span className="material-symbols-rounded">expand_more</span>
                   </div>
                 </div>
               </div>
@@ -215,7 +215,7 @@ const EmergencyContact = () => {
                   type="submit"
                   className="flex-1 py-3 px-6 bg-primary neo-border rounded-lg font-label-bold text-label-bold text-white shadow-subtle hover:bg-primary-fixed-variant shadow-subtle-active transition-all flex justify-center items-center gap-2"
                 >
-                  Continue <span className="material-symbols-outlined text-sm">arrow_forward</span>
+                  Continue <span className="material-symbols-rounded text-sm">arrow_forward</span>
                 </button>
               </div>
             </form>

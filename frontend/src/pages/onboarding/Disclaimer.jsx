@@ -11,13 +11,13 @@ const Disclaimer = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center p-margin-desktop font-body-lg text-on-surface bg-[#FAF9F6]">
+    <div className="min-h-[100dvh] flex items-center justify-center p-margin-desktop font-body-lg text-on-surface bg-background">
       <div className="w-full max-w-3xl relative z-10">
         {/* Main Card */}
         <div className="bg-white rounded-2xl border border-stone-200 p-8 md:p-14 shadow-subtle flex flex-col items-center text-center">
           {/* Icon */}
           <div className="w-16 h-16 bg-rose-50 rounded-full border border-rose-200 flex items-center justify-center mb-6">
-            <span className="material-symbols-outlined text-rose-600 text-3xl">
+            <span className="material-symbols-rounded text-rose-600 text-3xl">
               health_and_safety
             </span>
           </div>
@@ -55,13 +55,13 @@ const Disclaimer = () => {
               className="w-full sm:w-auto px-8 py-3.5 bg-primary text-on-primary font-bold text-sm rounded-xl flex items-center justify-center gap-2 hover:opacity-90 transition-all"
             >
               <span>I Understand &amp; Agree</span>
-              <span className="material-symbols-outlined text-base">check_circle</span>
+              <span className="material-symbols-rounded text-base">check_circle</span>
             </button>
             <button
               onClick={() => setShowCrisisModal(true)}
               className="w-full sm:w-auto px-6 py-3.5 bg-stone-100 text-stone-800 border border-stone-300 font-bold text-sm rounded-xl flex items-center justify-center gap-2 hover:bg-stone-200 transition-all"
             >
-              <span className="material-symbols-outlined text-base text-rose-600">call</span>
+              <span className="material-symbols-rounded text-base text-rose-600">call</span>
               <span>Crisis Helplines</span>
             </button>
           </div>
@@ -74,7 +74,7 @@ const Disclaimer = () => {
           <div className="bg-white rounded-2xl p-6 max-w-lg w-full border border-stone-300 shadow-dialog">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-full bg-rose-100 text-rose-700 flex items-center justify-center">
-                <span className="material-symbols-outlined">support_agent</span>
+                <span className="material-symbols-rounded">support_agent</span>
               </div>
               <div>
                 <h3 className="font-bold text-lg text-ink-black">24/7 Emergency Helplines</h3>

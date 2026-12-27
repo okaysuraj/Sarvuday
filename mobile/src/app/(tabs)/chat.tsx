@@ -118,7 +118,9 @@ export default function ChatRoomsScreen() {
             message={
               search
                 ? 'Try another name.'
-                : 'Messages with your care team will appear here. You can talk to your AI companion anytime.'
+                : isPatient
+                  ? 'Messages with your care team will appear here. You can talk to your AI companion anytime.'
+                  : 'Conversations with your clients and support contacts will appear here.'
             }
           />
         ))}

@@ -42,7 +42,7 @@ const AgeDemographics = () => {
             aria-label="Go back"
             className="flex items-center justify-center p-2 rounded-full hover:bg-surface-variant transition-colors"
           >
-            <span className="material-symbols-outlined text-primary text-2xl">arrow_back</span>
+            <span className="material-symbols-rounded text-primary text-2xl">arrow_back</span>
           </button>
           <div className="font-headline-md text-headline-md text-primary font-bold">SarvUday</div>
           <div className="w-10"></div> {/* Spacer for centering */}
@@ -98,7 +98,7 @@ const AgeDemographics = () => {
                   type="date"
                   required
                 />
-                <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline pointer-events-none hidden md:block">
+                <span className="material-symbols-rounded absolute right-4 top-1/2 -translate-y-1/2 text-outline pointer-events-none hidden md:block">
                   calendar_month
                 </span>
               </div>
@@ -128,7 +128,7 @@ const AgeDemographics = () => {
                   onClick={() => handleGenderSelect('Other')}
                   className={`neo-chip px-6 py-3 font-label-md text-label-md flex items-center gap-2 ${formData.gender === 'Other' ? 'selected' : 'bg-surface-bright text-ink-black hover:bg-surface-variant'}`}
                 >
-                  <span className="material-symbols-outlined text-sm">add</span> Other
+                  <span className="material-symbols-rounded text-sm">add</span> Other
                 </button>
               </div>
             </div>
@@ -142,7 +142,7 @@ const AgeDemographics = () => {
                 Location
               </label>
               <div className="relative">
-                <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">
+                <span className="material-symbols-rounded absolute left-4 top-1/2 -translate-y-1/2 text-outline">
                   location_on
                 </span>
                 <input
@@ -164,7 +164,7 @@ const AgeDemographics = () => {
                 type="submit"
               >
                 Continue
-                <span className="material-symbols-outlined transition-transform group-hover:translate-x-1">
+                <span className="material-symbols-rounded transition-transform group-hover:translate-x-1">
                   arrow_forward
                 </span>
               </button>

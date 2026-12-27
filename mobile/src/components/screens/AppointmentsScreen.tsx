@@ -37,12 +37,17 @@ export default function AppointmentsScreen() {
       ['confirmed', 'pending'].includes(item.status);
     return past ? !upcoming : upcoming;
   });
+  const isTherapist = role === 'therapist';
   return (
     <Screen
       onRefresh={state.reload}
       refreshing={state.refreshing}
-      title="Your sessions"
-      subtitle="Time set aside for you and your care."
+      title={isTherapist ? 'Your schedule' : 'Your sessions'}
+      subtitle={
+        isTherapist
+          ? 'Upcoming and past client consultations.'
+          : 'Time set aside for you and your care.'
+      }
     >
       <View
         accessibilityRole="tablist"
@@ -82,7 +87,9 @@ export default function AppointmentsScreen() {
             Cancel this appointment?
           </Text>
           <Text className="text-sm text-on-surface-variant leading-6">
-            This will cancel your session. Refunds require a separate support review.
+            {isTherapist
+              ? 'This will cancel this consultation and notify the client.'
+              : 'This will cancel your session. Refunds require a separate support review.'}
           </Text>
           <Action
             title="Keep appointment"
@@ -103,15 +110,29 @@ export default function AppointmentsScreen() {
         <>
           <EmptyState
             icon="calendar-outline"
-            title={past ? 'Your journey is ahead of you' : 'A little room in your calendar'}
+            title={
+              past
+                ? isTherapist
+                  ? 'No past consultations yet'
+                  : 'Your journey is ahead of you'
+                : 'A little room in your calendar'
+            }
             message={
               past
                 ? 'Completed and cancelled sessions will appear here.'
-                : 'When you book a session, you’ll find it here. Find someone you feel comfortable talking to.'
+                : isTherapist
+                  ? 'Booked client consultations will appear here once scheduled.'
+                  : 'When you book a session, you’ll find it here. Find someone you feel comfortable talking to.'
             }
           />
-          {role !== 'therapist' && !past && (
+          {!isTherapist && !past && (
             <Action title="Find a therapist" onPress={() => router.push('/(tabs)/therapists')} />
+          )}
+          {isTherapist && !past && (
+            <Action
+              title="Manage availability"
+              onPress={() => router.push('/counsellor/availability')}
+            />
           )}
         </>
       )}
@@ -139,6 +160,18 @@ export default function AppointmentsScreen() {
                 })
               : 'Time to be confirmed'}
           </Text>
+          {isTherapist && item.user?.user_id && (
+            <Action
+              title="Patient record"
+              variant="secondary"
+              onPress={() =>
+                router.push({
+                  pathname: '/counsellor/patient/[id]',
+                  params: { id: item.user.user_id },
+                })
+              }
+            />
+          )}
           {item.status === 'confirmed' && !past && (
             <>
               <Action

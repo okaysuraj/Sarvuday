@@ -348,16 +348,16 @@ const ContentModeration = () => {
                   </button>
                 </div>
                 <button
-                  onClick={() => handleAction(item.id, 'suspend')}
+                  onClick={() => handleAction(item.id, 'warn')}
                   className="btn-secondary"
                   style={{
                     fontSize: '13px',
                     padding: '8px 16px',
-                    borderColor: '#ef4444',
-                    color: '#b91c1c',
+                    borderColor: '#d97706',
+                    color: '#92400e',
                   }}
                 >
-                  Suspend User
+                  Warn User
                 </button>
               </div>
             </div>

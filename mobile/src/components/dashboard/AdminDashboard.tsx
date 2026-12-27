@@ -44,8 +44,29 @@ export function AdminDashboard() {
           title="Support request logs"
           icon="help-buoy-outline"
           tone="pink"
-          last
           onPress={() => router.push('/admin/crisis_event_log')}
+        />
+        <SettingRow
+          title="Refund & deletion requests"
+          icon="document-text-outline"
+          onPress={() => router.push('/admin/requests')}
+        />
+        <SettingRow
+          title="Condition guides CMS"
+          icon="library-outline"
+          tone="blue"
+          onPress={() => router.push('/admin/disorders')}
+        />
+        <SettingRow
+          title="Platform analytics"
+          icon="analytics-outline"
+          onPress={() => router.push('/admin/analytics')}
+        />
+        <SettingRow
+          title="Admin team"
+          icon="shield-checkmark-outline"
+          last
+          onPress={() => router.push('/admin/team')}
         />
       </View>
       <SectionTitle title="Your account" />

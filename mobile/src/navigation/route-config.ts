@@ -1,22 +1,32 @@
 // Expo Router flattens directories without a layout; register the actual screen names.
 export const authScreens = ['auth/consent', 'auth/disclaimer', 'auth/profile_setup'] as const;
+export const publicInfoScreens = [
+  'info/about',
+  'info/contact',
+  'info/privacy',
+  'info/terms',
+] as const;
 export const adminScreens = [
+  'admin/analytics',
   'admin/crisis_event_log',
   'admin/dashboard',
+  'admin/disorders',
   'admin/moderation',
+  'admin/requests',
+  'admin/team',
   'admin/therapist_verification',
   'admin/therapist_verification/[id]',
   'admin/users',
 ] as const;
 export const counsellorScreens = [
+  'counsellor/availability',
   'counsellor/dashboard',
   'counsellor/patient/[id]',
   'counsellor/patients',
+  'finance/revenue-dashboard',
 ] as const;
-export const authenticatedScreens = [
+export const patientScreens = [
   'ai/customize',
-  'call/[id]',
-  'chat/[id]',
   'chat/group/[id]',
   'community/create',
   'community/groups',
@@ -25,12 +35,11 @@ export const authenticatedScreens = [
   'exercises/cbt_mode',
   'finance/checkout',
   'finance/refund',
-  'finance/revenue-dashboard',
   'finance/subscription',
   'finance/wallet',
   'intake',
+  'journal/analysis',
   'journal/new',
-  'library',
   'patient/ai_personality',
   'patient/appointment_alerts',
   'patient/assessments',
@@ -38,11 +47,9 @@ export const authenticatedScreens = [
   'patient/current_symptoms',
   'patient/dashboard',
   'patient/data_download',
-  'patient/delete_account',
   'patient/intake_questionnaire',
   'patient/language_settings',
   'patient/moderation_warning',
-  'patient/mood_reminders',
   'patient/preferences_setup',
   'patient/privacy_settings',
   'patient/refund_request',
@@ -53,13 +60,13 @@ export const authenticatedScreens = [
   'patient/therapist_reviews',
   'patient/trigger_stress_factors',
   'patient/voice_journal',
-  'profile/edit',
-  'session/[id]',
-  'settings/language',
-  'settings/privacy',
+  'session/notes',
+  'session/summary',
+  'session/waiting',
   'therapy/biofeedback',
   'therapy/cbt',
   'therapy/voice-journal',
+  'tracking/calendar',
   'tracking/correlation',
   'tracking/emotion-wheel',
   'tracking/goals',
@@ -67,4 +74,18 @@ export const authenticatedScreens = [
   'tracking/journal',
   'tracking/mood-check-in',
   'tracking/sleep',
+  'tracking/today',
+  'tracking/weekly',
+] as const;
+export const careScreens = ['call/[id]', 'prescriptions', 'session/[id]'] as const;
+export const authenticatedScreens = [
+  'chat/[id]',
+  'library',
+  'patient/delete_account',
+  'patient/mood_reminders',
+  'profile/edit',
+  'settings/account-data',
+  'settings/language',
+  'settings/privacy',
+  'tracking/disorders',
 ] as const;

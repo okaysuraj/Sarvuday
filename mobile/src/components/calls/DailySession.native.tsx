@@ -1,13 +1,55 @@
-import Daily, { DailyMediaView } from '@daily-co/react-native-daily-js';
+import type DailyModule from '@daily-co/react-native-daily-js';
+import type { DailyMediaView as DailyMediaViewType } from '@daily-co/react-native-daily-js';
 import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
-import { PermissionsAndroid, Platform, Text, View } from 'react-native';
+import { NativeModules, PermissionsAndroid, Platform, Text, View } from 'react-native';
 import { errorMessage, useApiResource } from '../../hooks/use-api-resource';
 import { useAuthStore } from '../../store/authStore';
-import { Action, RequestState, Screen } from '../common/Screen';
+import { Action, RequestState, Screen, UnavailableScreen } from '../common/Screen';
 
-type Call = ReturnType<typeof Daily.createCallObject>;
+type DailyApi = {
+  Daily: typeof DailyModule;
+  DailyMediaView: typeof DailyMediaViewType;
+};
+
+type Call = ReturnType<typeof DailyModule.createCallObject>;
+
+let cachedDaily: DailyApi | null | undefined;
+
+function getDaily(): DailyApi | null {
+  if (cachedDaily !== undefined) return cachedDaily;
+  // Daily's WebRTC module initializes native listeners at import time, which throws
+  // inside Expo Go where NativeModules.WebRTCModule is null.
+  if (!NativeModules.WebRTCModule) {
+    cachedDaily = null;
+    return null;
+  }
+  try {
+    const mod = require('@daily-co/react-native-daily-js') as {
+      default: typeof DailyModule;
+      DailyMediaView: typeof DailyMediaViewType;
+    };
+    cachedDaily = { Daily: mod.default, DailyMediaView: mod.DailyMediaView };
+  } catch {
+    cachedDaily = null;
+  }
+  return cachedDaily;
+}
+
 export default function DailySession() {
+  const daily = getDaily();
+  if (!daily) {
+    return (
+      <UnavailableScreen
+        title="Video session"
+        message="Video and audio consultations require a native development build (npx expo run:android or npx expo run:ios). You can also join from the Sarvuday website."
+      />
+    );
+  }
+  return <ActiveDailySession daily={daily} />;
+}
+
+function ActiveDailySession({ daily: { Daily, DailyMediaView } }: { daily: DailyApi }) {
   const params = useLocalSearchParams<{
     id?: string;
     sessionId?: string;
@@ -88,7 +130,7 @@ export default function DailySession() {
           void call.destroy().catch(() => {});
         }
       };
-    }, [state.data, params.type, router]),
+    }, [Daily, state.data, params.type, router]),
   );
   const local = participants.find((participant) => participant.local);
   const remote = participants.find((participant) => !participant.local);

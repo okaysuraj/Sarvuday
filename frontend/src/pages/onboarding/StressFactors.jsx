@@ -44,7 +44,7 @@ const StressFactors = () => {
           onClick={handlePrevious}
           className="flex items-center gap-stack-sm cursor-pointer hover:opacity-80 transition-opacity active:translate-x-[2px] active:translate-y-[2px]"
         >
-          <span className="material-symbols-outlined text-primary text-2xl">arrow_back</span>
+          <span className="material-symbols-rounded text-primary text-2xl">arrow_back</span>
         </button>
         <div className="font-headline-md text-headline-md text-primary font-bold">SarvUday</div>
         <div className="w-6 h-6"></div> {/* Spacer for center alignment */}
@@ -83,7 +83,7 @@ const StressFactors = () => {
               onClick={() => toggleFactor(factor.id)}
               className={`trigger-card bg-surface-container-lowest neo-border rounded-xl p-container-padding flex flex-col items-center justify-center gap-stack-sm aspect-square transition-all duration-200  hover:shadow-subtle ${selectedFactors.includes(factor.id) ? 'selected' : ''}`}
             >
-              <span className="material-symbols-outlined text-[48px] text-primary">
+              <span className="material-symbols-rounded text-[48px] text-primary">
                 {factor.icon}
               </span>
               <span className="font-headline-sm text-headline-sm">{factor.label}</span>
@@ -97,7 +97,7 @@ const StressFactors = () => {
             onClick={handlePrevious}
             className="bg-surface-container-lowest text-ink-black neo-border px-8 py-3 rounded-lg font-label-bold text-label-bold shadow-subtle transition-all duration-100 flex items-center gap-2"
           >
-            <span className="material-symbols-outlined">arrow_back</span>
+            <span className="material-symbols-rounded">arrow_back</span>
             Previous
           </button>
           <button
@@ -105,7 +105,7 @@ const StressFactors = () => {
             className="bg-primary text-on-primary neo-border px-8 py-3 rounded-lg font-label-bold text-label-bold shadow-subtle transition-all duration-100 flex items-center gap-2"
           >
             Next
-            <span className="material-symbols-outlined">arrow_forward</span>
+            <span className="material-symbols-rounded">arrow_forward</span>
           </button>
         </div>
       </div>

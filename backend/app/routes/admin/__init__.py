@@ -12,6 +12,7 @@ from . import (
     dashboard,
     moderation,
     normal_user_management,
+    support_requests,
 )
 
 admin_router = APIRouter()
@@ -25,3 +26,4 @@ admin_router.include_router(analytics.router)
 admin_router.include_router(counselling_session_management.router)
 admin_router.include_router(compliance.router)
 admin_router.include_router(moderation.router)
+admin_router.include_router(support_requests.router)

@@ -57,7 +57,7 @@ const HistoryIntake = () => {
             onClick={handlePrevious}
             className="hover:opacity-80 transition-opacity active:translate-x-[2px] active:translate-y-[2px] flex items-center justify-center p-2 rounded-full hover:bg-surface-container transition-colors"
           >
-            <span className="material-symbols-outlined">arrow_back</span>
+            <span className="material-symbols-rounded">arrow_back</span>
           </button>
           <span className="font-headline-md text-headline-md text-primary font-bold">SarvUday</span>
         </div>
@@ -188,7 +188,7 @@ const HistoryIntake = () => {
             type="button"
           >
             Continue
-            <span className="material-symbols-outlined text-lg">arrow_forward</span>
+            <span className="material-symbols-rounded text-lg">arrow_forward</span>
           </button>
         </div>
       </div>

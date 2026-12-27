@@ -153,7 +153,7 @@ const MyRecords = () => {
           </div>
         ) : filteredItems.length === 0 ? (
           <div className="bg-surface-container-lowest p-8 rounded-xl memphis-border text-center">
-            <span className="material-symbols-outlined text-4xl text-on-surface-variant mb-2">
+            <span className="material-symbols-rounded text-4xl text-on-surface-variant mb-2">
               history
             </span>
             <p className="font-headline-sm text-headline-sm mb-2">No records found yet</p>
@@ -172,7 +172,7 @@ const MyRecords = () => {
             {filteredItems.map((item) => (
               <div key={item.id} className="relative mb-stack-md">
                 <div className="absolute -left-12 top-6 w-10 h-10 bg-secondary-container memphis-border rounded-full flex items-center justify-center z-10">
-                  <span className="material-symbols-outlined text-on-background">{item.icon}</span>
+                  <span className="material-symbols-rounded text-on-background">{item.icon}</span>
                 </div>
                 <div className="bg-surface-container-lowest p-container-padding rounded-xl memphis-border transition-transform duration-200">
                   <div className="flex flex-wrap justify-between items-start mb-4 gap-2">
@@ -216,7 +216,7 @@ const MyRecords = () => {
         {/* Streak Card */}
         <div className="bg-secondary-container p-6 rounded-xl memphis-border shadow-subtle">
           <h3 className="font-headline-sm text-headline-sm mb-2 flex items-center gap-2">
-            <span className="material-symbols-outlined text-amber-600">local_fire_department</span>
+            <span className="material-symbols-rounded text-amber-600">local_fire_department</span>
             Activity Streak
           </h3>
           <div className="text-display-lg font-display-lg mb-1">

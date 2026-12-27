@@ -149,7 +149,7 @@ const BookingSlot = () => {
             <div className="flex flex-wrap gap-6">
               <div className="flex items-center gap-2">
                 <span
-                  className="material-symbols-outlined text-secondary"
+                  className="material-symbols-rounded text-secondary"
                   style={{ fontVariationSettings: "'FILL' 1" }}
                 >
                   star
@@ -159,7 +159,7 @@ const BookingSlot = () => {
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-primary">schedule</span>
+                <span className="material-symbols-rounded text-primary">schedule</span>
                 <span className="font-label-bold text-label-bold">
                   {counsellor.session_duration ?? 'Not recorded'} min Session
                 </span>
@@ -232,7 +232,7 @@ const BookingSlot = () => {
 
             {loadingSlots ? (
               <div className="flex justify-center items-center h-40">
-                <span className="material-symbols-outlined animate-spin text-4xl text-primary">
+                <span className="material-symbols-rounded animate-spin text-4xl text-primary">
                   autorenew
                 </span>
               </div>
@@ -245,7 +245,7 @@ const BookingSlot = () => {
                 {morningSlots.length > 0 && (
                   <div>
                     <div className="flex items-center gap-2 mb-4 text-on-surface-variant">
-                      <span className="material-symbols-outlined">wb_sunny</span>
+                      <span className="material-symbols-rounded">wb_sunny</span>
                       <span className="font-label-bold text-label-bold uppercase tracking-wider">
                         Morning
                       </span>
@@ -270,7 +270,7 @@ const BookingSlot = () => {
                 {afternoonSlots.length > 0 && (
                   <div>
                     <div className="flex items-center gap-2 mb-4 text-on-surface-variant">
-                      <span className="material-symbols-outlined">light_mode</span>
+                      <span className="material-symbols-rounded">light_mode</span>
                       <span className="font-label-bold text-label-bold uppercase tracking-wider">
                         Afternoon
                       </span>
@@ -295,7 +295,7 @@ const BookingSlot = () => {
                 {eveningSlots.length > 0 && (
                   <div>
                     <div className="flex items-center gap-2 mb-4 text-on-surface-variant">
-                      <span className="material-symbols-outlined">dark_mode</span>
+                      <span className="material-symbols-rounded">dark_mode</span>
                       <span className="font-label-bold text-label-bold uppercase tracking-wider">
                         Evening
                       </span>
@@ -346,7 +346,7 @@ const BookingSlot = () => {
             className="px-12 py-4 bg-primary text-white font-label-bold text-label-bold rounded-xl border-outline shadow-subtle hover:translate-x-1 hover:translate-y-1 hover:shadow-none active:scale-[0.98] transition-all flex items-center gap-2"
           >
             Confirm Appointment
-            <span className="material-symbols-outlined">arrow_forward</span>
+            <span className="material-symbols-rounded">arrow_forward</span>
           </button>
         </div>
       </div>

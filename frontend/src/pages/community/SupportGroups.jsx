@@ -36,7 +36,7 @@ const SupportGroups = () => {
         </div>
         <div className="flex gap-4 w-full md:w-auto">
           <div className="relative flex-1 md:flex-none">
-            <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline">
+            <span className="material-symbols-rounded absolute left-4 top-1/2 -translate-y-1/2 text-outline">
               search
             </span>
             <input
@@ -46,7 +46,7 @@ const SupportGroups = () => {
             />
           </div>
           <button className="hidden sm:flex bg-secondary-container text-ink-black font-label-bold text-label-bold py-3 px-6 rounded-[12px] neo-border shadow-subtle active-neo transition-all items-center gap-2">
-            <span className="material-symbols-outlined">filter_list</span>
+            <span className="material-symbols-rounded">filter_list</span>
             Filters
           </button>
         </div>
@@ -55,7 +55,7 @@ const SupportGroups = () => {
       {/* Groups Grid */}
       {loading ? (
         <div className="flex justify-center items-center h-40">
-          <span className="material-symbols-outlined animate-spin text-4xl text-primary">
+          <span className="material-symbols-rounded animate-spin text-4xl text-primary">
             autorenew
           </span>
         </div>
@@ -78,7 +78,7 @@ const SupportGroups = () => {
                 <div>
                   <div className="w-16 h-16 rounded-[16px] bg-white neo-border flex items-center justify-center mb-6 relative z-10">
                     <span
-                      className="material-symbols-outlined text-[32px] text-ink-black"
+                      className="material-symbols-rounded text-[32px] text-ink-black"
                       style={{ fontVariationSettings: "'FILL' 1" }}
                     >
                       groups
@@ -98,7 +98,7 @@ const SupportGroups = () => {
                 </div>
                 <div className="flex items-center justify-between mt-auto pt-4 border-t border-outline/20 relative z-10">
                   <div className="flex items-center gap-2 text-ink-black">
-                    <span className="material-symbols-outlined text-[20px]">groups</span>
+                    <span className="material-symbols-rounded text-[20px]">groups</span>
                     <span className="font-label-bold text-label-bold">
                       {group.member_count} Members
                     </span>
@@ -118,7 +118,7 @@ const SupportGroups = () => {
           <div className="bg-surface-container rounded-xl neo-border-dashed p-container-padding flex flex-col items-center justify-center text-center hover:bg-surface-variant transition-colors min-h-[350px]">
             <div className="w-20 h-20 rounded-full bg-white neo-border flex items-center justify-center mb-6">
               <span
-                className="material-symbols-outlined text-[40px] text-primary"
+                className="material-symbols-rounded text-[40px] text-primary"
                 style={{ fontVariationSettings: "'FILL' 1" }}
               >
                 add_circle

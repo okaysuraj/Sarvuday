@@ -61,12 +61,12 @@ const CommunityFeed = () => {
             onClick={() => navigate('/community/new')}
             className="hidden md:flex bg-primary text-on-primary font-label-bold text-label-bold py-3 px-6 rounded-xl neo-border shadow-subtle neo-active transition-all items-center justify-center gap-2"
           >
-            <span className="material-symbols-outlined">edit_square</span>
+            <span className="material-symbols-rounded">edit_square</span>
             Post Anonymously
           </button>
 
           <div className="relative hidden lg:block">
-            <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant">
+            <span className="material-symbols-rounded absolute left-3 top-1/2 -translate-y-1/2 text-outline-variant">
               search
             </span>
             <input
@@ -96,7 +96,7 @@ const CommunityFeed = () => {
       {/* Bento Grid Feed */}
       {loading ? (
         <div className="flex justify-center items-center h-40">
-          <span className="material-symbols-outlined animate-spin text-4xl text-primary">
+          <span className="material-symbols-rounded animate-spin text-4xl text-primary">
             autorenew
           </span>
         </div>
@@ -120,7 +120,7 @@ const CommunityFeed = () => {
               <div className="flex justify-between items-center">
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-full bg-accent-sage flex items-center justify-center neo-border">
-                    <span className="material-symbols-outlined text-primary">psychology</span>
+                    <span className="material-symbols-rounded text-primary">psychology</span>
                   </div>
                   <div>
                     <span className="font-label-bold text-label-bold text-ink-black block">
@@ -141,14 +141,14 @@ const CommunityFeed = () => {
                   onClick={() => handleInteract(post.id, 'hug')}
                   className="flex items-center gap-2 text-primary font-label-bold text-label-bold hover:bg-primary-fixed rounded-full px-4 py-2 transition-colors"
                 >
-                  <span className="material-symbols-outlined">favorite</span>
+                  <span className="material-symbols-rounded">favorite</span>
                   <span>{post.hugs || 0} Hugs</span>
                 </button>
                 <button
                   onClick={() => handleInteract(post.id, 'relate')}
                   className="flex items-center gap-2 text-on-surface-variant font-label-bold text-label-bold hover:bg-surface-variant rounded-full px-4 py-2 transition-colors"
                 >
-                  <span className="material-symbols-outlined">handshake</span>
+                  <span className="material-symbols-rounded">handshake</span>
                   <span>{post.relates || 0} Relates</span>
                 </button>
               </div>
@@ -163,7 +163,7 @@ const CommunityFeed = () => {
           onClick={() => navigate('/community/new')}
           className="w-14 h-14 bg-primary text-on-primary rounded-full neo-border shadow-subtle flex items-center justify-center neo-active"
         >
-          <span className="material-symbols-outlined">edit_square</span>
+          <span className="material-symbols-rounded">edit_square</span>
         </button>
       </div>
     </div>

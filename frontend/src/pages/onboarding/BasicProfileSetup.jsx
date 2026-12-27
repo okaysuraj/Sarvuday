@@ -37,7 +37,7 @@ const BasicProfileSetup = () => {
         <div className="flex items-center gap-4">
           <button
             onClick={() => navigate(-1)}
-            className="material-symbols-outlined text-primary cursor-pointer hover:opacity-80 transition-opacity"
+            className="material-symbols-rounded text-primary cursor-pointer hover:opacity-80 transition-opacity"
           >
             arrow_back
           </button>
@@ -92,7 +92,7 @@ const BasicProfileSetup = () => {
             <div className="flex flex-col items-center gap-4 group">
               <div className="relative w-32 h-32 rounded-full border-outline bg-surface-container flex items-center justify-center overflow-hidden cursor-pointer hover:bg-surface-variant transition-colors group">
                 <span
-                  className="material-symbols-outlined text-4xl text-outline-variant group-hover:text-primary transition-colors"
+                  className="material-symbols-rounded text-4xl text-outline-variant group-hover:text-primary transition-colors"
                   style={{ fontVariationSettings: "'FILL' 1" }}
                 >
                   add_a_photo
@@ -179,7 +179,7 @@ const BasicProfileSetup = () => {
               type="button"
             >
               Continue
-              <span className="material-symbols-outlined">arrow_forward</span>
+              <span className="material-symbols-rounded">arrow_forward</span>
             </button>
           </div>
         </div>

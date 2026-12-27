@@ -86,7 +86,7 @@ const SymptomsSelection = () => {
             aria-label="Go back"
             className="hover:opacity-80 transition-opacity active:translate-x-[2px] active:translate-y-[2px]"
           >
-            <span className="material-symbols-outlined">arrow_back</span>
+            <span className="material-symbols-rounded">arrow_back</span>
           </button>
           <span className="font-headline-md text-primary font-bold">SarvUday</span>
         </div>
@@ -122,7 +122,7 @@ const SymptomsSelection = () => {
               <div
                 className={`w-16 h-16 rounded-full ${symptom.bgClass} flex items-center justify-center border-[1px] border-outline group- transition-transform`}
               >
-                <span className="material-symbols-outlined text-[32px]">{symptom.icon}</span>
+                <span className="material-symbols-rounded text-[32px]">{symptom.icon}</span>
               </div>
               <span className="font-headline-sm text-ink-black">{symptom.label}</span>
             </button>
