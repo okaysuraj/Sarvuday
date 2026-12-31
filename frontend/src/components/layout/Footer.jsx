@@ -141,7 +141,7 @@ const Footer = () => {
               <a
                 href="https://linkedin.com"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="SarvUday on LinkedIn"
                 className="p-1.5 rounded-full hover:bg-black/[0.05] hover:text-[#131B17] transition-colors"
               >
@@ -150,7 +150,7 @@ const Footer = () => {
               <a
                 href="https://github.com"
                 target="_blank"
-                rel="noreferrer"
+                rel="noopener noreferrer"
                 aria-label="SarvUday on GitHub"
                 className="p-1.5 rounded-full hover:bg-black/[0.05] hover:text-[#131B17] transition-colors"
               >

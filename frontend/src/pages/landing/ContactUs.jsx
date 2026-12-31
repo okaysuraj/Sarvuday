@@ -213,11 +213,13 @@ const ContactUs = () => {
             </div>
 
             <div className="bg-white border border-[#DCE2DA] rounded-2xl p-6 shadow-subtle space-y-1.5">
-              <span className="text-xs font-semibold text-[#526058]">Helpline Phone</span>
-              <p className="text-sm font-semibold text-[#131B17] tabular-nums">
-                +91 9876543210 / +91 9965402768
+              <span className="text-xs font-semibold text-[#526058]">Support Hours</span>
+              <p className="text-sm font-semibold text-[#131B17]">
+                Monday – Friday, 9:00 AM – 6:00 PM IST
               </p>
-              <p className="text-xs text-[#526058]">Monday – Friday, 9:00 AM – 6:00 PM IST</p>
+              <p className="text-xs text-[#526058]">
+                Submit non-emergency questions using the form; for urgent help, visit Urgent Support.
+              </p>
             </div>
 
             <div className="bg-white border border-[#DCE2DA] rounded-2xl p-6 shadow-subtle space-y-1.5">

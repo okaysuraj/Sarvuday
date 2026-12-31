@@ -39,7 +39,7 @@ class Settings(BaseSettings):
     chatbot_system_prompt: str = "You are a supportive and empathetic assistant."
     secret_key: str
     algorithm: Literal["HS256", "HS384", "HS512"] = "HS256"
-    access_token_expire_minutes: int = Field(default=1440, ge=1)
+    access_token_expire_minutes: int = Field(default=240, ge=1)
     daily_base_url: str = "https://api.daily.co/v1"
     daily_api_key: str = ""
     stripe_secret_key: Optional[str] = None

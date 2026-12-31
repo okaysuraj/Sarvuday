@@ -67,12 +67,22 @@ class SecurityMiddleware:
 
         async def secured_send(message):
             if message["type"] == "http.response.start":
-                message["headers"] = list(message.get("headers", [])) + [
+                extra_headers = [
                     (b"x-content-type-options", b"nosniff"),
                     (b"referrer-policy", b"no-referrer"),
                     (b"x-frame-options", b"DENY"),
                     (b"cache-control", b"no-store"),
+                    (b"permissions-policy", b"geolocation=()"),
+                    (b"x-permitted-cross-domain-policies", b"none"),
                 ]
+                if settings.environment.lower() == "production":
+                    extra_headers.append(
+                        (
+                            b"strict-transport-security",
+                            b"max-age=31536000; includeSubDomains",
+                        )
+                    )
+                message["headers"] = list(message.get("headers", [])) + extra_headers
             await send(message)
 
         received = 0
